@@ -20,10 +20,11 @@ is all the server needs.
 - **DNS:** an A (and AAAA) record for your domain pointing at the server. Shared tenancy
   also needs `*.<domain>` pointing there, for the workspaces' subdomains.
 - **The image:** `.github/workflows/image.yml` pushes `ghcr.io/<owner>/<repo>` on every push
-  to `main` (`:latest`) and every version tag (`:v1.2.0`). It builds the client config named
-  by the repository variable `CLIENT` (Settings → Secrets and variables → Actions →
-  Variables), else `default`. A private package needs a login on the server, once:
-  `docker login ghcr.io -u <github-user>` with a token that has `read:packages`.
+  to the default branch (`:latest`) and every release tag (`release-v1.2.0` →
+  `:release-v1.2.0`). It builds the client config named by the repository variable `CLIENT`
+  (Settings → Secrets and variables → Actions → Variables), else `default`. A private
+  package needs a login on the server, once: `docker login ghcr.io -u <github-user>` with a
+  token that has `read:packages`.
 
 ## First run
 
@@ -76,8 +77,8 @@ docker compose run --rm migrate bun run tenant:modules acme -mail
 
 Pulls the image, runs the migrations, replaces the app, and prunes old images. If a
 migration fails, the app isn't replaced: `docker compose logs migrate`. To pin a version, set
-`IMAGE=…:v1.2.0` in `.env`. Migrations only go forward, so going back to an older image
-after one has run needs a restore.
+`IMAGE=…:release-v1.2.0` in `.env`. Migrations only go forward, so going back to an older
+image after one has run needs a restore.
 
 ## Backups
 
