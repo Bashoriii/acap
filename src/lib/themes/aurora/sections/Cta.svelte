@@ -4,7 +4,7 @@
 	import Eyebrow from '../Eyebrow.svelte'
 	import Lines from '../Lines.svelte'
 
-	let { cta } : { cta : HomeContent['cta'] } = $props()
+	let { cta }: { cta: HomeContent['cta'] } = $props()
 </script>
 
 <section class="relative overflow-hidden border-t border-white/5.5">
@@ -21,8 +21,16 @@
 		</h2>
 		<p use:reveal={{ delay: 120 }} class="mx-auto mt-6 max-w-115 text-[clamp(14px,1.05vw,16px)] leading-[1.7] text-muted-foreground">{cta.lead}</p>
 		<div use:reveal={{ delay: 180 }} class="mt-9 flex flex-wrap justify-center gap-3.25">
-			<a href={cta.primary.href} class="inline-flex items-center rounded-full bg-foreground px-7 py-3.5 text-[13.5px] font-semibold text-(--ink) transition-all duration-300 hover:-translate-y-0.5 hover:bg-white">{cta.primary.label}</a>
-			<a href={cta.secondary.href} class="inline-flex items-center rounded-full border border-white/12 bg-white/4 px-7 py-3.5 text-[13.5px] font-medium text-(--soft) transition-all duration-300 hover:border-white/22 hover:bg-white/8">{cta.secondary.label}</a>
+			<a
+				href={cta.primary.href}
+				class="inline-flex items-center rounded-full bg-foreground px-7 py-3.5 text-[13.5px] font-semibold text-(--ink) transition-all duration-300 hover:-translate-y-0.5 hover:bg-white"
+				>{cta.primary.label}</a
+			>
+			<a
+				href={cta.secondary.href}
+				class="inline-flex items-center rounded-full border border-white/12 bg-white/4 px-7 py-3.5 text-[13.5px] font-medium text-(--soft) transition-all duration-300 hover:border-white/22 hover:bg-white/8"
+				>{cta.secondary.label}</a
+			>
 		</div>
 		<p use:reveal={{ delay: 220 }} class="mt-4.5 font-mono text-[11px] tracking-[0.06em] text-(--faint)">{cta.note}</p>
 	</div>

@@ -48,12 +48,19 @@ Load these at the start of every task in this project, not only when one seems t
 
 - **Every user-facing string is a message** ( `messages/en.json` and `messages/id.json`, both ),
   used as `m.key()`. English is the base locale.
-- **Validate at the boundary with valibot**: `readJson( request, schema )` in endpoints,
+- **Validate at the boundary with valibot**: `readJson(request, schema)` in endpoints,
   `validateForm` in actions — the same schema the browser used.
 - **Imports**: `#lib/…`, `#config/…` and `#theme` are package.json subpath imports ( SvelteKit 3
   has no `$lib` ); name the file, `.js` for a `.ts` one: `'#lib/server/db/index.js'`.
-- **House style**: tabs, spaces inside parens, aligned colons in multi-line objects, LF.
-  Comments explain why, in the `/* ―― » … */` banner for longer notes. Match the surrounding code.
+- **Formatting is Oxfmt's**: don't hand-format; `bun run lint:fix` writes it ( settings in
+  `vite.config.ts` → `fmt` ). Comments explain why, in the `/* ―― » … */` banner for longer
+  notes. Match the surrounding code.
+- **Toolchain is Vite+** ( `vp`, the `vite-plus` package ): tests import from `vite-plus/test`.
+  Vite, Vitest and vite-plus move together, never one alone: upgrade with
+  `bunx vite-plus@latest migrate --no-interactive --no-hooks --no-editor --no-agent`. Vite+ is
+  newer than most models' training: its docs are in `node_modules/vite-plus/docs`.
+- **No lint rule reads component markup** ( Oxlint sees `<script>` only ). A new `{@html}` must
+  be listed, with why it's safe, in `src/lib/raw-html-coverage.test.ts`.
 - **Dev-only code** lives in `src/routes/(dev)` ( the `/hello` playground — show every new UI
   piece there ); production builds stub it to 404.
 
@@ -63,7 +70,7 @@ Browser checks sign in as the seeded demo admin ( `DEMO_EMAIL` / `DEMO_PASSWORD`
 
 ```bash
 bun run check        # svelte-check
-bun run lint         # eslint: the house style and correctness ( lint:fix repairs )
+bun run lint         # vp check: Oxfmt, then Oxlint; a warning fails ( lint:fix repairs )
 bun run test         # server ( node + PGlite ) and client ( Chromium ) projects
 bun run build
 ```

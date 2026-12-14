@@ -9,6 +9,9 @@
 ARG BUN_VERSION=1.4
 
 FROM oven/bun:${BUN_VERSION} AS build
+# vp ( vite-plus ) runs on Node 22.18+ or 24.11+, which oven/bun lacks. The build stage only:
+# the runtime image stays Bun.
+COPY --from=node:24-bookworm-slim /usr/local/bin/node /usr/local/bin/node
 WORKDIR /app
 COPY package.json bun.lock ./
 RUN bun install --frozen-lockfile --ignore-scripts

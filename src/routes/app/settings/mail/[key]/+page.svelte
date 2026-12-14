@@ -19,25 +19,24 @@
 	let { data } = $props()
 
 	// svelte-ignore state_referenced_locally
-	const form = superForm( data.form, {
-		id        : 'mail-template',
+	const form = superForm(data.form, {
+		id: 'mail-template',
 		// The body is a document, not a string: posted as JSON.
-		dataType  : 'json',
-		validators: valibot( mailTemplateSchema ),
-		resetForm : false,
-		onUpdated : ( { form: updated } ) => {
-			if ( updated.valid && updated.message )
-				toast.success( updated.message )
-		}
-	} )
+		dataType: 'json',
+		validators: valibot(mailTemplateSchema),
+		resetForm: false,
+		onUpdated: ({ form: updated }) => {
+			if (updated.valid && updated.message) toast.success(updated.message)
+		},
+	})
 	const { form: values, errors, tainted, submitting, enhance } = form
-	const shown = ( messages ?: string[] ) => messages?.map( ( text ) => ( { message: text } ) )
+	const shown = (messages?: string[]) => messages?.map((text) => ({ message: text }))
 
 	// The picker is the media library's: that module on, in this build and for this workspace.
-	const images = $derived( MODULES.media && data.modules.includes( 'media' ) )
+	const images = $derived(MODULES.media && data.modules.includes('media'))
 
-	const dirty = $derived( form.isTainted( $tainted ) )
-	const language = $derived( new Intl.DisplayNames( [ getLocale() ], { type: 'language' } ).of( getLocale() ) ?? getLocale() )
+	const dirty = $derived(form.isTainted($tainted))
+	const language = $derived(new Intl.DisplayNames([getLocale()], { type: 'language' }).of(getLocale()) ?? getLocale())
 </script>
 
 <svelte:head>
@@ -60,7 +59,7 @@
 		<Card.Root>
 			<Card.Header>
 				<Card.Title>{m.mail_template_wording()}</Card.Title>
-				<Card.Description>{m.mail_template_language( { language } )}</Card.Description>
+				<Card.Description>{m.mail_template_language({ language })}</Card.Description>
 				{#if data.customised}
 					<Card.Action>
 						<Button type="submit" form="mail-template-reset" variant="outline" size="sm">
@@ -75,14 +74,23 @@
 					<Field.Field data-invalid={$errors.subject ? true : undefined}>
 						<Field.Label for="mail-subject">{m.mail_subject()}</Field.Label>
 						<Input id="mail-subject" bind:value={$values.subject} aria-invalid={$errors.subject ? true : undefined} />
-						<Field.Description>{m.mail_subject_desc( { variables: data.variables.map( ( variable ) => `{{${ variable.name }}}` ).join( ' ' ) } )}</Field.Description>
-						<Field.Error errors={shown( $errors.subject )} />
+						<Field.Description>{m.mail_subject_desc({ variables: data.variables.map((variable) => `{{${variable.name}}}`).join(' ') })}</Field.Description>
+						<Field.Error errors={shown($errors.subject)} />
 					</Field.Field>
 
 					<Field.Field data-invalid={$errors.body ? true : undefined}>
-						<RichEditor label={m.mail_body()} bind:value={() => $values.body as RichText, ( next ) => ( $values.body = next )} variables={data.variables} {images} invalid={!!$errors.body} />
-						<Field.Description>{m.mail_body_desc()}{#if images} {m.mail_body_images()}{/if}</Field.Description>
-						<Field.Error errors={shown( $errors.body as string[] | undefined )} />
+						<RichEditor
+							label={m.mail_body()}
+							bind:value={() => $values.body as RichText, (next) => ($values.body = next)}
+							variables={data.variables}
+							{images}
+							invalid={!!$errors.body}
+						/>
+						<Field.Description
+							>{m.mail_body_desc()}{#if images}
+								{m.mail_body_images()}{/if}</Field.Description
+						>
+						<Field.Error errors={shown($errors.body as string[] | undefined)} />
 					</Field.Field>
 				</Field.Group>
 			</Card.Content>
@@ -106,8 +114,15 @@
 	</Card.Root>
 </div>
 
-<form id="mail-template-reset" method="POST" action="?/reset" use:enhanceAction={() => async( { update } ) => {
-	await update()
-	form.reset( { data: data.form.data, newState: data.form.data } )
-	toast.success( m.mail_template_reset_done() )
-}} hidden></form>
+<form
+	id="mail-template-reset"
+	method="POST"
+	action="?/reset"
+	use:enhanceAction={() =>
+		async ({ update }) => {
+			await update()
+			form.reset({ data: data.form.data, newState: data.form.data })
+			toast.success(m.mail_template_reset_done())
+		}}
+	hidden
+></form>

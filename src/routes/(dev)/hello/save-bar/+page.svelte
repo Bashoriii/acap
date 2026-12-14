@@ -13,40 +13,39 @@
 
 	type Mode = 'show' | 'dirty' | 'always'
 
-	const settings = new Draft( {
+	const settings = new Draft({
 		siteName: 'Acme',
-		email   : 'support@acme.test',
-		notify  : true
-	} )
+		email: 'support@acme.test',
+		notify: true,
+	})
 
-	let mode = $state<Mode>( 'show' )
-	let invalid = $state( false )
-	let failSaves = $state( false )
-	let saving = $state( false )
+	let mode = $state<Mode>('show')
+	let invalid = $state(false)
+	let failSaves = $state(false)
+	let saving = $state(false)
 
 	// Fake round-trip so the spinner, the locked actions and the error path are visible.
 	async function save() {
 		saving = true
 
 		try {
-			await new Promise( ( resolve ) => setTimeout( resolve, 900 ) )
+			await new Promise((resolve) => setTimeout(resolve, 900))
 
-			if ( failSaves )
-				throw new Error( 'Simulated failure' )
+			if (failSaves) throw new Error('Simulated failure')
 
 			settings.commit()
-			toast.success( m.demo_save_ok() )
+			toast.success(m.demo_save_ok())
 		} catch {
-			toast.error( m.demo_save_fail() )
+			toast.error(m.demo_save_fail())
 		} finally {
 			saving = false
 		}
 	}
 
-	const modes : { value : Mode, label : string }[] = [
+	const modes: { value: Mode; label: string }[] = [
 		{ value: 'show', label: m.demo_mode_show() },
 		{ value: 'dirty', label: m.demo_mode_dirty() },
-		{ value: 'always', label: m.demo_mode_always() }
+		{ value: 'always', label: m.demo_mode_always() },
 	]
 </script>
 
@@ -73,9 +72,9 @@
 					spacing={1}
 					class="flex-wrap"
 					aria-label={m.demo_mode()}
-					bind:value={() => mode, ( value ) => value && ( mode = value as Mode )}
+					bind:value={() => mode, (value) => value && (mode = value as Mode)}
 				>
-					{#each modes as item ( item.value )}
+					{#each modes as item (item.value)}
 						<ToggleGroup.Item value={item.value}>{item.label}</ToggleGroup.Item>
 					{/each}
 				</ToggleGroup.Root>
@@ -144,5 +143,5 @@
 	onsave={save}
 	ondiscard={() => settings.reset()}
 >
-	<SaveBarAction icon={EyeIcon} label={m.demo_preview()} onclick={() => toast.info( m.demo_preview_toast() )} />
+	<SaveBarAction icon={EyeIcon} label={m.demo_preview()} onclick={() => toast.info(m.demo_preview_toast())} />
 </SaveBar>

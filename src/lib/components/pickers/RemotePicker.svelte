@@ -1,5 +1,5 @@
 <script lang="ts" module>
-	export type PickerOption = { value : string, label : string, hint ?: string }
+	export type PickerOption = { value: string; label: string; hint?: string }
 </script>
 
 <script lang="ts" generics="T">
@@ -29,10 +29,10 @@
 		path,
 		toOption,
 		multiple = false,
-		value = $bindable( null ),
-		label = $bindable( '' ),
-		values = $bindable( [] ),
-		selected = $bindable( [] ),
+		value = $bindable(null),
+		label = $bindable(''),
+		values = $bindable([]),
+		selected = $bindable([]),
 		name,
 		id,
 		params = {},
@@ -41,89 +41,83 @@
 		emptyLabel = m.picker_empty(),
 		clearLabel,
 		disabled = false,
-		onchange
-	} : {
+		onchange,
+	}: {
 		// A paged list endpoint, e.g. '/api/users'.
-		path                : string
-		toOption            : ( row : T ) => PickerOption
-		multiple ?          : boolean
-		value ?             : string | null
-		label ?             : string
-		values ?            : string[]
-		selected ?          : PickerOption[]
-		name ?              : string
-		id ?                : string
+		path: string
+		toOption: (row: T) => PickerOption
+		multiple?: boolean
+		value?: string | null
+		label?: string
+		values?: string[]
+		selected?: PickerOption[]
+		name?: string
+		id?: string
 		// Fixed query params that narrow what can be picked ( e.g. { 'f.role': 'admin' } );
 		// an array repeats the key.
-		params ?            : Record<string, string | string[]>
-		placeholder ?       : string
-		searchPlaceholder ? : string
-		emptyLabel ?        : string
+		params?: Record<string, string | string[]>
+		placeholder?: string
+		searchPlaceholder?: string
+		emptyLabel?: string
 		// One choice: an explicit "none" entry, when clearing is a real action.
-		clearLabel ?        : string
-		disabled ?          : boolean
+		clearLabel?: string
+		disabled?: boolean
 		// After `value` / `values` changed.
-		onchange ?          : () => void
+		onchange?: () => void
 	} = $props()
 
 	const TAKE = 20
 
-	let open = $state( false )
-	let query = $state( '' )
-	let options = $state<PickerOption[]>( [] )
-	let total = $state( 0 )
-	let loading = $state( false )
-	let error = $state( '' )
+	let open = $state(false)
+	let query = $state('')
+	let options = $state<PickerOption[]>([])
+	let total = $state(0)
+	let loading = $state(false)
+	let error = $state('')
 	// Drops out-of-order answers: a slow first request mustn't land after a newer one.
 	let request = 0
 
-	async function load( search : string ) : Promise<void> {
+	async function load(search: string): Promise<void> {
 		const current = ++request
-		const url = new URLSearchParams( { take: String( TAKE ), search } )
+		const url = new URLSearchParams({ take: String(TAKE), search })
 
-		for ( const [ key, item ] of Object.entries( params ) )
-			for ( const one of Array.isArray( item ) ? item : [ item ] )
-				url.append( key, one )
+		for (const [key, item] of Object.entries(params)) for (const one of Array.isArray(item) ? item : [item]) url.append(key, one)
 
 		loading = true
 
 		try {
-			const page = await http.get<Paged<T, unknown>>( `${ path }?${ url }` )
+			const page = await http.get<Paged<T, unknown>>(`${path}?${url}`)
 
-			if ( current !== request )
-				return
+			if (current !== request) return
 
 			error = ''
 			total = page.total
-			options = page.rows.map( toOption )
-		} catch ( caught ) {
-			if ( current === request ) {
-				error = errorMessage( caught )
+			options = page.rows.map(toOption)
+		} catch (caught) {
+			if (current === request) {
+				error = errorMessage(caught)
 				options = []
 			}
 		} finally {
-			if ( current === request )
-				loading = false
+			if (current === request) loading = false
 		}
 	}
 
-	const search = debounce( 300, ( term : string ) => void load( term ) )
+	const search = debounce(300, (term: string) => void load(term))
 
-	function onOpenChange( next : boolean ) : void {
-		if ( next )
-			void load( query )
-		else
-			search.cancel()
+	function onOpenChange(next: boolean): void {
+		if (next) void load(query)
+		else search.cancel()
 	}
 
-	const isChosen = ( option : PickerOption ) => ( multiple ? values.includes( option.value ) : value === option.value )
+	const isChosen = (option: PickerOption) => (multiple ? values.includes(option.value) : value === option.value)
 
-	function choose( option : PickerOption | null ) : void {
-		if ( multiple && option ) {
-			const has = values.includes( option.value )
+	function choose(option: PickerOption | null): void {
+		if (multiple && option) {
+			const has = values.includes(option.value)
 
-			values = has ? values.filter( ( item ) => item !== option.value ) : [ ...values, option.value ]
-			selected = has ? selected.filter( ( item ) => item.value !== option.value ) : [ ...selected, option ]
+			values = has ? values.filter((item) => item !== option.value) : [...values, option.value]
+			selected = has ? selected.filter((item) => item.value !== option.value) : [...selected, option]
 		} else {
 			value = option?.value ?? null
 			label = option?.label ?? ''
@@ -134,21 +128,21 @@
 		onchange?.()
 	}
 
-	function remove( option : PickerOption ) : void {
-		values = values.filter( ( item ) => item !== option.value )
-		selected = selected.filter( ( item ) => item.value !== option.value )
+	function remove(option: PickerOption): void {
+		values = values.filter((item) => item !== option.value)
+		selected = selected.filter((item) => item.value !== option.value)
 		onchange?.()
 	}
 
 	// The list holds at most TAKE rows: say when there are more, so it never reads as complete.
-	const hidden = $derived( Math.max( 0, total - options.length ) )
-	const shown = $derived( multiple ? ( selected.length ? m.picker_count( { count: selected.length } ) : '' ) : label )
+	const hidden = $derived(Math.max(0, total - options.length))
+	const shown = $derived(multiple ? (selected.length ? m.picker_count({ count: selected.length }) : '') : label)
 </script>
 
 <div class="flex flex-col gap-2">
 	<Popover.Root bind:open {onOpenChange}>
 		<Popover.Trigger {disabled}>
-			{#snippet child( { props } )}
+			{#snippet child({ props })}
 				<Button {...props} {id} variant="outline" role="combobox" aria-expanded={open} {disabled} class="w-full justify-between font-normal">
 					<span class={shown ? 'truncate' : 'truncate text-muted-foreground'}>{shown || placeholder}</span>
 					<ChevronsUpDownIcon class="opacity-50" />
@@ -159,7 +153,7 @@
 			<!-- shouldFilter off: the rows are already the server's answer to what was typed;
 			     filtering them again would hide matches on columns the label doesn't show. -->
 			<Command.Root shouldFilter={false}>
-				<Command.Input placeholder={searchPlaceholder} bind:value={query} oninput={() => search( query )} />
+				<Command.Input placeholder={searchPlaceholder} bind:value={query} oninput={() => search(query)} />
 				<Command.List>
 					{#if loading}
 						<div class="flex items-center gap-2 px-3 py-4 text-sm text-muted-foreground"><Spinner class="size-4" />{m.picker_loading()}</div>
@@ -171,13 +165,13 @@
 						{/if}
 						<Command.Group>
 							{#if clearLabel && !multiple}
-								<Command.Item value="__none__" onSelect={() => choose( null )}>
+								<Command.Item value="__none__" onSelect={() => choose(null)}>
 									<XIcon class="opacity-50" /><span class="text-muted-foreground">{clearLabel}</span>
 								</Command.Item>
 							{/if}
-							{#each options as option ( option.value )}
-								<Command.Item value={option.value} onSelect={() => choose( option )}>
-									<CheckIcon class={isChosen( option ) ? 'opacity-100' : 'opacity-0'} />
+							{#each options as option (option.value)}
+								<Command.Item value={option.value} onSelect={() => choose(option)}>
+									<CheckIcon class={isChosen(option) ? 'opacity-100' : 'opacity-0'} />
 									<span class="min-w-0 flex-1">
 										<span class="block truncate">{option.label}</span>
 										{#if option.hint}<span class="block truncate text-xs text-muted-foreground">{option.hint}</span>{/if}
@@ -186,7 +180,7 @@
 							{/each}
 						</Command.Group>
 						{#if hidden}
-							<p class="border-t px-3 py-2 text-xs text-muted-foreground">{m.picker_more( { count: hidden } )}</p>
+							<p class="border-t px-3 py-2 text-xs text-muted-foreground">{m.picker_more({ count: hidden })}</p>
 						{/if}
 					{/if}
 				</Command.List>
@@ -196,11 +190,17 @@
 
 	{#if multiple && selected.length}
 		<ul class="flex flex-wrap gap-1.5" aria-label={m.picker_chosen()}>
-			{#each selected as option ( option.value )}
+			{#each selected as option (option.value)}
 				<li>
 					<Badge variant="secondary" class="gap-1 pe-1">
 						{option.label}
-						<button type="button" class="rounded-full p-0.5 hover:bg-foreground/10 focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none" aria-label={m.picker_remove( { label: option.label } )} {disabled} onclick={() => remove( option )}><XIcon class="size-3" /></button>
+						<button
+							type="button"
+							class="rounded-full p-0.5 hover:bg-foreground/10 focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none"
+							aria-label={m.picker_remove({ label: option.label })}
+							{disabled}
+							onclick={() => remove(option)}><XIcon class="size-3" /></button
+						>
 					</Badge>
 				</li>
 			{/each}
@@ -209,7 +209,7 @@
 
 	{#if name}
 		{#if multiple}
-			{#each values as item ( item )}<input type="hidden" {name} value={item} />{/each}
+			{#each values as item (item)}<input type="hidden" {name} value={item} />{/each}
 		{:else}
 			<input type="hidden" {name} value={value ?? ''} />
 		{/if}

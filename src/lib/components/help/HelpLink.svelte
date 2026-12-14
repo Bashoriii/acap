@@ -13,18 +13,18 @@
 
 	          <HelpLink doc="sign-in-protection" />
 	          <HelpLink doc="email-setup">How to set up email</HelpLink> */
-	let { doc, class: className, children } : { doc : string, class ?: string, children ?: Snippet } = $props()
+	let { doc, class: className, children }: { doc: string; class?: string; children?: Snippet } = $props()
 
 	// The /app layout's data says what this workspace has on; elsewhere, the build decides.
-	const shown = $derived( MODULES.help && helpAvailable( helpEntry( doc ), page.data.modules as string[] | undefined ) )
+	const shown = $derived(MODULES.help && helpAvailable(helpEntry(doc), page.data.modules as string[] | undefined))
 </script>
 
 {#if shown}
 	<a
-		href={helpHref( page.url, doc )}
+		href={helpHref(page.url, doc)}
 		data-sveltekit-replacestate
 		data-sveltekit-reset="false"
-		class={cn( 'inline-flex w-fit items-center gap-1.5 text-sm text-muted-foreground underline-offset-4 hover:text-foreground hover:underline', className )}
+		class={cn('inline-flex w-fit items-center gap-1.5 text-sm text-muted-foreground underline-offset-4 hover:text-foreground hover:underline', className)}
 	>
 		<BookOpenIcon class="size-3.5" />
 		{#if children}{@render children()}{:else}{m.help_link()}{/if}

@@ -3,7 +3,7 @@ import { defineParams } from '@sveltejs/kit/params'
 // which doesn't map .js to .ts the way Vite and TypeScript do.
 import { isSitePage } from '#lib/site.ts'
 
-export const params = defineParams( {
+export const params = defineParams({
 	// /privacy, /terms, /about … — the keys of SITE_PAGES, and nothing else at the site's root.
-	site_page: ( param ) => isSitePage( param ) ? param : undefined
-} )
+	site_page: (param) => (isSitePage(param) ? param : undefined),
+})

@@ -9,31 +9,30 @@
 	        maska attaches to the element itself ( through `ref` ), so the shadcn Input stays as
 	        it is.   mask: '+## ###-####-####' · '#### ####' · { mask: …, tokens: … } */
 	let {
-		ref = $bindable( null ),
-		value = $bindable( '' ),
-		unmasked = $bindable( '' ),
+		ref = $bindable(null),
+		value = $bindable(''),
+		unmasked = $bindable(''),
 		mask,
 		name,
 		...rest
-	} : Omit<HTMLInputAttributes, 'name' | 'type' | 'value' | 'files'> & {
-		ref ?    : HTMLInputElement | null
-		value ?  : string
-		mask     : string | MaskInputOptions
+	}: Omit<HTMLInputAttributes, 'name' | 'type' | 'value' | 'files'> & {
+		ref?: HTMLInputElement | null
+		value?: string
+		mask: string | MaskInputOptions
 		// What the form posts: the unmasked value.
-		name ?   : string
-		unmasked ?: string
+		name?: string
+		unmasked?: string
 	} = $props()
 
-	const options = $derived( typeof mask === 'string' ? { mask } : mask )
+	const options = $derived(typeof mask === 'string' ? { mask } : mask)
 
-	$effect( () => {
-		if ( !ref )
-			return
+	$effect(() => {
+		if (!ref) return
 
-		const input = new MaskInput( ref, { ...options, onMaska: ( detail ) => ( unmasked = detail.unmasked ) } )
+		const input = new MaskInput(ref, { ...options, onMaska: (detail) => (unmasked = detail.unmasked) })
 
 		return () => input.destroy()
-	} )
+	})
 </script>
 
 <Input bind:ref={ref as HTMLElement | null} bind:value type="text" {...rest} />

@@ -3,7 +3,7 @@
 	import { Separator } from '#lib/components/ui/separator/index.js'
 	import type { Site } from '../contract'
 
-	let { site } : { site : Site } = $props()
+	let { site }: { site: Site } = $props()
 </script>
 
 <footer class="border-t">
@@ -15,14 +15,21 @@
 					{site.name}
 				</a>
 				<p class="text-sm text-muted-foreground">{site.tagline}</p>
-				{#each site.contact as link ( link.href )}
+				{#each site.contact as link (link.href)}
 					<a href={link.href} class="text-sm text-muted-foreground transition-colors hover:text-foreground">{link.label}</a>
 				{/each}
 				{#if site.social.length}
 					<ul class="mt-2 flex flex-wrap gap-1">
-						{#each site.social as link ( link.network )}
+						{#each site.social as link (link.network)}
 							<li>
-								<a href={link.href} target="_blank" rel="noopener" aria-label={link.label} title={link.label} class="flex size-8 items-center justify-center rounded-md text-muted-foreground transition-colors hover:bg-muted hover:text-foreground">
+								<a
+									href={link.href}
+									target="_blank"
+									rel="noopener"
+									aria-label={link.label}
+									title={link.label}
+									class="flex size-8 items-center justify-center rounded-md text-muted-foreground transition-colors hover:bg-muted hover:text-foreground"
+								>
 									<NetworkIcon network={link.network} />
 								</a>
 							</li>
@@ -31,11 +38,11 @@
 				{/if}
 			</div>
 			<div class="flex gap-16">
-				{#each site.columns as column ( column.title )}
+				{#each site.columns as column (column.title)}
 					<div class="flex flex-col gap-3">
 						<p class="text-sm font-medium">{column.title}</p>
 						<ul class="flex flex-col gap-2 text-sm text-muted-foreground">
-							{#each column.links as link ( link.href )}
+							{#each column.links as link (link.href)}
 								<li><a href={link.href} class="transition-colors hover:text-foreground">{link.label}</a></li>
 							{/each}
 						</ul>

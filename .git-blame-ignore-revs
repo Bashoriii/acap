@@ -1,0 +1,7 @@
+# git blame skips these ( GitHub reads this file; locally: git config blame.ignoreRevsFile .git-blame-ignore-revs ).
+
+# style: trailing commas, Oxfmt's default
+34e411745d1d048ceb56872cb906a18a7c00979f
+
+# style: hand formatting over to Oxfmt
+392958251b75aff65eab2b0270e71e6e375835f7

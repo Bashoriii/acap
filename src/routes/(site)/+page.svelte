@@ -7,16 +7,16 @@
 
 	let { data } = $props()
 
-	const content = $derived( homeContent( data ) )
-	const name = $derived( data.brand?.name ?? APP.name )
+	const content = $derived(homeContent(data))
+	const name = $derived(data.brand?.name ?? APP.name)
 	// Who runs the site, for search results: the workspace, its address and its logo.
-	const organization = $derived( {
+	const organization = $derived({
 		'@context': 'https://schema.org',
-		'@type'   : 'Organization',
+		'@type': 'Organization',
 		name,
-		url       : page.url.origin,
-		...( data.brand?.logo ? { logo: new URL( data.brand.logo, page.url.origin ).href } : {} )
-	} )
+		url: page.url.origin,
+		...(data.brand?.logo ? { logo: new URL(data.brand.logo, page.url.origin).href } : {}),
+	})
 </script>
 
 <Seo title={name} description={content.hero.lead} siteName={name} image={shareImage} jsonLd={organization} />

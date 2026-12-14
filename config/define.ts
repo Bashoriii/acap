@@ -5,15 +5,15 @@ import type { ModuleId } from './modules.ts'
 
 export type Preset = {
 	// On or off per module; one no preset mentions is off.
-	modules ? : Partial<Record<ModuleId, boolean>>
+	modules?: Partial<Record<ModuleId, boolean>>
 	// The public site's theme: a folder in src/lib/themes.
-	theme ?   : string
+	theme?: string
 }
 
 export type ClientConfig = Preset & {
-	extends ? : Preset | Preset[]
+	extends?: Preset | Preset[]
 }
 
 // Identity helpers, for types and autocomplete while writing a config.
-export const definePreset = ( preset : Preset ) : Preset => preset
-export const defineClient = ( config : ClientConfig ) : ClientConfig => config
+export const definePreset = (preset: Preset): Preset => preset
+export const defineClient = (config: ClientConfig): ClientConfig => config

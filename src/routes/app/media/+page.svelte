@@ -18,109 +18,105 @@
 	let { data } = $props()
 
 	// svelte-ignore state_referenced_locally
-	const feeds = { image: new MediaFeed( { kind: 'image', initial: data.images } ), document: new MediaFeed( { kind: 'document' } ) }
+	const feeds = { image: new MediaFeed({ kind: 'image', initial: data.images }), document: new MediaFeed({ kind: 'document' }) }
 
-	let kind = $state<MediaKind>( 'image' )
-	let view = $state<MediaView>( 'masonry' )
-	let viewing = $state( false )
-	let index = $state( 0 )
-	let uploading = $state( false )
+	let kind = $state<MediaKind>('image')
+	let view = $state<MediaView>('masonry')
+	let viewing = $state(false)
+	let index = $state(0)
+	let uploading = $state(false)
 	// What the workspace stores, kept current as files come and go ( the server checks the
 	// limit itself on every upload ).
 	// svelte-ignore state_referenced_locally
-	let used = $state( data.storage.used )
-	const full = $derived( data.storage.quota !== null && used >= data.storage.quota )
+	let used = $state(data.storage.used)
+	const full = $derived(data.storage.quota !== null && used >= data.storage.quota)
 
-	const feed = $derived( feeds[ kind ] )
+	const feed = $derived(feeds[kind])
 
 	// One search box for both tabs; a tab loads when its results are for another search.
-	let query = $state( '' )
+	let query = $state('')
 	const loaded = { image: true, document: false }
 
-	function refresh( target : MediaKind ) {
-		feeds[ target ].search = query
-		loaded[ target ] = true
-		void feeds[ target ].load()
+	function refresh(target: MediaKind) {
+		feeds[target].search = query
+		loaded[target] = true
+		void feeds[target].load()
 	}
 
-	const search = debounce( 300, () => refresh( kind ) )
+	const search = debounce(300, () => refresh(kind))
 
 	// The last view chosen, per browser ( storage may be off: then the default ).
 	const VIEW_KEY = 'media-view'
 
-	$effect( () => {
+	$effect(() => {
 		try {
-			const saved = localStorage.getItem( VIEW_KEY )
+			const saved = localStorage.getItem(VIEW_KEY)
 
-			if ( saved === 'masonry' || saved === 'grid' || saved === 'list' )
-				view = saved
+			if (saved === 'masonry' || saved === 'grid' || saved === 'list') view = saved
 		} catch {
 			// Storage blocked: keep the default.
 		}
 
 		return () => search.cancel()
-	} )
+	})
 
-	function chooseView( next : string | undefined ) {
-		if ( next !== 'masonry' && next !== 'grid' && next !== 'list' )
-			return
+	function chooseView(next: string | undefined) {
+		if (next !== 'masonry' && next !== 'grid' && next !== 'list') return
 
 		view = next
 
 		try {
-			localStorage.setItem( VIEW_KEY, next )
+			localStorage.setItem(VIEW_KEY, next)
 		} catch {
 			// Storage blocked: the choice lasts for this visit.
 		}
 	}
 
-	function chooseKind( next : string | undefined ) {
-		if ( next !== 'image' && next !== 'document' )
-			return
+	function chooseKind(next: string | undefined) {
+		if (next !== 'image' && next !== 'document') return
 
 		kind = next
 
-		if ( !loaded[ next ] || feeds[ next ].search !== query )
-			refresh( next )
+		if (!loaded[next] || feeds[next].search !== query) refresh(next)
 	}
 
-	async function upload( files : File[] ) {
+	async function upload(files: File[]) {
 		uploading = true
-		const rows = await uploadMedia( files )
+		const rows = await uploadMedia(files)
 
 		uploading = false
-		feeds.image.add( rows )
-		feeds.document.add( rows )
-		used += rows.reduce( ( sum, row ) => sum + row.size, 0 )
+		feeds.image.add(rows)
+		feeds.document.add(rows)
+		used += rows.reduce((sum, row) => sum + row.size, 0)
 	}
 
-	async function remove( item : MediaRow ) : Promise<boolean> {
+	async function remove(item: MediaRow): Promise<boolean> {
 		try {
-			await http.delete( `/api/media/${ item.id }` )
-			feeds[ item.kind ].remove( item.id )
-			used = Math.max( 0, used - item.size )
-			toast.success( m.media_deleted() )
+			await http.delete(`/api/media/${item.id}`)
+			feeds[item.kind].remove(item.id)
+			used = Math.max(0, used - item.size)
+			toast.success(m.media_deleted())
 
 			return true
-		} catch ( caught ) {
-			toast.error( errorMessage( caught ) )
+		} catch (caught) {
+			toast.error(errorMessage(caught))
 
 			return false
 		}
 	}
 
-	async function publish( item : MediaRow, value : boolean ) : Promise<void> {
+	async function publish(item: MediaRow, value: boolean): Promise<void> {
 		try {
-			feeds[ item.kind ].replace( await http.patch<MediaRow>( `/api/media/${ item.id }`, { public: value } ) )
-		} catch ( caught ) {
-			toast.error( errorMessage( caught ) )
+			feeds[item.kind].replace(await http.patch<MediaRow>(`/api/media/${item.id}`, { public: value }))
+		} catch (caught) {
+			toast.error(errorMessage(caught))
 		}
 	}
 
 	const views = [
 		{ value: 'masonry', label: m.media_view_masonry(), icon: GalleryVerticalEndIcon },
 		{ value: 'grid', label: m.media_view_grid(), icon: LayoutGridIcon },
-		{ value: 'list', label: m.media_view_list(), icon: ListIcon }
+		{ value: 'list', label: m.media_view_list(), icon: ListIcon },
 	]
 </script>
 
@@ -135,20 +131,22 @@
 			<p class="text-sm text-muted-foreground">{m.media_desc()}</p>
 		</div>
 		<div class="flex w-full flex-col gap-1.5 sm:w-56">
-			<span class={[ 'text-xs tabular-nums', full ? 'text-destructive' : 'text-muted-foreground' ]}>
-				{data.storage.quota === null ? m.media_storage_used( { used: formatBytes( used ) } ) : m.media_storage_of( { used: formatBytes( used ), quota: formatBytes( data.storage.quota ) } )}
+			<span class={['text-xs tabular-nums', full ? 'text-destructive' : 'text-muted-foreground']}>
+				{data.storage.quota === null
+					? m.media_storage_used({ used: formatBytes(used) })
+					: m.media_storage_of({ used: formatBytes(used), quota: formatBytes(data.storage.quota) })}
 			</span>
 			{#if data.storage.quota !== null}
-				<Progress value={Math.min( used, data.storage.quota )} max={data.storage.quota} aria-label={m.media_storage()} />
+				<Progress value={Math.min(used, data.storage.quota)} max={data.storage.quota} aria-label={m.media_storage()} />
 			{/if}
 		</div>
 	</div>
 
 	{#if data.canUpload}
 		<MediaDropzone
-			accept={`${ ACCEPT.image },${ ACCEPT.document }`}
+			accept={`${ACCEPT.image},${ACCEPT.document}`}
 			title={m.media_drop()}
-			hint={`${ m.media_drop_images() } · ${ m.media_drop_documents() }`}
+			hint={`${m.media_drop_images()} · ${m.media_drop_documents()}`}
 			disabled={uploading}
 			onfiles={upload}
 		/>
@@ -165,11 +163,11 @@
 			<InputGroup.Addon><SearchIcon /></InputGroup.Addon>
 		</InputGroup.Root>
 
-		<span class="text-sm text-muted-foreground sm:ms-auto">{m.media_count( { shown: feed.rows.length, total: feed.total } )}</span>
+		<span class="text-sm text-muted-foreground sm:ms-auto">{m.media_count({ shown: feed.rows.length, total: feed.total })}</span>
 
 		{#if kind === 'image'}
 			<ToggleGroup.Root type="single" variant="outline" size="sm" value={view} onValueChange={chooseView} aria-label={m.media_view()}>
-				{#each views as option ( option.value )}
+				{#each views as option (option.value)}
 					<ToggleGroup.Item value={option.value} aria-label={option.label} title={option.label}><option.icon /></ToggleGroup.Item>
 				{/each}
 			</ToggleGroup.Root>
@@ -177,10 +175,17 @@
 	</div>
 
 	{#if feed.rows.length}
-		<MediaGrid items={feed.rows} {view} onselect={( _, at ) => { index = at; viewing = true }} />
+		<MediaGrid
+			items={feed.rows}
+			{view}
+			onselect={(_, at) => {
+				index = at
+				viewing = true
+			}}
+		/>
 		{#if feed.more}
 			<div class="flex justify-center">
-				<Button variant="outline" disabled={feed.loading} onclick={() => feed.load( true )}>
+				<Button variant="outline" disabled={feed.loading} onclick={() => feed.load(true)}>
 					{#if feed.loading}<Spinner data-icon="inline-start" />{/if}{m.media_more()}
 				</Button>
 			</div>
@@ -195,4 +200,10 @@
 	{/if}
 </div>
 
-<MediaLightbox items={feed.rows} bind:index bind:open={viewing} ondelete={data.canDelete ? remove : undefined} onpublic={data.canPublish ? publish : undefined} />
+<MediaLightbox
+	items={feed.rows}
+	bind:index
+	bind:open={viewing}
+	ondelete={data.canDelete ? remove : undefined}
+	onpublic={data.canPublish ? publish : undefined}
+/>

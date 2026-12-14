@@ -1,6 +1,7 @@
 # app-ts-sv
 
-SvelteKit + Svelte 5 + Tailwind 4 + shadcn-svelte template (Bun).
+SvelteKit + Svelte 5 + Tailwind 4 + shadcn-svelte template (Bun, plus Node 24 or 22.18+ for the
+Vite+ toolchain).
 
 ```bash
 bun install
@@ -874,7 +875,8 @@ bun run test:watch     # watch mode
 bun run test:coverage  # + coverage report in /coverage
 ```
 
-Two Vitest projects, chosen by file name (config in `vite.config.ts`):
+Two Vitest projects, chosen by file name (config in `vite.config.ts`). Tests import from
+`vite-plus/test`, the Vitest that Vite+ bundles:
 
 | File | Runs in | For |
 |---|---|---|
@@ -885,12 +887,12 @@ Put the test next to the file it tests. Component tests have no SvelteKit runtim
 route `$app/*` to the test kit in `src/lib/test/`:
 
 ```ts
-vi.mock( '$app/state', () => import( '#lib/test/app-state.svelte.js' ) )      // page, navigating, setPath()
-vi.mock( '$app/navigation', () => import( '#lib/test/app-navigation.js' ) )   // goto spy, attemptNavigation()
+vi.mock('$app/state', () => import('#lib/test/app-state.svelte.js')) // page, navigating, setPath()
+vi.mock('$app/navigation', () => import('#lib/test/app-navigation.js')) // goto spy, attemptNavigation()
 ```
 
 `render()` from `vitest-browser-svelte` returns a promise — `await` it. Query the way a
-user would (`page.getByRole( 'button', { name: 'Save' } )`) and assert with
+user would (`page.getByRole('button', { name: 'Save' })`) and assert with
 `expect.element(…)`, which retries until the DOM settles. Text matches whole: `getByText`
 and `toHaveTextContent` want the element's full text, so a part or a RegExp goes through
 `toMatchTextContent` or `{ exact: false }`. Playwright is pinned to the
@@ -898,12 +900,23 @@ version whose Chromium is installed; after bumping it, run `bunx playwright inst
 
 ## Lint and CI
 
-`bun run lint` (ESLint, `eslint.config.js`) checks the house style as the template writes
-it — tabs, no semicolons, single quotes, spaces inside parentheses, brackets, braces and
-`${ }`, an `if` body on its own line — plus typescript-eslint's and eslint-plugin-svelte's
-recommended rules; `bun run lint:fix` repairs what it can. Vendored `ui/` components,
-generated code and the agent skills are left alone. Colons aligned in a column stay a
-convention: the config says which rules can't describe the template's style, and why.
+The toolchain is [Vite+](https://viteplus.dev) ( `vp`, the `vite-plus` package ): one config,
+`vite.config.ts`, for dev, build, tests, formatting and lint. `bun run lint` is `vp check`, where a
+warning fails too:
+Oxfmt checks the format ( tabs, single quotes, no semicolons, print width 160 ), then Oxlint
+runs ESLint's and typescript-eslint's recommended rules, its own correctness category and the
+type-aware rules. `bun run lint:fix` repairs both. Vendored `ui/` components, generated code and
+the agent skills are left alone; so are Markdown, JSON, YAML, CSS and HTML, for now. A rule
+switched off in the config says why.
+
+Oxlint reads a component's `<script>` only, so no rule sees markup: `svelte-check` judges the
+compiler's warnings, and `src/lib/raw-html-coverage.test.ts` holds every `{@html}` to an
+allowlist that says why each one is safe. In an editor, the `VoidZero.vite-plus-extension-pack`
+extensions format on save and show lint as you type.
+
+Vite, Vitest and vite-plus are one pinned set ( `overrides` in `package.json` ): upgrade them
+together with `bunx vite-plus@latest migrate --no-interactive --no-hooks --no-editor --no-agent`,
+never one alone. Formatting moved to Oxfmt in one commit, which `.git-blame-ignore-revs` skips.
 
 `.github/workflows/ci.yml` runs on every push and pull request: install, `svelte-check`, lint,
 both test projects (with Playwright's Chromium) and the build.

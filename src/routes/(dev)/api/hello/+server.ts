@@ -9,30 +9,29 @@ import type { RequestHandler } from './$types'
 const PLANS = [
 	{ id: 'starter', name: 'Starter', price: 0 },
 	{ id: 'pro', name: 'Pro', price: 29 },
-	{ id: 'team', name: 'Team', price: 99 }
+	{ id: 'team', name: 'Team', price: 99 },
 ]
 
 export type HelloResponse = {
-	ok   : true
-	data : {
-		message  : string
-		locale   : string
-		servedAt : string
-		plans    : typeof PLANS
+	ok: true
+	data: {
+		message: string
+		locale: string
+		servedAt: string
+		plans: typeof PLANS
 	}
 }
 
-export const GET : RequestHandler = () => {
-	if ( !dev )
-		error( 404 )
+export const GET: RequestHandler = () => {
+	if (!dev) error(404)
 
-	return Response.json( {
-		ok  : true,
+	return Response.json({
+		ok: true,
 		data: {
-			message : m.api_greeting(),
-			locale  : getLocale(),
+			message: m.api_greeting(),
+			locale: getLocale(),
 			servedAt: new Date().toISOString(),
-			plans   : PLANS
-		}
-	} satisfies HelloResponse )
+			plans: PLANS,
+		},
+	} satisfies HelloResponse)
 }

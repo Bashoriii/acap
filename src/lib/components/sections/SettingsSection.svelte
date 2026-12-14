@@ -5,10 +5,14 @@
 	        the left, the controls on the right — a reader scans the left column for the thing
 	        they came to change and never meets a control without the sentence saying what it
 	        governs. Groups are divided by hairlines, not boxed one card each. */
-	let { title, description, children } : {
-		title          : string
-		description ?  : string
-		children       : Snippet
+	let {
+		title,
+		description,
+		children,
+	}: {
+		title: string
+		description?: string
+		children: Snippet
 	} = $props()
 </script>
 

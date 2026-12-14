@@ -17,47 +17,51 @@ import { dev } from '$app/env'
 
         Secrets never reach the log: the paths below are redacted wherever they appear in
         the logged object, one level down included. */
-const REDACT = [ 'password', 'secret', 'token', 'cookie', 'authorization', 'headers.cookie', 'headers.authorization', '*.password', '*.secret', '*.token' ]
+const REDACT = ['password', 'secret', 'token', 'cookie', 'authorization', 'headers.cookie', 'headers.authorization', '*.password', '*.secret', '*.token']
 
 // pino-pretty is a dev dependency: this branch, and its import, leave the production build.
-const stream = dev ? ( await import( 'pino-pretty' ) ).default( { translateTime: 'SYS:HH:MM:ss.l', ignore: 'pid,hostname', singleLine: true } ) : undefined
+const stream = dev ? (await import('pino-pretty')).default({ translateTime: 'SYS:HH:MM:ss.l', ignore: 'pid,hostname', singleLine: true }) : undefined
 
 // A logger with these rules, writing to `destination` ( default: stdout, or pretty in dev ).
-export const createLog = ( destination : DestinationStream | undefined = stream, level = process.env.LOG_LEVEL || 'info' ) : Logger => pino( {
-	level,
-	timestamp : pino.stdTimeFunctions.isoTime,
-	redact    : { paths: REDACT, censor: '[redacted]' },
-	// The level's name, not its number: what a reader ( and most collectors ) expect.
-	formatters: { level: ( label ) => ( { level: label } ) }
-}, destination )
+export const createLog = (destination: DestinationStream | undefined = stream, level = process.env.LOG_LEVEL || 'info'): Logger =>
+	pino(
+		{
+			level,
+			timestamp: pino.stdTimeFunctions.isoTime,
+			redact: { paths: REDACT, censor: '[redacted]' },
+			// The level's name, not its number: what a reader ( and most collectors ) expect.
+			formatters: { level: (label) => ({ level: label }) },
+		},
+		destination,
+	)
 
 export const baseLog = createLog()
 
 const current = new AsyncLocalStorage<Logger>()
 
 // Run `fn` with `bindings` on every line logged inside it.
-export const withLog = <T>( bindings : Record<string, unknown>, fn : () => T ) : T => current.run( ( current.getStore() ?? baseLog ).child( bindings ), fn )
+export const withLog = <T>(bindings: Record<string, unknown>, fn: () => T): T => current.run((current.getStore() ?? baseLog).child(bindings), fn)
 
 type Level = 'trace' | 'debug' | 'info' | 'warn' | 'error' | 'fatal'
 
 // The message alone, or pino's ( fields, message ): `err` in the fields is serialised with
 // its stack.
-type Write = ( first : string | Record<string, unknown>, message ?: string ) => void
+type Write = (first: string | Record<string, unknown>, message?: string) => void
 
-const at = ( level : Level ) : Write => ( first, message ) => {
-	const logger = current.getStore() ?? baseLog
+const at =
+	(level: Level): Write =>
+	(first, message) => {
+		const logger = current.getStore() ?? baseLog
 
-	if ( typeof first === 'string' )
-		logger[ level ]( first )
-	else
-		logger[ level ]( first, message )
-}
+		if (typeof first === 'string') logger[level](first)
+		else logger[level](first, message)
+	}
 
 export const log = {
-	trace: at( 'trace' ),
-	debug: at( 'debug' ),
-	info : at( 'info' ),
-	warn : at( 'warn' ),
-	error: at( 'error' ),
-	fatal: at( 'fatal' )
+	trace: at('trace'),
+	debug: at('debug'),
+	info: at('info'),
+	warn: at('warn'),
+	error: at('error'),
+	fatal: at('fatal'),
 }

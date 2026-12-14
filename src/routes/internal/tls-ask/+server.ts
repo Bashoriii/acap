@@ -10,21 +10,18 @@ import { normaliseHost, subdomainOf, tenancy } from '#lib/server/tenant.js'
 
         Caddy calls the app on the internal network; the public side never reaches /internal
         ( the Caddyfile aborts it ). */
-export const GET = async( { url } ) => {
-	const domain = url.searchParams.get( 'domain' )
+export const GET = async ({ url }) => {
+	const domain = url.searchParams.get('domain')
 
-	if ( !domain )
-		error( 400, 'domain is required' )
+	if (!domain) error(400, 'domain is required')
 
-	if ( tenancy() !== 'shared' )
-		error( 404, 'Not found' )
+	if (tenancy() !== 'shared') error(404, 'Not found')
 
-	const host = normaliseHost( domain )
-	const sub = subdomainOf( host, process.env.APP_DOMAIN || 'localhost' )
-	const tenant = await prisma.tenant.findFirst( { where: { status: 'active', OR: [ { domain: host }, ...( sub ? [ { slug: sub } ] : [] ) ] }, select: { id: true } } )
+	const host = normaliseHost(domain)
+	const sub = subdomainOf(host, process.env.APP_DOMAIN || 'localhost')
+	const tenant = await prisma.tenant.findFirst({ where: { status: 'active', OR: [{ domain: host }, ...(sub ? [{ slug: sub }] : [])] }, select: { id: true } })
 
-	if ( !tenant )
-		error( 404, 'Not found' )
+	if (!tenant) error(404, 'Not found')
 
-	return new Response( 'ok' )
+	return new Response('ok')
 }

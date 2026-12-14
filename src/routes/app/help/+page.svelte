@@ -9,17 +9,19 @@
 
 	let { data } = $props()
 
-	let query = $state( '' )
+	let query = $state('')
 
 	// Words in the title or summary, any order, any case.
-	const found = $derived.by( () => {
-		const words = query.toLowerCase().split( /\s+/ ).filter( Boolean )
+	const found = $derived.by(() => {
+		const words = query.toLowerCase().split(/\s+/).filter(Boolean)
 
-		return data.articles.filter( ( article ) => words.every( ( word ) => `${ article.title } ${ article.summary }`.toLowerCase().includes( word ) ) )
-	} )
-	const groups = $derived( ( Object.keys( HELP_CATEGORIES ) as HelpCategory[] )
-		.map( ( category ) => ( { category, articles: found.filter( ( article ) => article.category === category ) } ) )
-		.filter( ( group ) => group.articles.length ) )
+		return data.articles.filter((article) => words.every((word) => `${article.title} ${article.summary}`.toLowerCase().includes(word)))
+	})
+	const groups = $derived(
+		(Object.keys(HELP_CATEGORIES) as HelpCategory[])
+			.map((category) => ({ category, articles: found.filter((article) => article.category === category) }))
+			.filter((group) => group.articles.length),
+	)
 </script>
 
 <svelte:head>
@@ -37,15 +39,15 @@
 		<InputGroup.Addon><SearchIcon /></InputGroup.Addon>
 	</InputGroup.Root>
 
-	{#each groups as group ( group.category )}
+	{#each groups as group (group.category)}
 		<section class="flex flex-col gap-3" aria-labelledby="help-{group.category}">
-			<h2 id="help-{group.category}" class="text-xs font-semibold text-muted-foreground">{HELP_CATEGORIES[ group.category ]()}</h2>
+			<h2 id="help-{group.category}" class="text-xs font-semibold text-muted-foreground">{HELP_CATEGORIES[group.category]()}</h2>
 			<Item.Group class="rounded-lg border">
-				{#each group.articles as article, index ( article.id )}
+				{#each group.articles as article, index (article.id)}
 					{#if index}<Item.Separator />{/if}
 					<Item.Root>
-						{#snippet child( { props } )}
-							<a {...props} href={helpHref( page.url, article.id )} data-sveltekit-replacestate data-sveltekit-reset="false">
+						{#snippet child({ props })}
+							<a {...props} href={helpHref(page.url, article.id)} data-sveltekit-replacestate data-sveltekit-reset="false">
 								<Item.Content>
 									<Item.Title>{article.title}</Item.Title>
 									<Item.Description>{article.summary}</Item.Description>

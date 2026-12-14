@@ -5,14 +5,13 @@
 	import { m } from '#lib/paraglide/messages.js'
 
 	// Nothing leaves the page: an "upload" shows the cropped square and its size.
-	let image = $state<string | null>( null )
-	let size = $state( 0 )
+	let image = $state<string | null>(null)
+	let size = $state(0)
 
-	async function upload( picture : Blob ) {
-		if ( image )
-			URL.revokeObjectURL( image )
+	async function upload(picture: Blob) {
+		if (image) URL.revokeObjectURL(image)
 
-		image = URL.createObjectURL( picture )
+		image = URL.createObjectURL(picture)
 		size = picture.size
 	}
 
@@ -31,7 +30,7 @@
 		{#if image}
 			<div class="flex items-end gap-4">
 				<img src={image} alt="" class="size-32 rounded-lg border" />
-				<span class="text-sm text-muted-foreground">512 × 512 WebP · {formatBytes( size )}</span>
+				<span class="text-sm text-muted-foreground">512 × 512 WebP · {formatBytes(size)}</span>
 			</div>
 		{/if}
 	</Card.Content>

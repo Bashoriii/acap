@@ -5,9 +5,9 @@
 
 	// A plain error page for every route: each project designs its own later. Not-found and
 	// server errors get friendly words; anything else shows the error's own message.
-	const status = $derived( page.status )
-	const title = $derived( status === 404 ? m.error_404() : status >= 500 ? m.error_500() : m.error_title() )
-	const detail = $derived( status === 404 ? m.error_404_desc() : status >= 500 ? m.error_500_desc() : page.error?.message ?? '' )
+	const status = $derived(page.status)
+	const title = $derived(status === 404 ? m.error_404() : status >= 500 ? m.error_500() : m.error_title())
+	const detail = $derived(status === 404 ? m.error_404_desc() : status >= 500 ? m.error_500_desc() : (page.error?.message ?? ''))
 </script>
 
 <svelte:head>

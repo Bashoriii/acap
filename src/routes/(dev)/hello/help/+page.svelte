@@ -11,7 +11,7 @@
 		<Card.Description>{m.demo_help_desc()}</Card.Description>
 	</Card.Header>
 	<Card.Content class="flex flex-col gap-3">
-		{#each HELP_ARTICLES as article ( article.id )}
+		{#each HELP_ARTICLES as article (article.id)}
 			<div class="flex flex-wrap items-center gap-x-4 gap-y-1">
 				<code class="w-40 text-xs text-muted-foreground">{article.id}</code>
 				<HelpLink doc={article.id} />

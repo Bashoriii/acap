@@ -6,12 +6,12 @@
 	import type { Customer } from '../../demo-data'
 
 	// RemotePicker over the mock customers endpoint ( 137 rows, searched and paged there ).
-	const toOption = ( customer : Customer ) : PickerOption => ( { value: customer.id, label: customer.name, hint: customer.email } )
+	const toOption = (customer: Customer): PickerOption => ({ value: customer.id, label: customer.name, hint: customer.email })
 
-	let owner = $state<string | null>( null )
-	let ownerName = $state( '' )
-	let team = $state<string[]>( [] )
-	let chosen = $state<PickerOption[]>( [] )
+	let owner = $state<string | null>(null)
+	let ownerName = $state('')
+	let team = $state<string[]>([])
+	let chosen = $state<PickerOption[]>([])
 </script>
 
 <svelte:head>
@@ -43,8 +43,16 @@
 		</Card.Header>
 		<Card.Content class="flex flex-col gap-3">
 			<Label for="demo-team">{m.demo_picker_team()}</Label>
-			<RemotePicker id="demo-team" path="/api/hello/customers" {toOption} multiple bind:values={team} bind:selected={chosen} params={{ 'f.plan': [ 'pro', 'team' ] }} />
-			<p class="text-xs text-muted-foreground">values: <code>{JSON.stringify( team )}</code></p>
+			<RemotePicker
+				id="demo-team"
+				path="/api/hello/customers"
+				{toOption}
+				multiple
+				bind:values={team}
+				bind:selected={chosen}
+				params={{ 'f.plan': ['pro', 'team'] }}
+			/>
+			<p class="text-xs text-muted-foreground">values: <code>{JSON.stringify(team)}</code></p>
 		</Card.Content>
 	</Card.Root>
 </div>

@@ -8,7 +8,7 @@
 	let { data, children } = $props()
 
 	// The active theme ( the client config's, see vite.config.ts ), under its .theme-<id> class.
-	const site = $derived( siteChrome( { signUp: data.signUp, logo: data.brand?.logo, site: data.site } ) )
+	const site = $derived(siteChrome({ signUp: data.signUp, logo: data.brand?.logo, site: data.site }))
 </script>
 
 <div class="theme-{id} min-h-svh">

@@ -5,16 +5,16 @@ import * as v from 'valibot'
         a signed-out visitor sees them too. Pages get URLs ( `Brand` ); the settings form
         edits ids ( `BrandSetting` ). */
 export type Brand = {
-	name    : string
-	logo    : string | null
-	favicon : string | null
+	name: string
+	logo: string | null
+	favicon: string | null
 }
 
-const mediaId = v.nullable( v.pipe( v.string(), v.uuid() ) )
+const mediaId = v.nullable(v.pipe(v.string(), v.uuid()))
 
-export const brandSchema = v.object( {
-	logo   : mediaId,
-	favicon: mediaId
-} )
+export const brandSchema = v.object({
+	logo: mediaId,
+	favicon: mediaId,
+})
 
 export type BrandSetting = v.InferOutput<typeof brandSchema>

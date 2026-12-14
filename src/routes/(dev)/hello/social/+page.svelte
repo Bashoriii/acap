@@ -21,10 +21,17 @@
 		<Card.Description>{m.demo_social_buttons()}</Card.Description>
 	</Card.Header>
 	<Card.Content>
-		<SocialButtons providers={[ 'google', 'apple' ]} action="?/social" />
+		<SocialButtons providers={['google', 'apple']} action="?/social" />
 	</Card.Content>
 </Card.Root>
 
 <p class="text-sm text-muted-foreground">ConnectedAccounts · {m.demo_social_accounts()}</p>
-<ConnectedAccounts accounts={[ { provider: 'google', connected: true }, { provider: 'apple', connected: false } ]} canDisconnect message={form?.said} />
-<ConnectedAccounts accounts={[ { provider: 'google', connected: true } ]} canDisconnect={false} />
+<ConnectedAccounts
+	accounts={[
+		{ provider: 'google', connected: true },
+		{ provider: 'apple', connected: false },
+	]}
+	canDisconnect
+	message={form?.said}
+/>
+<ConnectedAccounts accounts={[{ provider: 'google', connected: true }]} canDisconnect={false} />

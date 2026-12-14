@@ -13,11 +13,11 @@
 	let { data } = $props()
 
 	// svelte-ignore state_referenced_locally
-	const form = superForm( data.form, { validators: valibot( resetSchema ) } )
+	const form = superForm(data.form, { validators: valibot(resetSchema) })
 	const { form: values, errors, message, submitting, enhance } = form
-	const shown = ( messages ?: string[] ) => messages?.map( ( text ) => ( { message: text } ) )
+	const shown = (messages?: string[]) => messages?.map((text) => ({ message: text }))
 
-	const title = $derived( data.invite ? m.auth_invite_title() : m.auth_reset_title() )
+	const title = $derived(data.invite ? m.auth_invite_title() : m.auth_reset_title())
 </script>
 
 <svelte:head>
@@ -28,7 +28,7 @@
 	{#if data.valid}
 		<Card.Header>
 			<Card.Title><h1 class="text-xl">{title}</h1></Card.Title>
-			<Card.Description>{data.invite ? m.auth_invite_desc( { name: data.name } ) : m.auth_reset_desc()}</Card.Description>
+			<Card.Description>{data.invite ? m.auth_invite_desc({ name: data.name }) : m.auth_reset_desc()}</Card.Description>
 		</Card.Header>
 		<Card.Content>
 			<form method="POST" use:enhance novalidate>
@@ -42,15 +42,29 @@
 
 					<Field.Field data-invalid={$errors.newPassword ? true : undefined}>
 						<Field.Label for="newPassword">{m.auth_new_password()}</Field.Label>
-						<Input id="newPassword" name="newPassword" type="password" autocomplete="new-password" bind:value={$values.newPassword} aria-invalid={$errors.newPassword ? true : undefined} />
+						<Input
+							id="newPassword"
+							name="newPassword"
+							type="password"
+							autocomplete="new-password"
+							bind:value={$values.newPassword}
+							aria-invalid={$errors.newPassword ? true : undefined}
+						/>
 						<Field.Description>{m.auth_password_hint()}</Field.Description>
-						<Field.Error errors={shown( $errors.newPassword )} />
+						<Field.Error errors={shown($errors.newPassword)} />
 					</Field.Field>
 
 					<Field.Field data-invalid={$errors.confirmPassword ? true : undefined}>
 						<Field.Label for="confirmPassword">{m.auth_confirm_password()}</Field.Label>
-						<Input id="confirmPassword" name="confirmPassword" type="password" autocomplete="new-password" bind:value={$values.confirmPassword} aria-invalid={$errors.confirmPassword ? true : undefined} />
-						<Field.Error errors={shown( $errors.confirmPassword )} />
+						<Input
+							id="confirmPassword"
+							name="confirmPassword"
+							type="password"
+							autocomplete="new-password"
+							bind:value={$values.confirmPassword}
+							aria-invalid={$errors.confirmPassword ? true : undefined}
+						/>
+						<Field.Error errors={shown($errors.confirmPassword)} />
 					</Field.Field>
 
 					<Button type="submit" class="w-full" disabled={$submitting}>

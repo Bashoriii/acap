@@ -2,7 +2,7 @@
 	import { Badge } from '#lib/components/ui/badge/index.js'
 	import { m } from '#lib/paraglide/messages.js'
 
-	let { banned, invited = false } : { banned : boolean, invited ?: boolean } = $props()
+	let { banned, invited = false }: { banned: boolean; invited?: boolean } = $props()
 </script>
 
 {#if banned}

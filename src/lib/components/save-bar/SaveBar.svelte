@@ -42,60 +42,60 @@
 		leaveConfirmLabel = m.savebar_leave_confirm(),
 		cancelLabel = m.savebar_cancel(),
 		children,
-		class: className
-	} : {
+		class: className,
+	}: {
 		// Dirty flag that reveals the bar. Omit for an always-on bar.
-		show ?               : boolean
+		show?: boolean
 		// Dirty gate for an always-on bar. Omit for the `show`-driven behaviour.
-		dirty ?              : boolean
+		dirty?: boolean
 		// In flight: spinner on Save, Discard/Save locked, navigation not guarded.
 		// Page-specific actions ( children ) are the caller's to disable.
-		saving ?             : boolean
+		saving?: boolean
 		// Block saving ( e.g. invalid form ). Does not affect other actions.
-		disabled ?           : boolean
-		message ?            : string
-		saveLabel ?          : string
+		disabled?: boolean
+		message?: string
+		saveLabel?: string
 		// 'submit' submits the enclosing <form> — put the bar INSIDE the form.
-		saveType ?           : 'button' | 'submit'
-		onsave ?             : () => void
+		saveType?: 'button' | 'submit'
+		onsave?: () => void
 		// The undo. Rendered only when a handler is given.
-		ondiscard ?          : () => void
-		discardLabel ?       : string
+		ondiscard?: () => void
+		discardLabel?: string
 		// Discard sits one target away from Save; confirm by default.
-		confirmDiscard ?     : boolean
+		confirmDiscard?: boolean
 		// Only takes effect when the caller reports dirtiness ( `show` or `dirty` ).
-		guardNavigation ?    : boolean
-		discardTitle ?       : string
-		discardDescription ? : string
-		discardConfirmLabel ?: string
-		leaveTitle ?         : string
-		leaveDescription ?   : string
-		leaveConfirmLabel ?  : string
-		cancelLabel ?        : string
+		guardNavigation?: boolean
+		discardTitle?: string
+		discardDescription?: string
+		discardConfirmLabel?: string
+		leaveTitle?: string
+		leaveDescription?: string
+		leaveConfirmLabel?: string
+		cancelLabel?: string
 		// Page-specific extra actions ( <SaveBarAction> ), placed before Discard/Save.
-		children ?           : Snippet
-		class ?              : string
+		children?: Snippet
+		class?: string
 	} = $props()
 
-	const visible = $derived( show ?? true )
-	const isDirty = $derived( dirty ?? show ?? true )
+	const visible = $derived(show ?? true)
+	const isDirty = $derived(dirty ?? show ?? true)
 
 	// An always-on bar with neither prop reads as permanently dirty; guarding on that
 	// would trap the user on the page. So the guard needs evidence of dirty tracking.
-	const guarded = $derived( guardNavigation && ( dirty !== undefined || show !== undefined ) )
-	const canSave = $derived( visible && isDirty && !saving && !disabled )
+	const guarded = $derived(guardNavigation && (dirty !== undefined || show !== undefined))
+	const canSave = $derived(visible && isDirty && !saving && !disabled)
 
-	let confirmOpen = $state( false )
-	let intent = $state<'discard' | 'leave'>( 'discard' )
-	let saveElement = $state<HTMLButtonElement | null>( null )
+	let confirmOpen = $state(false)
+	let intent = $state<'discard' | 'leave'>('discard')
+	let saveElement = $state<HTMLButtonElement | null>(null)
 
 	// The navigation the guard cancelled. `delta` is set for Back/Forward ( popstate ).
-	let pending : { url : URL, delta ?: number } | null = null
+	let pending: { url: URL; delta?: number } | null = null
 	// Set while replaying a confirmed navigation so the guard lets that one through.
 	let leaving = false
 
-	function requestDiscard() : void {
-		if ( !confirmDiscard ) {
+	function requestDiscard(): void {
+		if (!confirmDiscard) {
 			ondiscard?.()
 
 			return
@@ -105,10 +105,10 @@
 		confirmOpen = true
 	}
 
-	function proceed() : void {
+	function proceed(): void {
 		confirmOpen = false
 
-		if ( intent === 'discard' ) {
+		if (intent === 'discard') {
 			ondiscard?.()
 
 			return
@@ -118,53 +118,47 @@
 
 		pending = null
 
-		if ( !next )
-			return
+		if (!next) return
 
 		leaving = true
 
 		// Replay as the same kind of move: Back/Forward re-walks history ( `goto` would
 		// push a new entry and turn a Back into a forward step ); everything else pushes.
-		if ( next.delta )
-			history.go( next.delta )
+		if (next.delta) history.go(next.delta)
 		else
 			// A URL SvelteKit already resolved ( base included ), replayed.
-			void goto( next.url )
+			void goto(next.url)
 	}
 
 	// Registered unconditionally ( must run during init ); decides per navigation.
-	beforeNavigate( ( navigation ) => {
+	beforeNavigate((navigation) => {
 		// Shallow ( a table writing its query to the address ): the page and its edits stay.
-		if ( navigation.shallow )
-			return
+		if (navigation.shallow) return
 
-		if ( leaving ) {
+		if (leaving) {
 			leaving = false
 
 			return
 		}
 
-		if ( !guarded || !isDirty || saving )
-			return
+		if (!guarded || !isDirty || saving) return
 
 		navigation.cancel()
 
 		// Leaving the document ( tab close, reload, external link ): cancel() hands over
 		// to the browser's own unload prompt — the only thing that can gate an unload.
-		if ( navigation.willUnload || !navigation.to )
-			return
+		if (navigation.willUnload || !navigation.to) return
 
 		pending = {
-			url  : navigation.to.url,
-			delta: navigation.type === 'popstate' ? navigation.delta : undefined
+			url: navigation.to.url,
+			delta: navigation.type === 'popstate' ? navigation.delta : undefined,
 		}
 		intent = 'leave'
 		confirmOpen = true
-	} )
+	})
 
-	function onkeydown( event : KeyboardEvent ) : void {
-		if ( !isSaveShortcut( event ) || !canSave )
-			return
+	function onkeydown(event: KeyboardEvent): void {
+		if (!isSaveShortcut(event) || !canSave) return
 
 		event.preventDefault()
 
@@ -172,13 +166,13 @@
 		saveElement?.click()
 	}
 
-	const motion = $derived( prefersReducedMotion.current
-		? { y: 0, duration: 0 }
-		: { y: 16, duration: 220 } )
+	const motion = $derived(prefersReducedMotion.current ? { y: 0, duration: 0 } : { y: 16, duration: 220 })
 
-	const dialog = $derived( intent === 'discard'
-		? { title: discardTitle, description: discardDescription, action: discardConfirmLabel }
-		: { title: leaveTitle, description: leaveDescription, action: leaveConfirmLabel } )
+	const dialog = $derived(
+		intent === 'discard'
+			? { title: discardTitle, description: discardDescription, action: discardConfirmLabel }
+			: { title: leaveTitle, description: leaveDescription, action: leaveConfirmLabel },
+	)
 </script>
 
 <svelte:window {onkeydown} />
@@ -191,7 +185,7 @@
 			class={cn(
 				'border-border bg-popover text-popover-foreground pointer-events-auto flex max-w-[calc(100vw-2rem)] items-center gap-2 rounded-full border p-2 shadow-lg',
 				message && isDirty && 'sm:pl-5',
-				className
+				className,
 			)}
 		>
 			<Tooltip.Provider delayDuration={150}>

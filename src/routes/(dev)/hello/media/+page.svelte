@@ -8,28 +8,28 @@
 
 	// The media components against a mock library ( /api/hello/media: generated pictures,
 	// nothing stored ). The real library is /app/media.
-	const feed = new MediaFeed( { kind: 'image', endpoint: '/api/hello/media', take: 12 } )
+	const feed = new MediaFeed({ kind: 'image', endpoint: '/api/hello/media', take: 12 })
 
-	let view = $state<MediaView>( 'masonry' )
-	let viewing = $state( false )
-	let index = $state( 0 )
-	let cover = $state<string | null>( null )
+	let view = $state<MediaView>('masonry')
+	let viewing = $state(false)
+	let index = $state(0)
+	let cover = $state<string | null>(null)
 
-	$effect( () => {
+	$effect(() => {
 		void feed.load()
-	} )
+	})
 
 	// Deleting only drops the row here.
-	async function remove( item : MediaRow ) {
-		feed.remove( item.id )
-		toast.success( m.media_deleted() )
+	async function remove(item: MediaRow) {
+		feed.remove(item.id)
+		toast.success(m.media_deleted())
 
 		return true
 	}
 
 	// Public / private only flips the row here ( every fourth mock starts public ).
-	async function publish( item : MediaRow, value : boolean ) {
-		feed.replace( { ...item, public: value } )
+	async function publish(item: MediaRow, value: boolean) {
+		feed.replace({ ...item, public: value })
 	}
 </script>
 
@@ -58,7 +58,14 @@
 		<Card.Title>{m.demo_media_grid()}</Card.Title>
 		<Card.Description>{m.demo_media_grid_desc()}</Card.Description>
 		<Card.Action>
-			<ToggleGroup.Root type="single" variant="outline" size="sm" value={view} onValueChange={( next ) => next && ( view = next as MediaView )} aria-label={m.media_view()}>
+			<ToggleGroup.Root
+				type="single"
+				variant="outline"
+				size="sm"
+				value={view}
+				onValueChange={(next) => next && (view = next as MediaView)}
+				aria-label={m.media_view()}
+			>
 				<ToggleGroup.Item value="masonry">{m.media_view_masonry()}</ToggleGroup.Item>
 				<ToggleGroup.Item value="grid">{m.media_view_grid()}</ToggleGroup.Item>
 				<ToggleGroup.Item value="list">{m.media_view_list()}</ToggleGroup.Item>
@@ -66,8 +73,20 @@
 		</Card.Action>
 	</Card.Header>
 	<Card.Content class="flex flex-col gap-4">
-		<MediaDropzone accept={ACCEPT.image} title={m.media_drop()} hint={m.media_drop_images()} onfiles={( files ) => toast( files.map( ( file ) => file.name ).join( ', ' ) )} />
-		<MediaGrid items={feed.rows} {view} onselect={( _, at ) => { index = at; viewing = true }} />
+		<MediaDropzone
+			accept={ACCEPT.image}
+			title={m.media_drop()}
+			hint={m.media_drop_images()}
+			onfiles={(files) => toast(files.map((file) => file.name).join(', '))}
+		/>
+		<MediaGrid
+			items={feed.rows}
+			{view}
+			onselect={(_, at) => {
+				index = at
+				viewing = true
+			}}
+		/>
 	</Card.Content>
 </Card.Root>
 

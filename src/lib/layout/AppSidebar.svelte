@@ -13,21 +13,21 @@
 		brand,
 		user,
 		userMenu,
-		onlogout
-	} : {
-		nav        : NavGroup[]
-		brand      : { name : string, logo ?: string | null, href ?: string }
-		user ?     : NavUserInfo
-		userMenu ? : NavUserItem[]
-		onlogout ? : () => void
+		onlogout,
+	}: {
+		nav: NavGroup[]
+		brand: { name: string; logo?: string | null; href?: string }
+		user?: NavUserInfo
+		userMenu?: NavUserItem[]
+		onlogout?: () => void
 	} = $props()
 
 	const sidebar = Sidebar.useSidebar()
 
 	// On mobile the sidebar is a sheet; close it once a link has been followed.
-	afterNavigate( () => sidebar.setOpenMobile( false ) )
+	afterNavigate(() => sidebar.setOpenMobile(false))
 
-	const searchGroups = $derived( navSearchGroups( nav, m.shell_search_general() ) )
+	const searchGroups = $derived(navSearchGroups(nav, m.shell_search_general()))
 </script>
 
 <Sidebar.Root collapsible="icon">
@@ -37,7 +37,7 @@
 
 	<Sidebar.Content>
 		<NavSearch groups={searchGroups} />
-		{#each nav as group, index ( index )}
+		{#each nav as group, index (index)}
 			<NavMain {group} />
 		{/each}
 	</Sidebar.Content>

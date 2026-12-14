@@ -35,41 +35,47 @@
 	        public or private ) and, when `ondelete` is given, delete with a confirm; when
 	        `onpublic` is given, make it public or private again. A document shows its name
 	        and a download instead of a zoomable image. */
-	let { items, index = $bindable( 0 ), open = $bindable( false ), ondelete, onpublic } : {
-		items       : MediaRow[]
-		index ?     : number
-		open ?      : boolean
+	let {
+		items,
+		index = $bindable(0),
+		open = $bindable(false),
+		ondelete,
+		onpublic,
+	}: {
+		items: MediaRow[]
+		index?: number
+		open?: boolean
 		// Answer true once it is gone; the caller removes it from `items`.
-		ondelete ?  : ( item : MediaRow ) => Promise<boolean>
+		ondelete?: (item: MediaRow) => Promise<boolean>
 		// Set `public` on it; the caller updates the row in `items`.
-		onpublic ?  : ( item : MediaRow, value : boolean ) => Promise<unknown>
+		onpublic?: (item: MediaRow, value: boolean) => Promise<unknown>
 	} = $props()
 
 	const MIN_SCALE = 1
 	const MAX_SCALE = 6
-	const slide = typeof window !== 'undefined' && matchMedia( '(prefers-reduced-motion: reduce)' ).matches ? 0 : 240
+	const slide = typeof window !== 'undefined' && matchMedia('(prefers-reduced-motion: reduce)').matches ? 0 : 240
 
 	let dialog = $state<HTMLDialogElement>()
 	let stage = $state<HTMLDivElement>()
 	let image = $state<HTMLImageElement>()
 
-	let scale = $state( 1 )
-	let tx = $state( 0 )
-	let ty = $state( 0 )
-	let smooth = $state( true )
-	let direction = $state( 1 )
-	let loaded = $state( false )
-	let fullscreen = $state( false )
-	let details = $state( true )
-	let confirming = $state( false )
-	let deleting = $state( false )
-	let publishing = $state( false )
-	let copied = $state( false )
+	let scale = $state(1)
+	let tx = $state(0)
+	let ty = $state(0)
+	let smooth = $state(true)
+	let direction = $state(1)
+	let loaded = $state(false)
+	let fullscreen = $state(false)
+	let details = $state(true)
+	let confirming = $state(false)
+	let deleting = $state(false)
+	let publishing = $state(false)
+	let copied = $state(false)
 
-	const current = $derived( items[ index ] )
-	const isImage = $derived( current?.kind === 'image' )
+	const current = $derived(items[index])
+	const isImage = $derived(current?.kind === 'image')
 
-	const clamp = ( value : number, min : number, max : number ) => Math.min( max, Math.max( min, value ) )
+	const clamp = (value: number, min: number, max: number) => Math.min(max, Math.max(min, value))
 
 	function resetView() {
 		smooth = true
@@ -80,31 +86,29 @@
 
 	// Keep a zoomed image from being dragged out of the stage.
 	function clampPan() {
-		if ( !stage || !image )
-			return
+		if (!stage || !image) return
 
-		const overflowX = Math.max( 0, ( image.offsetWidth * scale - stage.clientWidth ) / 2 )
-		const overflowY = Math.max( 0, ( image.offsetHeight * scale - stage.clientHeight ) / 2 )
+		const overflowX = Math.max(0, (image.offsetWidth * scale - stage.clientWidth) / 2)
+		const overflowY = Math.max(0, (image.offsetHeight * scale - stage.clientHeight) / 2)
 
-		tx = clamp( tx, -overflowX, overflowX )
-		ty = clamp( ty, -overflowY, overflowY )
+		tx = clamp(tx, -overflowX, overflowX)
+		ty = clamp(ty, -overflowY, overflowY)
 	}
 
 	// Zoom keeping the point under ( x, y ) where it is.
-	function zoomAt( next : number, x : number, y : number ) {
-		if ( !stage || !isImage )
-			return
+	function zoomAt(next: number, x: number, y: number) {
+		if (!stage || !isImage) return
 
 		const rect = stage.getBoundingClientRect()
-		const relX = x - ( rect.left + rect.width / 2 )
-		const relY = y - ( rect.top + rect.height / 2 )
-		const target = clamp( next, MIN_SCALE, MAX_SCALE )
+		const relX = x - (rect.left + rect.width / 2)
+		const relY = y - (rect.top + rect.height / 2)
+		const target = clamp(next, MIN_SCALE, MAX_SCALE)
 
-		tx = relX - ( target / scale ) * ( relX - tx )
-		ty = relY - ( target / scale ) * ( relY - ty )
+		tx = relX - (target / scale) * (relX - tx)
+		ty = relY - (target / scale) * (relY - ty)
 		scale = target
 
-		if ( scale === 1 ) {
+		if (scale === 1) {
 			tx = 0
 			ty = 0
 		}
@@ -112,31 +116,29 @@
 		clampPan()
 	}
 
-	function zoomBy( delta : number ) {
+	function zoomBy(delta: number) {
 		const rect = stage?.getBoundingClientRect()
 
 		smooth = true
-		zoomAt( scale + delta, rect ? rect.left + rect.width / 2 : 0, rect ? rect.top + rect.height / 2 : 0 )
+		zoomAt(scale + delta, rect ? rect.left + rect.width / 2 : 0, rect ? rect.top + rect.height / 2 : 0)
 	}
 
-	function onWheel( event : WheelEvent ) {
+	function onWheel(event: WheelEvent) {
 		event.preventDefault()
 		smooth = false
-		zoomAt( scale * ( event.deltaY < 0 ? 1.15 : 1 / 1.15 ), event.clientX, event.clientY )
+		zoomAt(scale * (event.deltaY < 0 ? 1.15 : 1 / 1.15), event.clientX, event.clientY)
 	}
 
-	function onDoubleClick( event : MouseEvent ) {
+	function onDoubleClick(event: MouseEvent) {
 		smooth = true
 
-		if ( scale > 1 )
-			resetView()
-		else
-			zoomAt( 2.5, event.clientX, event.clientY )
+		if (scale > 1) resetView()
+		else zoomAt(2.5, event.clientX, event.clientY)
 	}
 
 	// ―― » Pointer gestures: pan when zoomed, swipe when not, pinch with two fingers.
-	const pointers = new SvelteMap<number, { x : number, y : number }>()
-	let gesture = $state<'idle' | 'pan' | 'swipe' | 'pinch'>( 'idle' )
+	const pointers = new SvelteMap<number, { x: number; y: number }>()
+	let gesture = $state<'idle' | 'pan' | 'swipe' | 'pinch'>('idle')
 	let startX = 0
 	let startY = 0
 	let startTx = 0
@@ -146,18 +148,17 @@
 	let pinchDistance = 0
 	let pinchScale = 1
 
-	function onPointerDown( event : PointerEvent ) {
-		if ( event.button === 2 )
-			return
+	function onPointerDown(event: PointerEvent) {
+		if (event.button === 2) return
 
 		smooth = false
-		stage?.setPointerCapture( event.pointerId )
-		pointers.set( event.pointerId, { x: event.clientX, y: event.clientY } )
+		stage?.setPointerCapture(event.pointerId)
+		pointers.set(event.pointerId, { x: event.clientX, y: event.clientY })
 
-		if ( pointers.size === 2 ) {
-			const [ a, b ] = [ ...pointers.values() ]
+		if (pointers.size === 2) {
+			const [a, b] = [...pointers.values()]
 
-			pinchDistance = Math.hypot( a.x - b.x, a.y - b.y )
+			pinchDistance = Math.hypot(a.x - b.x, a.y - b.y)
 			pinchScale = scale
 			gesture = 'pinch'
 
@@ -173,45 +174,41 @@
 		gesture = scale > 1 ? 'pan' : 'swipe'
 	}
 
-	function onPointerMove( event : PointerEvent ) {
-		if ( !pointers.has( event.pointerId ) )
-			return
+	function onPointerMove(event: PointerEvent) {
+		if (!pointers.has(event.pointerId)) return
 
-		pointers.set( event.pointerId, { x: event.clientX, y: event.clientY } )
+		pointers.set(event.pointerId, { x: event.clientX, y: event.clientY })
 
-		if ( gesture === 'pinch' && pointers.size >= 2 ) {
-			const [ a, b ] = [ ...pointers.values() ]
+		if (gesture === 'pinch' && pointers.size >= 2) {
+			const [a, b] = [...pointers.values()]
 
-			if ( pinchDistance > 0 )
-				zoomAt( pinchScale * ( Math.hypot( a.x - b.x, a.y - b.y ) / pinchDistance ), ( a.x + b.x ) / 2, ( a.y + b.y ) / 2 )
-		} else if ( gesture === 'pan' ) {
-			tx = startTx + ( event.clientX - startX )
-			ty = startTy + ( event.clientY - startY )
+			if (pinchDistance > 0) zoomAt(pinchScale * (Math.hypot(a.x - b.x, a.y - b.y) / pinchDistance), (a.x + b.x) / 2, (a.y + b.y) / 2)
+		} else if (gesture === 'pan') {
+			tx = startTx + (event.clientX - startX)
+			ty = startTy + (event.clientY - startY)
 			clampPan()
-		} else if ( gesture === 'swipe' ) {
+		} else if (gesture === 'swipe') {
 			swipeX = event.clientX - startX
 			swipeY = event.clientY - startY
 		}
 	}
 
-	function onPointerUp( event : PointerEvent ) {
-		stage?.releasePointerCapture?.( event.pointerId )
+	function onPointerUp(event: PointerEvent) {
+		stage?.releasePointerCapture?.(event.pointerId)
 
 		const swiped = gesture === 'swipe'
 
-		pointers.delete( event.pointerId )
+		pointers.delete(event.pointerId)
 
-		if ( swiped && pointers.size === 0 && Math.abs( swipeX ) > 60 && Math.abs( swipeX ) > Math.abs( swipeY ) ) {
-			if ( swipeX < 0 )
-				next()
-			else
-				previous()
+		if (swiped && pointers.size === 0 && Math.abs(swipeX) > 60 && Math.abs(swipeX) > Math.abs(swipeY)) {
+			if (swipeX < 0) next()
+			else previous()
 		}
 
-		if ( pointers.size === 0 ) {
+		if (pointers.size === 0) {
 			gesture = 'idle'
-		} else if ( pointers.size === 1 ) {
-			const [ point ] = [ ...pointers.values() ]
+		} else if (pointers.size === 1) {
+			const [point] = [...pointers.values()]
 
 			startX = point.x
 			startY = point.y
@@ -222,7 +219,7 @@
 	}
 
 	function next() {
-		if ( index < items.length - 1 ) {
+		if (index < items.length - 1) {
 			direction = 1
 			index += 1
 			resetView()
@@ -230,7 +227,7 @@
 	}
 
 	function previous() {
-		if ( index > 0 ) {
+		if (index > 0) {
 			direction = -1
 			index -= 1
 			resetView()
@@ -239,43 +236,46 @@
 
 	async function toggleFullscreen() {
 		try {
-			if ( document.fullscreenElement )
-				await document.exitFullscreen()
-			else
-				await dialog?.requestFullscreen()
+			if (document.fullscreenElement) await document.exitFullscreen()
+			else await dialog?.requestFullscreen()
 		} catch {
 			// The browser may refuse; nothing to do.
 		}
 	}
 
-	function onKeyDown( event : KeyboardEvent ) {
-		const actions : Record<string, () => void> = { ArrowRight: next, ArrowLeft: previous, '+': () => zoomBy( 0.4 ), '=': () => zoomBy( 0.4 ), '-': () => zoomBy( -0.4 ), _: () => zoomBy( -0.4 ), 0: resetView }
+	function onKeyDown(event: KeyboardEvent) {
+		const actions: Record<string, () => void> = {
+			ArrowRight: next,
+			ArrowLeft: previous,
+			'+': () => zoomBy(0.4),
+			'=': () => zoomBy(0.4),
+			'-': () => zoomBy(-0.4),
+			_: () => zoomBy(-0.4),
+			0: resetView,
+		}
 
-		actions[ event.key ]?.()
+		actions[event.key]?.()
 	}
 
 	async function remove() {
-		if ( !current || !ondelete || deleting )
-			return
+		if (!current || !ondelete || deleting) return
 
 		deleting = true
 
 		try {
-			if ( await ondelete( current ) )
-				confirming = false
+			if (await ondelete(current)) confirming = false
 		} finally {
 			deleting = false
 		}
 	}
 
 	async function togglePublic() {
-		if ( !current || !onpublic || publishing )
-			return
+		if (!current || !onpublic || publishing) return
 
 		publishing = true
 
 		try {
-			await onpublic( current, !current.public )
+			await onpublic(current, !current.public)
 		} finally {
 			publishing = false
 		}
@@ -283,72 +283,77 @@
 
 	// The absolute address, for an email or another site. Said in place, on the button.
 	async function copyLink() {
-		if ( !current )
-			return
+		if (!current) return
 
 		try {
-			await navigator.clipboard.writeText( new URL( current.url, location.origin ).href )
+			await navigator.clipboard.writeText(new URL(current.url, location.origin).href)
 			copied = true
-			setTimeout( () => ( copied = false ), 2000 )
+			setTimeout(() => (copied = false), 2000)
 		} catch {
 			// Clipboard refused ( permissions ): nothing to say beyond the button not changing.
 		}
 	}
 
 	// The open dialog follows `open`; closing it ( Escape, the X ) writes it back.
-	$effect( () => {
-		if ( !dialog )
-			return
+	$effect(() => {
+		if (!dialog) return
 
-		if ( open && !dialog.open ) {
+		if (open && !dialog.open) {
 			dialog.showModal()
 			resetView()
 			// On a phone the details would cover the image: start with them closed.
 			details = innerWidth >= 768
-		} else if ( !open && dialog.open ) {
+		} else if (!open && dialog.open) {
 			dialog.close()
 		}
-	} )
+	})
 
 	// After a delete the caller shrinks `items`: stay in range, close when none are left.
-	$effect( () => {
-		if ( open && items.length === 0 )
-			open = false
-		else if ( index > items.length - 1 )
-			index = Math.max( 0, items.length - 1 )
-	} )
+	$effect(() => {
+		if (open && items.length === 0) open = false
+		else if (index > items.length - 1) index = Math.max(0, items.length - 1)
+	})
 
 	// A new item ( moved to, or the one after a delete ): fit view, and the spinner until it
 	// loads ( unless it's already cached ).
-	$effect( () => {
+	$effect(() => {
 		const element = image
 
 		void current?.id
-		untrack( resetView )
+		untrack(resetView)
 		confirming = false
-		loaded = !isImage || !!( element && current && element.complete && element.naturalWidth > 0 )
-	} )
+		loaded = !isImage || !!(element && current && element.complete && element.naturalWidth > 0)
+	})
 
 	// The wheel listener must not be passive ( it prevents page scroll ); track fullscreen.
-	$effect( () => {
+	$effect(() => {
 		const element = stage
 
-		if ( !element )
-			return
+		if (!element) return
 
-		const onFullscreen = () => ( fullscreen = !!document.fullscreenElement )
+		const onFullscreen = () => (fullscreen = !!document.fullscreenElement)
 
-		element.addEventListener( 'wheel', onWheel, { passive: false } )
-		document.addEventListener( 'fullscreenchange', onFullscreen )
+		element.addEventListener('wheel', onWheel, { passive: false })
+		document.addEventListener('fullscreenchange', onFullscreen)
 
 		return () => {
-			element.removeEventListener( 'wheel', onWheel )
-			document.removeEventListener( 'fullscreenchange', onFullscreen )
+			element.removeEventListener('wheel', onWheel)
+			document.removeEventListener('fullscreenchange', onFullscreen)
 		}
-	} )
+	})
 </script>
 
-<dialog bind:this={dialog} class="lightbox" aria-label={current?.name} onclose={() => { open = false; confirming = false; resetView() }} onkeydown={onKeyDown}>
+<dialog
+	bind:this={dialog}
+	class="lightbox"
+	aria-label={current?.name}
+	onclose={() => {
+		open = false
+		confirming = false
+		resetView()
+	}}
+	onkeydown={onKeyDown}
+>
 	{#if open && current}
 		<div class="lightbox__layout">
 			<div class="lightbox__stage-col">
@@ -359,22 +364,34 @@
 					</div>
 
 					{#if isImage}
-						<button type="button" class="lightbox__btn" aria-label={m.media_zoom_out()} disabled={scale <= MIN_SCALE} onclick={() => zoomBy( -0.4 )}><ZoomOutIcon class="size-5" /></button>
-						<span class="lightbox__zoom select-none">{Math.round( scale * 100 )}%</span>
-						<button type="button" class="lightbox__btn" aria-label={m.media_zoom_in()} disabled={scale >= MAX_SCALE} onclick={() => zoomBy( 0.4 )}><ZoomInIcon class="size-5" /></button>
-						<button type="button" class="lightbox__btn" aria-label={m.media_zoom_reset()} disabled={scale === 1 && tx === 0 && ty === 0} onclick={resetView}><RotateCcwIcon class="size-5" /></button>
+						<button type="button" class="lightbox__btn" aria-label={m.media_zoom_out()} disabled={scale <= MIN_SCALE} onclick={() => zoomBy(-0.4)}
+							><ZoomOutIcon class="size-5" /></button
+						>
+						<span class="lightbox__zoom select-none">{Math.round(scale * 100)}%</span>
+						<button type="button" class="lightbox__btn" aria-label={m.media_zoom_in()} disabled={scale >= MAX_SCALE} onclick={() => zoomBy(0.4)}
+							><ZoomInIcon class="size-5" /></button
+						>
+						<button type="button" class="lightbox__btn" aria-label={m.media_zoom_reset()} disabled={scale === 1 && tx === 0 && ty === 0} onclick={resetView}
+							><RotateCcwIcon class="size-5" /></button
+						>
 					{/if}
 					<a class="lightbox__btn" href={current.url} download={current.name} aria-label={m.media_download()}><DownloadIcon class="size-5" /></a>
-					<button type="button" class={[ 'lightbox__btn', details && 'lightbox__btn--active' ]} aria-label={m.media_details()} aria-pressed={details} onclick={() => ( details = !details )}><PanelRightIcon class="size-5" /></button>
+					<button
+						type="button"
+						class={['lightbox__btn', details && 'lightbox__btn--active']}
+						aria-label={m.media_details()}
+						aria-pressed={details}
+						onclick={() => (details = !details)}><PanelRightIcon class="size-5" /></button
+					>
 					<button type="button" class="lightbox__btn" aria-label={fullscreen ? m.media_exit_fullscreen() : m.media_fullscreen()} onclick={toggleFullscreen}>
 						{#if fullscreen}<MinimizeIcon class="size-5" />{:else}<MaximizeIcon class="size-5" />{/if}
 					</button>
-					<button type="button" class="lightbox__btn" aria-label={m.media_close()} onclick={() => ( open = false )}><XIcon class="size-5" /></button>
+					<button type="button" class="lightbox__btn" aria-label={m.media_close()} onclick={() => (open = false)}><XIcon class="size-5" /></button>
 				</div>
 
 				<div
 					bind:this={stage}
-					class={[ 'lightbox__stage', scale > 1 && 'zoomed', gesture === 'pan' && 'grabbing' ]}
+					class={['lightbox__stage', scale > 1 && 'zoomed', gesture === 'pan' && 'grabbing']}
 					role="group"
 					aria-label={m.media_stage()}
 					onpointerdown={onPointerDown}
@@ -384,24 +401,33 @@
 					ondblclick={onDoubleClick}
 				>
 					{#key index}
-						<div class="lightbox__slide" in:fly={{ x: direction * 64, duration: slide, easing: cubicOut, opacity: 0 }} out:fly={{ x: direction * -64, duration: slide, easing: cubicOut, opacity: 0 }}>
+						<div
+							class="lightbox__slide"
+							in:fly={{ x: direction * 64, duration: slide, easing: cubicOut, opacity: 0 }}
+							out:fly={{ x: direction * -64, duration: slide, easing: cubicOut, opacity: 0 }}
+						>
 							{#if isImage}
 								{#if !loaded}<div class="lightbox__spinner" role="status" aria-label={m.media_loading()}></div>{/if}
 								<img
 									bind:this={image}
-									class={[ 'lightbox__img', smooth && 'lightbox__img--smooth', loaded && 'lightbox__img--loaded' ]}
+									class={['lightbox__img', smooth && 'lightbox__img--smooth', loaded && 'lightbox__img--loaded']}
 									src={current.url}
 									alt={current.name}
 									draggable="false"
-									style:transform={`translate(${ tx }px, ${ ty }px) scale(${ scale })`}
-									onload={() => { loaded = true; clampPan() }}
-									onerror={() => ( loaded = true )}
+									style:transform={`translate(${tx}px, ${ty}px) scale(${scale})`}
+									onload={() => {
+										loaded = true
+										clampPan()
+									}}
+									onerror={() => (loaded = true)}
 								/>
 							{:else}
 								<div class="lightbox__document">
 									<FileTextIcon class="size-16 opacity-70" />
 									<span class="lightbox__document-name">{current.name}</span>
-									<a class="lightbox__document-download" href={current.url} download={current.name}><DownloadIcon class="size-4" />{m.media_download()} · {formatBytes( current.size )}</a>
+									<a class="lightbox__document-download" href={current.url} download={current.name}
+										><DownloadIcon class="size-4" />{m.media_download()} · {formatBytes(current.size)}</a
+									>
 								</div>
 							{/if}
 						</div>
@@ -409,8 +435,20 @@
 				</div>
 
 				{#if items.length > 1}
-					<button type="button" class="lightbox__btn lightbox__nav lightbox__nav--prev" aria-label={m.media_previous()} disabled={index === 0} onclick={previous}><ChevronLeftIcon class="size-6" /></button>
-					<button type="button" class="lightbox__btn lightbox__nav lightbox__nav--next" aria-label={m.media_next()} disabled={index === items.length - 1} onclick={next}><ChevronRightIcon class="size-6" /></button>
+					<button
+						type="button"
+						class="lightbox__btn lightbox__nav lightbox__nav--prev"
+						aria-label={m.media_previous()}
+						disabled={index === 0}
+						onclick={previous}><ChevronLeftIcon class="size-6" /></button
+					>
+					<button
+						type="button"
+						class="lightbox__btn lightbox__nav lightbox__nav--next"
+						aria-label={m.media_next()}
+						disabled={index === items.length - 1}
+						onclick={next}><ChevronRightIcon class="size-6" /></button
+					>
 					<div class="lightbox__counter select-none">{index + 1} / {items.length}</div>
 				{/if}
 			</div>
@@ -421,19 +459,34 @@
 
 					<div class="lightbox__uploader">
 						<Avatar.Root class="size-10 rounded-full">
-							<Avatar.Fallback class="bg-white/10 text-sm font-medium text-white">{current.uploader ? initials( current.uploader ) : '?'}</Avatar.Fallback>
+							<Avatar.Fallback class="bg-white/10 text-sm font-medium text-white">{current.uploader ? initials(current.uploader) : '?'}</Avatar.Fallback>
 						</Avatar.Root>
 						<span class="lightbox__uploader-name">{current.uploader ?? m.media_uploader_unknown()}</span>
 					</div>
 
 					<dl class="lightbox__fields">
-						<div class="lightbox__field"><dt>{m.media_field_name()}</dt><dd>{current.name}</dd></div>
-						<div class="lightbox__field"><dt>{m.media_field_type()}</dt><dd>{current.mime}</dd></div>
+						<div class="lightbox__field">
+							<dt>{m.media_field_name()}</dt>
+							<dd>{current.name}</dd>
+						</div>
+						<div class="lightbox__field">
+							<dt>{m.media_field_type()}</dt>
+							<dd>{current.mime}</dd>
+						</div>
 						{#if current.width && current.height}
-							<div class="lightbox__field"><dt>{m.media_field_dimensions()}</dt><dd>{current.width} × {current.height} px</dd></div>
+							<div class="lightbox__field">
+								<dt>{m.media_field_dimensions()}</dt>
+								<dd>{current.width} × {current.height} px</dd>
+							</div>
 						{/if}
-						<div class="lightbox__field"><dt>{m.media_field_size()}</dt><dd>{formatBytes( current.size )}</dd></div>
-						<div class="lightbox__field"><dt>{m.media_field_uploaded()}</dt><dd class="lightbox__mono">{date( current.createdAt )}</dd></div>
+						<div class="lightbox__field">
+							<dt>{m.media_field_size()}</dt>
+							<dd>{formatBytes(current.size)}</dd>
+						</div>
+						<div class="lightbox__field">
+							<dt>{m.media_field_uploaded()}</dt>
+							<dd class="lightbox__mono">{date(current.createdAt)}</dd>
+						</div>
 						<div class="lightbox__field">
 							<dt>{m.media_field_visibility()}</dt>
 							<dd class="lightbox__visibility">
@@ -450,13 +503,15 @@
 								</button>
 							{/if}
 							{#if current.public}
-								<button type="button" class="lightbox__action" onclick={copyLink}><LinkIcon class="size-4" />{copied ? m.media_link_copied() : m.media_copy_link()}</button>
+								<button type="button" class="lightbox__action" onclick={copyLink}
+									><LinkIcon class="size-4" />{copied ? m.media_link_copied() : m.media_copy_link()}</button
+								>
 							{/if}
 						</div>
 					{/if}
 
 					{#if ondelete}
-						<button type="button" class="lightbox__delete" onclick={() => ( confirming = true )}><Trash2Icon class="size-4" />{m.media_delete()}</button>
+						<button type="button" class="lightbox__delete" onclick={() => (confirming = true)}><Trash2Icon class="size-4" />{m.media_delete()}</button>
 					{/if}
 				</aside>
 			</div>
@@ -668,7 +723,9 @@
 	}
 
 	.lightbox__img--smooth {
-		transition: transform 0.2s ease, opacity 0.3s ease;
+		transition:
+			transform 0.2s ease,
+			opacity 0.3s ease;
 	}
 
 	.lightbox__spinner {

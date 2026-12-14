@@ -16,20 +16,20 @@
 	// The dev outbox: every email the app sent while running `vite dev` — password resets,
 	// invites, notification emails — plus samples of each on demand. Real ones need a
 	// signed-in workspace; the samples don't.
-	let mails = $state<OutboxMail[]>( [] )
+	let mails = $state<OutboxMail[]>([])
 	let selected = $state<string>()
-	let view = $state( 'html' )
+	let view = $state('html')
 
-	const open = $derived( mails.find( ( mail ) => mail.id === selected ) ?? mails[ 0 ] )
+	const open = $derived(mails.find((mail) => mail.id === selected) ?? mails[0])
 
-	async function load( request : Promise<OutboxMail[]> ) {
+	async function load(request: Promise<OutboxMail[]>) {
 		mails = await request
-		selected = mails[ 0 ]?.id
+		selected = mails[0]?.id
 	}
 
-	$effect( () => {
-		void load( http.get( '/api/hello/mail' ) )
-	} )
+	$effect(() => {
+		void load(http.get('/api/hello/mail'))
+	})
 </script>
 
 <svelte:head>
@@ -46,27 +46,36 @@
 		<Card.Title>{m.demo_mail_outbox()}</Card.Title>
 		<Card.Description>{m.demo_mail_outbox_desc()}</Card.Description>
 		<Card.Action class="flex flex-wrap gap-2">
-			<Button variant="outline" size="sm" onclick={() => load( http.get( '/api/hello/mail' ) )}><RefreshCwIcon data-icon="inline-start" />{m.demo_mail_refresh()}</Button>
-			<Button variant="outline" size="sm" onclick={() => load( http.post( '/api/hello/mail' ) )}><MailPlusIcon data-icon="inline-start" />{m.demo_mail_samples()}</Button>
-			<Button variant="outline" size="sm" disabled={!mails.length} onclick={() => load( http.delete( '/api/hello/mail' ) )}><Trash2Icon data-icon="inline-start" />{m.demo_mail_clear()}</Button>
+			<Button variant="outline" size="sm" onclick={() => load(http.get('/api/hello/mail'))}
+				><RefreshCwIcon data-icon="inline-start" />{m.demo_mail_refresh()}</Button
+			>
+			<Button variant="outline" size="sm" onclick={() => load(http.post('/api/hello/mail'))}
+				><MailPlusIcon data-icon="inline-start" />{m.demo_mail_samples()}</Button
+			>
+			<Button variant="outline" size="sm" disabled={!mails.length} onclick={() => load(http.delete('/api/hello/mail'))}
+				><Trash2Icon data-icon="inline-start" />{m.demo_mail_clear()}</Button
+			>
 		</Card.Action>
 	</Card.Header>
 	<Card.Content>
 		{#if open}
 			<div class="grid gap-4 md:grid-cols-[18rem_1fr]">
 				<ul class="flex max-h-[36rem] flex-col gap-1 overflow-y-auto" aria-label={m.demo_mail_outbox()}>
-					{#each mails as mail ( mail.id )}
+					{#each mails as mail (mail.id)}
 						<li>
 							<button
 								type="button"
 								aria-current={mail.id === open.id ? 'true' : undefined}
-								class={cn( 'flex w-full flex-col gap-0.5 rounded-md px-3 py-2 text-left text-sm transition-colors hover:bg-muted focus-visible:ring-3 focus-visible:ring-ring/50 focus-visible:outline-none', mail.id === open.id && 'bg-muted' )}
-								onclick={() => ( selected = mail.id )}
+								class={cn(
+									'flex w-full flex-col gap-0.5 rounded-md px-3 py-2 text-left text-sm transition-colors hover:bg-muted focus-visible:ring-3 focus-visible:ring-ring/50 focus-visible:outline-none',
+									mail.id === open.id && 'bg-muted',
+								)}
+								onclick={() => (selected = mail.id)}
 							>
 								<span class="truncate font-medium">{mail.subject}</span>
 								<span class="flex items-center gap-2 text-xs text-muted-foreground">
 									<span class="truncate">{mail.to}</span>
-									<span class="shrink-0">· {relativeTime( mail.at )}</span>
+									<span class="shrink-0">· {relativeTime(mail.at)}</span>
 								</span>
 							</button>
 						</li>
@@ -83,7 +92,7 @@
 						</dl>
 						<div class="flex items-center gap-2">
 							<Badge variant={open.sent ? 'default' : 'outline'}>{open.sent ? m.demo_mail_sent() : m.demo_mail_kept()}</Badge>
-							<ToggleGroup.Root type="single" variant="outline" size="sm" bind:value={() => view, ( next ) => ( view = next || view )}>
+							<ToggleGroup.Root type="single" variant="outline" size="sm" bind:value={() => view, (next) => (view = next || view)}>
 								<ToggleGroup.Item value="html">HTML</ToggleGroup.Item>
 								<ToggleGroup.Item value="text">{m.demo_mail_text()}</ToggleGroup.Item>
 							</ToggleGroup.Root>

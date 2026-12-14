@@ -15,25 +15,25 @@
 	let {
 		column,
 		title,
-		options
-	} : {
-		column  : Column<DataTableFeatures, TData, TValue>
-		title   : string
-		options : FacetedFilterOption[]
+		options,
+	}: {
+		column: Column<DataTableFeatures, TData, TValue>
+		title: string
+		options: FacetedFilterOption[]
 	} = $props()
 
-	const selected = $derived( new Set( ( column.getFilterValue() as string[] | undefined ) ?? [] ) )
+	const selected = $derived(new Set((column.getFilterValue() as string[] | undefined) ?? []))
 
-	function toggle( value : string ) : void {
-		const next = selected.has( value ) ? [ ...selected ].filter( ( item ) => item !== value ) : [ ...selected, value ]
+	function toggle(value: string): void {
+		const next = selected.has(value) ? [...selected].filter((item) => item !== value) : [...selected, value]
 
-		column.setFilterValue( next.length ? next : undefined )
+		column.setFilterValue(next.length ? next : undefined)
 	}
 </script>
 
 <Popover.Root>
 	<Popover.Trigger>
-		{#snippet child( { props } )}
+		{#snippet child({ props })}
 			<Button {...props} variant="outline" size="sm" class="h-8 border-dashed">
 				<FunnelPlusIcon />
 				{title}
@@ -43,10 +43,10 @@
 					<div class="hidden gap-1 lg:flex">
 						{#if selected.size > 2}
 							<Badge variant="secondary" class="rounded-sm px-1 font-normal">
-								{m.table_filter_selected( { count: selected.size } )}
+								{m.table_filter_selected({ count: selected.size })}
 							</Badge>
 						{:else}
-							{#each options.filter( ( option ) => selected.has( option.value ) ) as option ( option.value )}
+							{#each options.filter((option) => selected.has(option.value)) as option (option.value)}
 								<Badge variant="secondary" class="rounded-sm px-1 font-normal">{option.label}</Badge>
 							{/each}
 						{/if}
@@ -61,14 +61,16 @@
 			<Command.List>
 				<Command.Empty>{m.table_filter_empty()}</Command.Empty>
 				<Command.Group>
-					{#each options as option ( option.value )}
-						{@const isSelected = selected.has( option.value )}
+					{#each options as option (option.value)}
+						{@const isSelected = selected.has(option.value)}
 						{@const Icon = option.icon}
-						<Command.Item value={option.label} onSelect={() => toggle( option.value )} data-checked={isSelected}>
-							<div class={cn(
-								'border-primary flex size-4 items-center justify-center rounded-sm border',
-								isSelected ? 'bg-primary text-primary-foreground' : 'opacity-50 [&_svg]:invisible'
-							)}>
+						<Command.Item value={option.label} onSelect={() => toggle(option.value)} data-checked={isSelected}>
+							<div
+								class={cn(
+									'border-primary flex size-4 items-center justify-center rounded-sm border',
+									isSelected ? 'bg-primary text-primary-foreground' : 'opacity-50 [&_svg]:invisible',
+								)}
+							>
 								<CheckIcon class="size-3.5" />
 							</div>
 							{#if Icon}
@@ -81,7 +83,7 @@
 				{#if selected.size > 0}
 					<Command.Separator />
 					<Command.Group>
-						<Command.Item onSelect={() => column.setFilterValue( undefined )} class="justify-center text-center">
+						<Command.Item onSelect={() => column.setFilterValue(undefined)} class="justify-center text-center">
 							{m.table_filter_clear()}
 						</Command.Item>
 					</Command.Group>

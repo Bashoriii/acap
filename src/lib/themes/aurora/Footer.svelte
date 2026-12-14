@@ -3,7 +3,7 @@
 	import type { Site } from '../contract'
 	import Mark from './Mark.svelte'
 
-	let { site } : { site : Site } = $props()
+	let { site }: { site: Site } = $props()
 </script>
 
 <footer class="border-t border-white/7 bg-white/[0.012]">
@@ -17,16 +17,27 @@
 				<p class="mt-4 max-w-65 text-[13.5px] leading-[1.66] text-muted-foreground">{site.tagline}</p>
 				{#if site.contact.length}
 					<ul class="mt-4 flex flex-col gap-1.5">
-						{#each site.contact as link ( link.href )}
-							<li><a href={link.href} class="font-mono text-[12px] tracking-[0.02em] text-muted-foreground transition-colors duration-200 hover:text-foreground">{link.label}</a></li>
+						{#each site.contact as link (link.href)}
+							<li>
+								<a href={link.href} class="font-mono text-[12px] tracking-[0.02em] text-muted-foreground transition-colors duration-200 hover:text-foreground"
+									>{link.label}</a
+								>
+							</li>
 						{/each}
 					</ul>
 				{/if}
 				{#if site.social.length}
 					<ul class="mt-5 flex flex-wrap gap-2">
-						{#each site.social as link ( link.network )}
+						{#each site.social as link (link.network)}
 							<li>
-								<a href={link.href} target="_blank" rel="noopener" aria-label={link.label} title={link.label} class="flex size-8.5 items-center justify-center rounded-full border border-white/7 text-muted-foreground transition-colors duration-200 hover:border-white/15 hover:text-foreground">
+								<a
+									href={link.href}
+									target="_blank"
+									rel="noopener"
+									aria-label={link.label}
+									title={link.label}
+									class="flex size-8.5 items-center justify-center rounded-full border border-white/7 text-muted-foreground transition-colors duration-200 hover:border-white/15 hover:text-foreground"
+								>
 									<NetworkIcon network={link.network} class="size-3.75" />
 								</a>
 							</li>
@@ -35,11 +46,11 @@
 				{/if}
 			</div>
 
-			{#each site.columns as column ( column.title )}
+			{#each site.columns as column (column.title)}
 				<div class="basis-37.5">
 					<p class="mb-4.5 font-mono text-[10px] tracking-[0.2em] text-(--faint) uppercase">{column.title}</p>
 					<ul class="flex flex-col gap-3">
-						{#each column.links as link ( link.href )}
+						{#each column.links as link (link.href)}
 							<li><a href={link.href} class="text-[13.5px] text-muted-foreground transition-colors duration-200 hover:text-foreground">{link.label}</a></li>
 						{/each}
 					</ul>

@@ -10,11 +10,15 @@
 	        or not. Connect leaves for the provider and comes back here; disconnect is refused
 	        for the last way in ( `canDisconnect` false: one method left ). Plain forms to the
 	        page's `link` / `unlink` actions. */
-	let { accounts, canDisconnect, message } : {
-		accounts      : ConnectedAccount[]
-		canDisconnect : boolean
+	let {
+		accounts,
+		canDisconnect,
+		message,
+	}: {
+		accounts: ConnectedAccount[]
+		canDisconnect: boolean
 		// The last action's outcome.
-		message ?     : string | null
+		message?: string | null
 	} = $props()
 </script>
 
@@ -25,14 +29,21 @@
 			<Card.Description>{m.social_desc()}</Card.Description>
 		</Card.Header>
 		<Card.Content class="flex flex-col gap-3">
-			{#each accounts as account ( account.provider )}
+			{#each accounts as account (account.provider)}
 				<form method="POST" class="flex items-center gap-3 rounded-lg border px-3 py-2.5">
 					<input type="hidden" name="provider" value={account.provider} />
 					<SocialIcon provider={account.provider} class="size-5" />
-					<span class="flex-1 text-sm font-medium">{SOCIAL_LABELS[ account.provider ]}</span>
+					<span class="flex-1 text-sm font-medium">{SOCIAL_LABELS[account.provider]}</span>
 					{#if account.connected}
 						<Badge variant="secondary">{m.social_connected()}</Badge>
-						<Button type="submit" formaction="?/unlink" variant="ghost" size="sm" disabled={!canDisconnect} title={canDisconnect ? undefined : m.social_last_method()}>{m.social_disconnect()}</Button>
+						<Button
+							type="submit"
+							formaction="?/unlink"
+							variant="ghost"
+							size="sm"
+							disabled={!canDisconnect}
+							title={canDisconnect ? undefined : m.social_last_method()}>{m.social_disconnect()}</Button
+						>
 					{:else}
 						<Button type="submit" formaction="?/link" variant="outline" size="sm">{m.social_connect()}</Button>
 					{/if}
@@ -40,7 +51,7 @@
 			{/each}
 			{#if message}
 				<p class="text-sm text-muted-foreground" role="status">{message}</p>
-			{:else if !canDisconnect && accounts.some( ( account ) => account.connected )}
+			{:else if !canDisconnect && accounts.some((account) => account.connected)}
 				<p class="text-xs text-muted-foreground">{m.social_last_method()}</p>
 			{/if}
 		</Card.Content>

@@ -14,25 +14,24 @@
 
 	let { data } = $props()
 
-	let fresh : HelloResponse | undefined = $state()
-	let loading = $state( false )
+	let fresh: HelloResponse | undefined = $state()
+	let loading = $state(false)
 
-	const hello = $derived( fresh ?? data.hello )
+	const hello = $derived(fresh ?? data.hello)
 	const locale = getLocale()
 
 	async function refetch() {
 		loading = true
 
 		try {
-			const res = await fetch( '/api/hello' )
+			const res = await fetch('/api/hello')
 
-			if ( !res.ok )
-				throw new Error( `HTTP ${ res.status }` )
+			if (!res.ok) throw new Error(`HTTP ${res.status}`)
 
 			fresh = await res.json()
-			toast.success( m.hello_api_ok() )
+			toast.success(m.hello_api_ok())
 		} catch {
-			toast.error( m.hello_api_fail() )
+			toast.error(m.hello_api_fail())
 		} finally {
 			loading = false
 		}
@@ -51,14 +50,14 @@
 		<Card.Description>{m.hello_i18n_desc()}</Card.Description>
 	</Card.Header>
 	<Card.Content class="flex flex-col gap-4">
-		<p class="text-lg">{m.hello_greeting( { name: APP.name } )}</p>
+		<p class="text-lg">{m.hello_greeting({ name: APP.name })}</p>
 		<dl class="grid grid-cols-[auto_1fr] items-center gap-x-6 gap-y-2 text-sm">
 			<dt class="text-muted-foreground">{m.hello_locale()}</dt>
-			<dd class="flex items-center gap-2">{languageName( locale )} <Badge variant="secondary">{locale}</Badge></dd>
+			<dd class="flex items-center gap-2">{languageName(locale)} <Badge variant="secondary">{locale}</Badge></dd>
 			<dt class="text-muted-foreground">{m.hello_price()}</dt>
-			<dd class="tabular-nums">{money( 1234.5 )}</dd>
+			<dd class="tabular-nums">{money(1234.5)}</dd>
 			<dt class="text-muted-foreground">{m.hello_date()}</dt>
-			<dd>{date( hello.data.servedAt )}</dd>
+			<dd>{date(hello.data.servedAt)}</dd>
 		</dl>
 	</Card.Content>
 </Card.Root>
@@ -82,15 +81,15 @@
 		<p class="flex items-center gap-2">{hello.data.message} <Badge variant="outline">{hello.data.locale}</Badge></p>
 		<Separator />
 		<ul class="flex flex-col gap-2 text-sm">
-			{#each hello.data.plans as plan ( plan.id )}
+			{#each hello.data.plans as plan (plan.id)}
 				<li class="flex items-center justify-between">
 					<span>{plan.name}</span>
-					<span class="tabular-nums">{plan.price === 0 ? m.hello_free() : money( plan.price )}</span>
+					<span class="tabular-nums">{plan.price === 0 ? m.hello_free() : money(plan.price)}</span>
 				</li>
 			{/each}
 		</ul>
 	</Card.Content>
 	<Card.Footer class="text-muted-foreground text-xs">
-		{m.hello_api_served( { time: date( hello.data.servedAt ) } )}
+		{m.hello_api_served({ time: date(hello.data.servedAt) })}
 	</Card.Footer>
 </Card.Root>

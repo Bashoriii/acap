@@ -25,7 +25,7 @@
 		<Card.Description>{m.demo_brand_mark_desc()}</Card.Description>
 	</Card.Header>
 	<Card.Content class="flex flex-wrap gap-4">
-		{#each [ null, DEMO_LOGO ] as logo ( logo )}
+		{#each [null, DEMO_LOGO] as logo (logo)}
 			<div class="flex w-56 items-center gap-2 rounded-lg border bg-sidebar p-2 text-sm text-sidebar-foreground">
 				<BrandMark {name} {logo} />
 				<span class="truncate font-medium">{name}</span>

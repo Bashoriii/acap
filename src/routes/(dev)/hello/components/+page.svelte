@@ -37,18 +37,20 @@
 	// The shadcn-svelte components with no home in the app yet, one card each, in the
 	// current palette, style and radius ( the palette button tries the others ).
 
-	let date = $state( today( getLocalTimeZone() ) )
-	let otp = $state( '' )
-	let slider = $state( 40 )
-	let plan = $state( 'team' )
-	let region = $state( 'eu' )
+	let date = $state(today(getLocalTimeZone()))
+	let otp = $state('')
+	let slider = $state(40)
+	let plan = $state('team')
+	let region = $state('eu')
 
 	// Six months of signups, two series: the chart reads --chart-1 and --chart-2.
-	const months = Array.from( { length: 6 }, ( _, index ) => new Intl.DateTimeFormat( getLocale(), { month: 'short', timeZone: APP.timeZone } ).format( new Date( Date.UTC( 2026, index, 15 ) ) ) )
-	const signups = [ 186, 305, 237, 73, 209, 214 ].map( ( web, index ) => ( { month: months[ index ], web, mobile: [ 80, 200, 120, 190, 130, 140 ][ index ] } ) )
+	const months = Array.from({ length: 6 }, (_, index) =>
+		new Intl.DateTimeFormat(getLocale(), { month: 'short', timeZone: APP.timeZone }).format(new Date(Date.UTC(2026, index, 15))),
+	)
+	const signups = [186, 305, 237, 73, 209, 214].map((web, index) => ({ month: months[index], web, mobile: [80, 200, 120, 190, 130, 140][index] }))
 	const chartConfig = {
-		web   : { label: m.demo_ui_chart_web(), color: 'var(--chart-1)' },
-		mobile: { label: m.demo_ui_chart_mobile(), color: 'var(--chart-2)' }
+		web: { label: m.demo_ui_chart_web(), color: 'var(--chart-1)' },
+		mobile: { label: m.demo_ui_chart_mobile(), color: 'var(--chart-2)' },
 	} satisfies Chart.ChartConfig
 </script>
 
@@ -61,7 +63,7 @@
 	<p class="text-sm text-muted-foreground">{m.demo_ui_desc()}</p>
 </div>
 
-{#snippet section( title : string, description : string, body : import( 'svelte' ).Snippet )}
+{#snippet section(title: string, description: string, body: import('svelte').Snippet)}
 	<Card.Root>
 		<Card.Header>
 			<Card.Title>{title}</Card.Title>
@@ -74,10 +76,20 @@
 <div class="grid gap-6 lg:grid-cols-2">
 	{#snippet chart()}
 		<Chart.Container config={chartConfig} class="aspect-auto h-60 w-full">
-			<BarChart data={signups} xScale={scaleBand().padding( 0.25 )} x="month" axis="x" seriesLayout="group" series={[ { key: 'web', label: chartConfig.web.label, color: chartConfig.web.color }, { key: 'mobile', label: chartConfig.mobile.label, color: chartConfig.mobile.color } ]} />
+			<BarChart
+				data={signups}
+				xScale={scaleBand().padding(0.25)}
+				x="month"
+				axis="x"
+				seriesLayout="group"
+				series={[
+					{ key: 'web', label: chartConfig.web.label, color: chartConfig.web.color },
+					{ key: 'mobile', label: chartConfig.mobile.label, color: chartConfig.mobile.color },
+				]}
+			/>
 		</Chart.Container>
 	{/snippet}
-	{@render section( 'Chart', m.demo_ui_chart(), chart )}
+	{@render section('Chart', m.demo_ui_chart(), chart)}
 
 	{#snippet tabs()}
 		<Tabs.Root value="overview">
@@ -89,7 +101,7 @@
 			<Tabs.Content value="activity" class="pt-3 text-sm text-muted-foreground">{m.demo_ui_tab_activity_text()}</Tabs.Content>
 		</Tabs.Root>
 	{/snippet}
-	{@render section( 'Tabs', m.demo_ui_tabs(), tabs )}
+	{@render section('Tabs', m.demo_ui_tabs(), tabs)}
 
 	{#snippet accordion()}
 		<Accordion.Root type="single" value="one">
@@ -103,17 +115,17 @@
 			</Accordion.Item>
 		</Accordion.Root>
 	{/snippet}
-	{@render section( 'Accordion', m.demo_ui_accordion(), accordion )}
+	{@render section('Accordion', m.demo_ui_accordion(), accordion)}
 
 	{#snippet calendar()}
 		<Calendar type="single" bind:value={date} class="w-fit rounded-md border" captionLayout="dropdown" />
 	{/snippet}
-	{@render section( 'Calendar', m.demo_ui_calendar(), calendar )}
+	{@render section('Calendar', m.demo_ui_calendar(), calendar)}
 
 	{#snippet carousel()}
 		<Carousel.Root class="mx-12 max-w-xs">
 			<Carousel.Content>
-				{#each [ 1, 2, 3, 4, 5 ] as n ( n )}
+				{#each [1, 2, 3, 4, 5] as n (n)}
 					<Carousel.Item>
 						<AspectRatio ratio={4 / 3} class="overflow-hidden rounded-lg bg-muted">
 							<img src="/api/hello/media/{n}" alt="" class="size-full object-cover" />
@@ -125,7 +137,7 @@
 			<Carousel.Next />
 		</Carousel.Root>
 	{/snippet}
-	{@render section( 'Carousel · AspectRatio', m.demo_ui_carousel(), carousel )}
+	{@render section('Carousel · AspectRatio', m.demo_ui_carousel(), carousel)}
 
 	{#snippet empty()}
 		<Empty.Root class="border border-dashed">
@@ -137,11 +149,11 @@
 			<Empty.Content><Button size="sm">{m.demo_ui_empty_action()}</Button></Empty.Content>
 		</Empty.Root>
 	{/snippet}
-	{@render section( 'Empty', m.demo_ui_empty(), empty )}
+	{@render section('Empty', m.demo_ui_empty(), empty)}
 
 	{#snippet item()}
 		<Item.Group class="gap-2">
-			{#each [ m.demo_ui_item_one(), m.demo_ui_item_two() ] as title ( title )}
+			{#each [m.demo_ui_item_one(), m.demo_ui_item_two()] as title (title)}
 				<Item.Root variant="outline">
 					<Item.Media variant="icon"><FileTextIcon /></Item.Media>
 					<Item.Content>
@@ -153,20 +165,20 @@
 			{/each}
 		</Item.Group>
 	{/snippet}
-	{@render section( 'Item', m.demo_ui_item(), item )}
+	{@render section('Item', m.demo_ui_item(), item)}
 
 	{#snippet inputs()}
 		<div class="flex flex-col gap-5">
 			<div class="flex flex-col gap-2">
 				<Label for="demo-otp">{m.demo_ui_otp()}</Label>
 				<InputOTP.Root id="demo-otp" maxlength={6} bind:value={otp}>
-					{#snippet children( { cells } )}
+					{#snippet children({ cells })}
 						<InputOTP.Group>
-							{#each cells.slice( 0, 3 ) as cell ( cell )}<InputOTP.Slot {cell} />{/each}
+							{#each cells.slice(0, 3) as cell (cell)}<InputOTP.Slot {cell} />{/each}
 						</InputOTP.Group>
 						<InputOTP.Separator />
 						<InputOTP.Group>
-							{#each cells.slice( 3, 6 ) as cell ( cell )}<InputOTP.Slot {cell} />{/each}
+							{#each cells.slice(3, 6) as cell (cell)}<InputOTP.Slot {cell} />{/each}
 						</InputOTP.Group>
 					{/snippet}
 				</InputOTP.Root>
@@ -180,12 +192,12 @@
 				</NativeSelect.Root>
 			</div>
 			<div class="flex flex-col gap-3">
-				<Label>{m.demo_ui_slider( { value: slider } )}</Label>
+				<Label>{m.demo_ui_slider({ value: slider })}</Label>
 				<Slider type="single" bind:value={slider} max={100} step={1} class="max-w-80" />
 				<Progress value={slider} max={100} class="max-w-80" />
 			</div>
 			<RadioGroup.Root bind:value={plan} class="flex flex-col gap-2">
-				{#each [ [ 'solo', m.demo_ui_plan_solo() ], [ 'team', m.demo_ui_plan_team() ] ] as [ value, label ] ( value )}
+				{#each [['solo', m.demo_ui_plan_solo()], ['team', m.demo_ui_plan_team()]] as [value, label] (value)}
 					<div class="flex items-center gap-2">
 						<RadioGroup.Item {value} id="demo-plan-{value}" />
 						<Label for="demo-plan-{value}">{label}</Label>
@@ -194,7 +206,7 @@
 			</RadioGroup.Root>
 		</div>
 	{/snippet}
-	{@render section( 'InputOTP · NativeSelect · Slider · Progress · RadioGroup', m.demo_ui_inputs(), inputs )}
+	{@render section('InputOTP · NativeSelect · Slider · Progress · RadioGroup', m.demo_ui_inputs(), inputs)}
 
 	{#snippet buttons()}
 		<div class="flex flex-col gap-5">
@@ -204,10 +216,10 @@
 				<Button variant="outline" size="sm" aria-label={m.table_next_page()}><ChevronRightIcon /></Button>
 			</ButtonGroup.Root>
 			<Pagination.Root count={100} perPage={10} page={2}>
-				{#snippet children( { pages, currentPage } )}
+				{#snippet children({ pages, currentPage })}
 					<Pagination.Content>
 						<Pagination.Item><Pagination.Previous /></Pagination.Item>
-						{#each pages as page ( page.key )}
+						{#each pages as page (page.key)}
 							<Pagination.Item>
 								{#if page.type === 'ellipsis'}
 									<Pagination.Ellipsis />
@@ -222,7 +234,7 @@
 			</Pagination.Root>
 		</div>
 	{/snippet}
-	{@render section( 'ButtonGroup · Pagination', m.demo_ui_buttons(), buttons )}
+	{@render section('ButtonGroup · Pagination', m.demo_ui_buttons(), buttons)}
 
 	{#snippet menus()}
 		<div class="flex flex-col gap-5">
@@ -230,7 +242,7 @@
 				<Menubar.Menu>
 					<Menubar.Trigger>{m.demo_ui_menu_file()}</Menubar.Trigger>
 					<Menubar.Content>
-						<Menubar.Item onclick={() => toast( m.demo_ui_menu_new() )}>{m.demo_ui_menu_new()}<Menubar.Shortcut>⌘N</Menubar.Shortcut></Menubar.Item>
+						<Menubar.Item onclick={() => toast(m.demo_ui_menu_new())}>{m.demo_ui_menu_new()}<Menubar.Shortcut>⌘N</Menubar.Shortcut></Menubar.Item>
 						<Menubar.Item>{m.demo_ui_menu_open()}<Menubar.Shortcut>⌘O</Menubar.Shortcut></Menubar.Item>
 					</Menubar.Content>
 				</Menubar.Menu>
@@ -260,7 +272,9 @@
 			</NavigationMenu.Root>
 
 			<ContextMenu.Root>
-				<ContextMenu.Trigger class="flex h-24 items-center justify-center rounded-lg border border-dashed text-sm text-muted-foreground">{m.demo_ui_context_hint()}</ContextMenu.Trigger>
+				<ContextMenu.Trigger class="flex h-24 items-center justify-center rounded-lg border border-dashed text-sm text-muted-foreground"
+					>{m.demo_ui_context_hint()}</ContextMenu.Trigger
+				>
 				<ContextMenu.Content>
 					<ContextMenu.Item>{m.demo_ui_menu_open()}</ContextMenu.Item>
 					<ContextMenu.Item>{m.demo_ui_menu_new()}</ContextMenu.Item>
@@ -268,12 +282,12 @@
 			</ContextMenu.Root>
 		</div>
 	{/snippet}
-	{@render section( 'Menubar · NavigationMenu · ContextMenu', m.demo_ui_menus(), menus )}
+	{@render section('Menubar · NavigationMenu · ContextMenu', m.demo_ui_menus(), menus)}
 
 	{#snippet overlays()}
 		<div class="flex flex-wrap items-center gap-4">
 			<Drawer.Root>
-				<Drawer.Trigger class={buttonVariants( { variant: 'outline' } )}>{m.demo_ui_drawer_open()}</Drawer.Trigger>
+				<Drawer.Trigger class={buttonVariants({ variant: 'outline' })}>{m.demo_ui_drawer_open()}</Drawer.Trigger>
 				<Drawer.Content>
 					<div class="mx-auto w-full max-w-sm">
 						<Drawer.Header>
@@ -281,7 +295,7 @@
 							<Drawer.Description>{m.demo_ui_drawer_desc()}</Drawer.Description>
 						</Drawer.Header>
 						<Drawer.Footer>
-							<Drawer.Close class={buttonVariants( { variant: 'outline' } )}>{m.demo_ui_close()}</Drawer.Close>
+							<Drawer.Close class={buttonVariants({ variant: 'outline' })}>{m.demo_ui_close()}</Drawer.Close>
 						</Drawer.Footer>
 					</div>
 				</Drawer.Content>
@@ -296,5 +310,5 @@
 			</HoverCard.Root>
 		</div>
 	{/snippet}
-	{@render section( 'Drawer · HoverCard', m.demo_ui_overlays(), overlays )}
+	{@render section('Drawer · HoverCard', m.demo_ui_overlays(), overlays)}
 </div>

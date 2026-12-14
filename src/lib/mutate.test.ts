@@ -1,67 +1,70 @@
-import { afterEach, describe, expect, it, vi } from 'vitest'
+import { afterEach, describe, expect, it, vi } from 'vite-plus/test'
 import { toast } from 'svelte-sonner'
 import { refreshAll } from '$app/navigation'
 import { errorMessage, HttpError } from './http'
 import { mutate } from './mutate'
 
-vi.mock( '$app/navigation', () => ( { refreshAll: vi.fn( async() => {} ) } ) )
-vi.mock( 'svelte-sonner', () => ( { toast: { success: vi.fn(), error: vi.fn() } } ) )
+vi.mock('$app/navigation', () => ({ refreshAll: vi.fn(async () => {}) }))
+vi.mock('svelte-sonner', () => ({ toast: { success: vi.fn(), error: vi.fn() } }))
 
-const respond = ( body : unknown, status = 200 ) =>
-	vi.stubGlobal( 'fetch', vi.fn( async() => new Response( JSON.stringify( body ), { status } ) ) )
+const respond = (body: unknown, status = 200) =>
+	vi.stubGlobal(
+		'fetch',
+		vi.fn(async () => new Response(JSON.stringify(body), { status })),
+	)
 
-describe( 'mutate', () => {
-	afterEach( () => {
+describe('mutate', () => {
+	afterEach(() => {
 		vi.unstubAllGlobals()
 		vi.clearAllMocks()
-	} )
+	})
 
-	it( 'posts JSON, toasts success, runs onSuccess before refreshing', async() => {
-		respond( { id: 1 } )
-		const order : string[] = []
+	it('posts JSON, toasts success, runs onSuccess before refreshing', async () => {
+		respond({ id: 1 })
+		const order: string[] = []
 
-		vi.mocked( refreshAll ).mockImplementationOnce( async() => {
-			order.push( 'refresh' )
-		} )
+		vi.mocked(refreshAll).mockImplementationOnce(async () => {
+			order.push('refresh')
+		})
 
-		const result = await mutate( '/api/things', { body: { name: 'A' }, success: 'Saved', onSuccess: () => order.push( 'onSuccess' ) } )
+		const result = await mutate('/api/things', { body: { name: 'A' }, success: 'Saved', onSuccess: () => order.push('onSuccess') })
 
-		expect( result ).toEqual( { ok: true, data: { id: 1 } } )
-		expect( toast.success ).toHaveBeenCalledWith( 'Saved' )
-		expect( order ).toEqual( [ 'onSuccess', 'refresh' ] )
-	} )
+		expect(result).toEqual({ ok: true, data: { id: 1 } })
+		expect(toast.success).toHaveBeenCalledWith('Saved')
+		expect(order).toEqual(['onSuccess', 'refresh'])
+	})
 
-	it( 'does not refresh when asked not to', async() => {
-		respond( {} )
-		await mutate( '/api/things', { refresh: false } )
+	it('does not refresh when asked not to', async () => {
+		respond({})
+		await mutate('/api/things', { refresh: false })
 
-		expect( refreshAll ).not.toHaveBeenCalled()
-	} )
+		expect(refreshAll).not.toHaveBeenCalled()
+	})
 
-	it( 'toasts the endpoint\'s message on failure, and returns it', async() => {
-		respond( { message: 'Name already used' }, 409 )
+	it("toasts the endpoint's message on failure, and returns it", async () => {
+		respond({ message: 'Name already used' }, 409)
 
-		const result = await mutate( '/api/things', { body: {} } )
+		const result = await mutate('/api/things', { body: {} })
 
-		expect( result ).toMatchObject( { ok: false, message: 'Name already used' } )
-		expect( toast.error ).toHaveBeenCalledWith( 'Name already used' )
-		expect( refreshAll ).not.toHaveBeenCalled()
-	} )
+		expect(result).toMatchObject({ ok: false, message: 'Name already used' })
+		expect(toast.error).toHaveBeenCalledWith('Name already used')
+		expect(refreshAll).not.toHaveBeenCalled()
+	})
 
-	it( 'can leave the error to the caller', async() => {
-		respond( { message: 'Nope' }, 400 )
-		await mutate( '/api/things', { toastError: false } )
+	it('can leave the error to the caller', async () => {
+		respond({ message: 'Nope' }, 400)
+		await mutate('/api/things', { toastError: false })
 
-		expect( toast.error ).not.toHaveBeenCalled()
-	} )
-} )
+		expect(toast.error).not.toHaveBeenCalled()
+	})
+})
 
-describe( 'errorMessage', () => {
-	it( 'says the server is unreachable, rather than blaming the request', () => {
-		expect( errorMessage( new HttpError( { kind: 'network', message: 'x', url: '/' } ) ) ).toMatch( /reach the server/i )
-	} )
+describe('errorMessage', () => {
+	it('says the server is unreachable, rather than blaming the request', () => {
+		expect(errorMessage(new HttpError({ kind: 'network', message: 'x', url: '/' }))).toMatch(/reach the server/i)
+	})
 
-	it( 'falls back for anything that is not an HttpError', () => {
-		expect( errorMessage( new Error( 'boom' ), 'Fallback' ) ).toBe( 'Fallback' )
-	} )
-} )
+	it('falls back for anything that is not an HttpError', () => {
+		expect(errorMessage(new Error('boom'), 'Fallback')).toBe('Fallback')
+	})
+})
