@@ -15,7 +15,11 @@ export const POST = async ({ request }) => {
 	})()
 
 	// The sender's words, capped: as JSON fields they can't forge log lines.
-	const field = (key: string) => String(report?.[key] ?? '?').slice(0, 300)
+	const field = (key: string) => {
+		const value = report?.[key] ?? '?'
+
+		return (typeof value === 'string' ? value : JSON.stringify(value)).slice(0, 300)
+	}
 
 	if (report)
 		log.warn(

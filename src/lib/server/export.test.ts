@@ -33,7 +33,7 @@ describe('exportResponse', () => {
 
 		expect(response.headers.get('content-disposition')).toMatch(/^attachment; filename="team-members-\d{4}-\d{2}-\d{2}\.csv"$/)
 		// The BOM, read as bytes: text() would drop it.
-		expect([...bytes.slice(0, 3)]).toEqual([0xef, 0xbb, 0xbf])
+		expect(Array.from(bytes.slice(0, 3))).toEqual([0xef, 0xbb, 0xbf])
 		expect(new TextDecoder().decode(bytes).split('\r\n')).toEqual([
 			'Name,Amount,Joined',
 			'"Ada ""the first"" Lovelace, née Byron",1234.5,2026-10-01',
@@ -48,7 +48,7 @@ describe('exportResponse', () => {
 
 		expect(response.headers.get('content-type')).toContain('spreadsheetml')
 		// A zip archive.
-		expect([...bytes.slice(0, 2)]).toEqual([0x50, 0x4b])
+		expect(Array.from(bytes.slice(0, 2))).toEqual([0x50, 0x4b])
 	})
 
 	it("answers the print page's table as JSON, with the filters", async () => {

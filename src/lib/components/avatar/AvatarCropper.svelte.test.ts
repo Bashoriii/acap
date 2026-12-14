@@ -24,7 +24,7 @@ const pixel = async (blob: Blob, x: number, y: number) => {
 
 	context.drawImage(await createImageBitmap(blob), 0, 0)
 
-	return [...context.getImageData(x, y, 1, 1).data.slice(0, 3)]
+	return Array.from(context.getImageData(x, y, 1, 1).data.slice(0, 3))
 }
 
 describe('AvatarCropper', () => {

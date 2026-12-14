@@ -103,8 +103,13 @@ export const auditFieldLabel = (field: string): string =>
 		} as Record<string, string>
 	)[field] ?? field
 
-const shown = (value: unknown) =>
-	value === null || value === undefined || value === '' ? '—' : typeof value === 'boolean' ? (value ? m.app_on() : m.app_off()) : String(value)
+const shown = (value: unknown) => {
+	if (value === null || value === undefined || value === '') return '—'
+	if (typeof value === 'boolean') return value ? m.app_on() : m.app_off()
+
+	// Text and numbers as they are; anything else as JSON, never "[object Object]".
+	return typeof value === 'string' || typeof value === 'number' ? String(value) : JSON.stringify(value)
+}
 
 // "Role: member → admin", "Secret key: changed".
 export const auditChangeLines = (changes: AuditChanges | null): string[] =>

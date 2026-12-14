@@ -51,7 +51,8 @@ export const actions: Actions = {
 	test: async (event) => {
 		await requirePermission(event, { settings: ['update'] })
 
-		const token = String((await event.request.formData()).get('token') ?? '')
+		const sent = (await event.request.formData()).get('token')
+		const token = typeof sent === 'string' ? sent : ''
 		const captcha = await storedCaptcha()
 
 		if (!captcha) return fail(400, { test: { ok: false, text: m.captcha_test_unsaved() } })

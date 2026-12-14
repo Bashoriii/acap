@@ -54,7 +54,7 @@ const tooMany = (retryAfterMs: number) =>
 
 // Failed sign-ins so far for this email and this address ( zero without Redis ).
 async function failures(email: string, ip: string | null) {
-	const [account, address] = await Promise.all([email ? peek(await accountKey(email)) : null, ip ? peek(await addressKey(ip)) : null])
+	const [account, address] = await Promise.all([email ? accountKey(email).then(peek) : null, ip ? addressKey(ip).then(peek) : null])
 
 	return { account: account ?? { count: 0, ttlMs: 0 }, address: address ?? { count: 0, ttlMs: 0 } }
 }
@@ -130,7 +130,7 @@ export const afterAuth = createAuthMiddleware(async (ctx) => {
 	if (session) {
 		if (email) await clear(await accountKey(email))
 	} else if (outcome === 'wrong-password') {
-		await Promise.all([email && hit(await accountKey(email), WINDOW_MS), ip && hit(await addressKey(ip), WINDOW_MS)])
+		await Promise.all([email && accountKey(email).then((key) => hit(key, WINDOW_MS)), ip && addressKey(ip).then((key) => hit(key, WINDOW_MS))])
 	}
 
 	await recordSignIn({ email, outcome, method: 'password', userId: session?.user.id, ip, userAgent: ctx.headers?.get('user-agent') })

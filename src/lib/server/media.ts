@@ -32,7 +32,7 @@ export const uploadRoot = () => path.resolve(process.env.UPLOAD_ROOT || 'uploads
 type Sniffed = { kind: MediaKind; mime: string }
 
 const startsWith = (bytes: Uint8Array, signature: number[], offset = 0) => signature.every((byte, index) => bytes[offset + index] === byte)
-const ascii = (text: string) => [...text].map((char) => char.charCodeAt(0))
+const ascii = (text: string) => text.split('').map((char) => char.charCodeAt(0))
 
 // The few formats accepted, by their first bytes.
 export function sniff(bytes: Uint8Array): Sniffed | null {

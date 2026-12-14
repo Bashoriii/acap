@@ -11,7 +11,8 @@ import { richTextExtensions, type RichText } from './schema'
 export const renderRichText = (doc: RichText): string => renderToHTMLString({ content: doc, extensions: richTextExtensions })
 
 const escape = (text: string) => text.replace(/[&<>"']/g, (char) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[char]!)
-const join = (children: unknown) => (Array.isArray(children) ? children.join('') : String(children ?? ''))
+// Children are rendered HTML: a string, or a list of them. Anything else renders as nothing.
+const join = (children: unknown) => (Array.isArray(children) ? children.join('') : typeof children === 'string' ? children : '')
 const align = (node: ProseMirrorNode) => (node.attrs.textAlign && node.attrs.textAlign !== 'left' ? `text-align:${node.attrs.textAlign};` : '')
 
 type EmailOptions = {

@@ -9,7 +9,7 @@ import type { TenantRef } from '#lib/server/db/index.js'
 import { createTestDatabase, type TestDatabase } from '#lib/test/database.js'
 import { downloadName, inTurn, processImage, sniff } from './media'
 
-const bytes = (...values: number[]) => new Uint8Array([...values, ...new Array(16).fill(0)])
+const bytes = (...values: number[]) => new Uint8Array([...values, ...Array.from({ length: 16 }, () => 0)])
 const text = (value: string) => new TextEncoder().encode(value)
 
 describe('sniff', () => {

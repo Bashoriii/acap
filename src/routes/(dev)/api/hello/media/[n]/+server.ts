@@ -9,7 +9,7 @@ export const GET: RequestHandler = ({ params }) => {
 
 	if (!dev || !Number.isInteger(n)) error(404)
 
-	const { width = 1000, height = 1000, name } = mockMedia(n) as { width: number; height: number; name: string }
+	const { width = 1000, height = 1000, name } = mockMedia(n) as { width?: number; height?: number; name: string }
 	const hue = (n * 47) % 360
 	const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="${width}" height="${height}" viewBox="0 0 ${width} ${height}">
 <defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="hsl(${hue} 70% 60%)"/><stop offset="1" stop-color="hsl(${hue + 70} 65% 30%)"/></linearGradient></defs>

@@ -7,7 +7,8 @@ export type BulkConfirm = {
 	actionLabel?: string
 }
 
-type Run<T> = (rows: T[]) => Promise<unknown> | unknown
+// Sync or async: either way, awaited.
+type Run<T> = (rows: T[]) => unknown
 
 export type BulkMenuItem<T> = {
 	value: string
@@ -41,7 +42,7 @@ export type RunBulkCopy = {
 
 // Run a per-row mutation over the selection, settle ALL rows, report one toast. Never
 // rejects — failures are in the toast. A synchronous throw counts as that row's failure.
-export async function runBulk<T>(rows: T[], perItem: (item: T) => Promise<unknown> | unknown, copy: RunBulkCopy): Promise<void> {
+export async function runBulk<T>(rows: T[], perItem: (item: T) => unknown, copy: RunBulkCopy): Promise<void> {
 	if (rows.length === 0) return
 
 	const task = (async () => {

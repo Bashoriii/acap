@@ -253,9 +253,17 @@ const config: UserConfig = {
 				// A $bindable() prop's default is "assigned" and then assigned again: not useless.
 				files: ['**/*.svelte', '**/*.svelte.ts', '**/*.svelte.js'],
 				rules: { 'no-useless-assignment': 'off' }
+			},
+			{
+				// Test doubles stringify what the code under test sent ( a URL, URLSearchParams ),
+				// which fetch's wide RequestInfo and BodyInit types can't show.
+				files: ['**/*.test.ts'],
+				rules: { 'typescript/no-base-to-string': 'off' }
 			}
 		],
-		options: { typeAware: false, typeCheck: false }
+		// Type-aware rules, yes; the type check itself, no: svelte-check is the judge of types, and
+		// tsrs can't read a .svelte file, so it misreads every barrel that exports one.
+		options: { typeAware: true, typeCheck: false }
 	}
 }
 
