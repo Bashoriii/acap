@@ -1,5 +1,8 @@
 # git blame skips these ( GitHub reads this file; locally: git config blame.ignoreRevsFile .git-blame-ignore-revs ).
 
+# style: braces on every if, else and loop
+6456f29d90516aa83fb9553a4b4e8a0dc8ee3812
+
 # style: Oxfmt formats Markdown, JSON, YAML, CSS and HTML too
 e4641cac65f9526ab6ac8f545a3062086f3279eb
 
