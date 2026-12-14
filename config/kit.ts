@@ -4,8 +4,8 @@ import type { ResolvedClient } from './resolve.ts'
 
 type Sources = NonNullable<NonNullable<NonNullable<Config['csp']>['directives']>['connect-src']>
 
-// Runes mode for the project, except for libraries. Can go in Svelte 6. eslint.config.js reads it too.
-export const compilerOptions: Config['compilerOptions'] = {
+// Runes mode for the project, except for libraries. Can go in Svelte 6.
+const compilerOptions: Config['compilerOptions'] = {
 	runes: ({ filename }) => (filename.split(/[/\\]/).includes('node_modules') ? undefined : true),
 }
 

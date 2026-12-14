@@ -244,13 +244,8 @@ const config: UserConfig = {
 				},
 			},
 			{
-				// eslint-plugin-svelte's base config: a component's <script> isn't a plain module.
-				files: ['**/*.svelte'],
-				rules: { 'no-inner-declarations': 'off', 'no-self-assign': 'off' },
-			},
-			{
 				// A $bindable() prop's default is "assigned" and then assigned again: not useless.
-				files: ['**/*.svelte', '**/*.svelte.ts', '**/*.svelte.js'],
+				files: ['**/*.svelte'],
 				rules: { 'no-useless-assignment': 'off' },
 			},
 			{

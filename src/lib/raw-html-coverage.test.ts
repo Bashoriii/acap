@@ -25,9 +25,9 @@ const components = (dir: string): string[] =>
 
 describe('raw HTML', () => {
 	it('appears only where the list says why it is safe', () => {
-		// One entry per {@html}, so a second one in a listed file fails too.
+		// One entry per {@html} ( Svelte allows `{ @html`, too ), so a second one in a listed file fails as well.
 		const sites = components(SRC).flatMap((file) =>
-			[...readFileSync(file, 'utf8').matchAll(/\{@html\b/g)].map(() => path.relative(SRC, file).replaceAll('\\', '/')),
+			[...readFileSync(file, 'utf8').matchAll(/\{\s*@html\b/g)].map(() => path.relative(SRC, file).replaceAll('\\', '/')),
 		)
 
 		expect(sites.sort()).toEqual(Object.keys(ALLOWED).sort())

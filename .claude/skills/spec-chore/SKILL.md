@@ -59,7 +59,7 @@ Tiers order the backlog by effort-to-value (work top down):
 
 ### `/spec-chore init` (or ledger missing)
 1. Coverage pass for the landscape: `bun run test:coverage` (needs Playwright Chromium; the
-   server-only fallback is `bunx vp test run --project server --coverage`).
+   server-only fallback is `bun run test:server -- --coverage`).
 2. Create `tests/coverage-chore.md` with the overall numbers and a tiered backlog of the top
    ~20 uncovered / low-coverage files. Skip what `coverage.exclude` in `vite.config.ts` already
    excludes — never test generated code, barrels, `components/ui` ( vendored ) or `(dev)`.
@@ -82,9 +82,9 @@ Read the ledger, optionally re-run coverage, summarise progress and what's next.
 4. **Write** the test file following the quality rules; `bun run lint:fix` formats it.
 5. **Run scoped, immediately:**
    ```bash
-   bunx vp test run --project server --coverage --coverage.include='src/lib/foo.ts' src/lib/foo.test.ts
+   bun run test:server -- --coverage --coverage.include='src/lib/foo.ts' src/lib/foo.test.ts
    ```
-   ( client tier: `bunx vp test run --project client src/…/Foo.svelte.test.ts` ). Iterate until
+   ( client tier: `bun run test:client -- src/…/Foo.svelte.test.ts` ). Iterate until
    green AND the target's lines / branches are 100%, or every remaining line has a recorded
    "won't cover" decision.
 6. **Regression check** — run the whole project the file belongs to ( `bun run test:server` /

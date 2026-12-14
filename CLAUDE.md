@@ -70,7 +70,7 @@ Browser checks sign in as the seeded demo admin ( `DEMO_EMAIL` / `DEMO_PASSWORD`
 
 ```bash
 bun run check        # svelte-check
-bun run lint         # vp check: Oxfmt, then Oxlint ( lint:fix repairs both )
+bun run lint         # vp check: Oxfmt, then Oxlint; a warning fails ( lint:fix repairs )
 bun run test         # server ( node + PGlite ) and client ( Chromium ) projects
 bun run build
 ```

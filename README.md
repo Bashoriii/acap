@@ -1,6 +1,7 @@
 # app-ts-sv
 
-SvelteKit + Svelte 5 + Tailwind 4 + shadcn-svelte template (Bun).
+SvelteKit + Svelte 5 + Tailwind 4 + shadcn-svelte template (Bun, plus Node 24 or 22.18+ for the
+Vite+ toolchain).
 
 ```bash
 bun install
@@ -900,7 +901,8 @@ version whose Chromium is installed; after bumping it, run `bunx playwright inst
 ## Lint and CI
 
 The toolchain is [Vite+](https://viteplus.dev) ( `vp`, the `vite-plus` package ): one config,
-`vite.config.ts`, for dev, build, tests, formatting and lint. `bun run lint` is `vp check`:
+`vite.config.ts`, for dev, build, tests, formatting and lint. `bun run lint` is `vp check`, where a
+warning fails too:
 Oxfmt checks the format ( tabs, single quotes, no semicolons, print width 160 ), then Oxlint
 runs ESLint's and typescript-eslint's recommended rules, its own correctness category and the
 type-aware rules. `bun run lint:fix` repairs both. Vendored `ui/` components, generated code and
