@@ -109,7 +109,9 @@ docker compose up -d
   `backup` likewise. `LOG_LEVEL=debug` in `app.env` adds a line per request.
 - Caddy drops requests for other software's weak spots (`.php`, `/wp-*`, `/.env`, `/.git`),
   sets `X-Forwarded-For` itself (the app trusts nothing else for the visitor's address), and
-  never lets `/internal/*` through from outside.
+  never lets `/internal/*` through from outside. It answers `421` to a request whose `Host`
+  isn't the name its TLS connection was opened for (`strict_sni_host`), so a forged host never
+  reaches the app.
 
 **Not included:** off-site backup copies, monitoring and alerts, more than one app
 container (uploads are on a local volume and workspaces are cached per process), a staging
