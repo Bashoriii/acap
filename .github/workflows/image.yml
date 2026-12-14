@@ -14,8 +14,8 @@ name: Image
 on:
   push:
     # Every branch, as a branch filter can't name the default one: the job's `if` picks it.
-    branches: [ '**' ]
-    tags: [ 'release-v*' ]
+    branches: ['**']
+    tags: ['release-v*']
   pull_request:
   workflow_dispatch:
 

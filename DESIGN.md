@@ -131,7 +131,7 @@ never sets `--radius`, never uses `!important`, and stops its motion under reduc
 Public themes (`src/lib/themes/<id>`, see the README) are complete designs, not tints.
 
 - **Divergence.** Every theme must be unmistakable from every sibling: no two share their type
-  pairing, colour strategy *and* layout signature — differ on at least two. Read every sibling
+  pairing, colour strategy _and_ layout signature — differ on at least two. Read every sibling
   as an anti-reference before choosing anything.
 - **Full surface.** A theme is every section of the home page — header, each band, pricing,
   FAQ, footer — plus any overlay it opens and its loading, empty and error states. Divergence
