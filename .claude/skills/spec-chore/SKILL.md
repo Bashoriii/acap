@@ -52,14 +52,14 @@ Tiers order the backlog by effort-to-value (work top down):
    the handler only for its own branches (permission, parsing, status codes).
 5. **Svelte components** — co-located `*.svelte.test.ts` (client project, real Chromium;
    reference: `src/lib/components/save-bar/SaveBar.svelte.test.ts`). Route `$app/*` to
-   `$lib/test/app-navigation` / `app-state.svelte` with `vi.mock`.
+   `#lib/test/app-navigation` / `app-state.svelte` with `vi.mock`.
 6. **Deferred** — needs infra or a design decision; park it here rather than skip silently.
 
 ## Session workflow
 
 ### `/spec-chore init` (or ledger missing)
 1. Coverage pass for the landscape: `bun run test:coverage` (needs Playwright Chromium; the
-   server-only fallback is `bunx vitest run --project server --coverage`).
+   server-only fallback is `bunx vp test run --project server --coverage`).
 2. Create `tests/coverage-chore.md` with the overall numbers and a tiered backlog of the top
    ~20 uncovered / low-coverage files. Skip what `coverage.exclude` in `vite.config.ts` already
    excludes — never test generated code, barrels, `components/ui` ( vendored ) or `(dev)`.
@@ -79,12 +79,12 @@ Read the ledger, optionally re-run coverage, summarise progress and what's next.
 3. **Plan the cases before writing** — happy paths, validation and error branches, boundaries
    (empty, null / undefined, zero / negative, too long), and every `if` / `catch` / early return.
    Branch coverage is the goal, not touching lines.
-4. **Write** the test file following the quality rules and the house style.
+4. **Write** the test file following the quality rules; `bun run lint:fix` formats it.
 5. **Run scoped, immediately:**
    ```bash
-   bunx vitest run --project server --coverage --coverage.include='src/lib/foo.ts' src/lib/foo.test.ts
+   bunx vp test run --project server --coverage --coverage.include='src/lib/foo.ts' src/lib/foo.test.ts
    ```
-   ( client tier: `bunx vitest run --project client src/…/Foo.svelte.test.ts` ). Iterate until
+   ( client tier: `bunx vp test run --project client src/…/Foo.svelte.test.ts` ). Iterate until
    green AND the target's lines / branches are 100%, or every remaining line has a recorded
    "won't cover" decision.
 6. **Regression check** — run the whole project the file belongs to ( `bun run test:server` /
@@ -101,8 +101,8 @@ first ).
 ## Quality rules
 
 - **Vitest APIs only** — `vi.fn()`, `vi.mock()`, `vi.spyOn()`; never `jest.*`. Explicit imports
-  from `'vitest'` (no globals). Import source through `$lib/…`.
-- **Never start watch mode** — always `vitest run` / `bun run test` ( `test:watch` hangs the session ).
+  from `'vite-plus/test'` (no globals). Import source through `#lib/…`.
+- **Never start watch mode** — always `vp test run` / `bun run test` ( `test:watch` hangs the session ).
 - **Meaningful assertions** — assert real return values and state. "Doesn't throw" or "the mock
   was called" alone is not done; when a call IS the behaviour, assert its arguments.
 - **Test behaviour, not implementation** — mock at real boundaries ( database, auth, fetch,
@@ -113,16 +113,15 @@ first ).
   throwing where the code says they do.
 - **Mock hygiene** — `vi.restoreAllMocks()` in `afterEach`, or `vi.spyOn` + `mockRestore`. When
   a module caches config, `vi.resetModules()` + dynamic import ( `createTestDatabase` does it ).
-- **Concise names** — `it( 'refuses changes to your own account' )`, not "should correctly…".
+- **Concise names** — `it('refuses changes to your own account')`, not "should correctly…".
 - **Prefer table tests** ( `it.each` ) for mappers and formatters with many input → output pairs.
 - **Determinism** — pin dates ( pass `now`, or `vi.setSystemTime` ), no real network, no
   reliance on test order.
 
-## House style (match it exactly)
+## Style
 
-Tabs; spaces inside parens ( `describe( 'X', () => {`, `expect( fn( a ) ).toBe( b )` ); `async()`
-with no space; aligned colons in multi-line objects; LF line endings; one `describe` per unit;
-the test file named after the unit and next to it ( `foo.ts` → `foo.test.ts` ).
+Oxfmt formats: write the test, then `bun run lint:fix`; never hand-format. One `describe` per
+unit; the test file named after the unit and next to it ( `foo.ts` → `foo.test.ts` ).
 
 ## Commands
 
