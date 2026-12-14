@@ -1,4 +1,4 @@
-import { afterAll, beforeAll, describe, expect, it } from 'vitest'
+import { afterAll, beforeAll, describe, expect, it } from 'vite-plus/test'
 import { createTestDatabase, type TestDatabase } from '#lib/test/database.js'
 
 // What Caddy may fetch a certificate for, and what /health says ( PGlite, real migrations ).

@@ -1,4 +1,4 @@
-import { afterAll, beforeAll, describe, expect, it } from 'vitest'
+import { afterAll, beforeAll, describe, expect, it } from 'vite-plus/test'
 import type { RichText } from '#lib/editor/schema.js'
 import type { TenantRef } from '#lib/server/db/index.js'
 import type { SiteSettingsInput } from '#lib/site.js'

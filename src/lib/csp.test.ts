@@ -2,7 +2,7 @@ import { createHash } from 'node:crypto'
 import { readFileSync } from 'node:fs'
 import { createInitialModeExpression } from 'mode-watcher'
 import { render } from 'svelte/server'
-import { describe, expect, it } from 'vitest'
+import { describe, expect, it } from 'vite-plus/test'
 import { SVELTE_EVENT_CAPTURE } from '#config/kit.js'
 import Capture from './test/fixtures/EventCapture.svelte'
 

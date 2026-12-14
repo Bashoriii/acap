@@ -1,4 +1,4 @@
-import { describe, expect, it } from 'vitest'
+import { describe, expect, it } from 'vite-plus/test'
 import { routeHandlers } from '#lib/test/route-handlers.js'
 
 /* ―― » A ratchet on who may call what ( the fundraiser app's API permission sweep, crossed

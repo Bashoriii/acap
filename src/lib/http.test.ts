@@ -1,4 +1,4 @@
-import { describe, expect, it, vi } from 'vitest'
+import { describe, expect, it, vi } from 'vite-plus/test'
 import { createHttp, HttpError } from './http'
 
 const jsonResponse = (body: unknown, status = 200) => new Response(JSON.stringify(body), { status })

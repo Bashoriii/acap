@@ -3,7 +3,7 @@ import { createServer } from 'node:net'
 import path from 'node:path'
 import { PGlite } from '@electric-sql/pglite'
 import { PGLiteSocketServer } from '@electric-sql/pglite-socket'
-import { vi } from 'vitest'
+import { vi } from 'vite-plus/test'
 
 /* ―― » A real Postgres for server tests, no Docker: PGlite in-process, the REAL migration
         SQL applied verbatim, bridged over TCP so the production client ( src/lib/server/db )

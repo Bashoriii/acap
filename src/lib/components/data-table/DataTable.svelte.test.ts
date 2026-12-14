@@ -1,5 +1,5 @@
-import { describe, expect, it, vi } from 'vitest'
-import { page, userEvent } from 'vitest/browser'
+import { describe, expect, it, vi } from 'vite-plus/test'
+import { page, userEvent } from 'vite-plus/test/browser'
 import { render } from 'vitest-browser-svelte'
 import type { ColumnDef } from '@tanstack/svelte-table'
 import { dateRangeFilter, facetedFilter, rowNumberColumn, selectColumn } from './columns'
@@ -176,9 +176,9 @@ describe('DataTable — date range', () => {
 })
 
 describe('DataTable — server mode', () => {
-	function mountServer(props: Record<string, unknown> = {}) {
+	async function mountServer(props: Record<string, unknown> = {}) {
 		const onQuery = vi.fn<(query: TableQuery) => void>()
-		const result = render(DataTable<Person>, {
+		const result = await render(DataTable<Person>, {
 			data: PEOPLE.slice(0, 10),
 			rowCount: 25,
 			columns: COLUMNS,
@@ -191,7 +191,7 @@ describe('DataTable — server mode', () => {
 	}
 
 	it('reports sort as a query instead of sorting the page', async () => {
-		const { last } = mountServer()
+		const { last } = await mountServer()
 
 		await header('Name').click()
 
@@ -200,7 +200,7 @@ describe('DataTable — server mode', () => {
 	})
 
 	it('reports paging immediately and typing as debounced', async () => {
-		const { last } = mountServer({ search: {} })
+		const { last } = await mountServer({ search: {} })
 
 		await page.getByRole('button', { name: 'Next page' }).click()
 		expect(last()).toMatchObject({ pageIndex: 1, immediate: true })
@@ -210,7 +210,7 @@ describe('DataTable — server mode', () => {
 	})
 
 	it('clears the selection when the query changes', async () => {
-		mountServer({ enableSelection: true })
+		await mountServer({ enableSelection: true })
 
 		await page.getByRole('checkbox', { name: 'Select row' }).nth(0).click()
 		await expect.element(page.getByText('1 of 25 selected')).toBeVisible()

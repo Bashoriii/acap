@@ -1,6 +1,6 @@
-/// <reference types="vitest/browser" />
-/// <reference types="@vitest/browser-playwright" />
-import { afterEach } from 'vitest'
+/// <reference types="vite-plus/test/browser" />
+/// <reference types="vite-plus/test/browser-playwright" />
+import { afterEach } from 'vite-plus/test'
 
 // bits-ui registers overlays ( dialog, popover, select ) 1ms after mount. A test that
 // unmounts sooner leaves dead entries behind and floods the log with `derived_inert`.

@@ -1,4 +1,4 @@
-import { afterAll, afterEach, beforeAll, describe, expect, it } from 'vitest'
+import { afterAll, afterEach, beforeAll, describe, expect, it } from 'vite-plus/test'
 import { isHttpError } from '@sveltejs/kit'
 import { createTestDatabase, type TestDatabase } from '#lib/test/database.js'
 import { normaliseHost, subdomainOf } from './tenant'

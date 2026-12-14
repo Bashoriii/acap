@@ -2,11 +2,22 @@ import path from 'node:path'
 import { paraglideVitePlugin } from '@inlang/paraglide-js'
 import { sveltekit } from '@sveltejs/kit/vite'
 import tailwindcss from '@tailwindcss/vite'
-import { playwright } from '@vitest/browser-playwright'
-import { loadEnv } from 'vite'
-import { defineConfig, type ViteUserConfig as UserConfig } from 'vitest/config'
+import { playwright } from 'vite-plus/test/browser-playwright'
+import { loadEnv, defineConfig, type ViteUserConfig as UserConfig, lazyPlugins } from 'vite-plus'
 import { kitOptions } from './config/kit.ts'
 import { loadClient, modules } from './config/vite.ts'
+
+// Neither formatted nor linted: vendored ( shadcn-svelte's own style, synced by `bun run sync:ui`;
+// the agent skills ) or generated.
+const notOurs = [
+	'src/lib/components/ui/**',
+	'src/lib/hooks/is-mobile.svelte.ts',
+	'src/lib/paraglide/**',
+	'src/lib/server/db/generated/**',
+	'.claude/**',
+	'.skills/**',
+	'graphify-out/**'
+]
 
 // The plugins come with the client ( see the bottom ); the rest is the same for every build.
 const config: UserConfig = {
@@ -96,6 +107,155 @@ const config: UserConfig = {
 				'src/routes/(dev)/**'
 			]
 		}
+	},
+	/* ―― » Oxfmt owns the style: `bun run lint:fix` writes it, `bun run lint` checks it. JS, TS
+	        and Svelte only, for now: Markdown, JSON, YAML, CSS and HTML stay as written. */
+	fmt: {
+		useTabs: true,
+		singleQuote: true,
+		semi: false,
+		trailingComma: 'none',
+		arrowParens: 'always',
+		printWidth: 160,
+		svelte: {},
+		ignorePatterns: [...notOurs, '**/*.md', '**/*.json', '**/*.jsonc', '**/*.yml', '**/*.yaml', '**/*.css', '**/*.html', '**/*.toml']
+	},
+	/* ―― » Oxlint: ESLint's and typescript-eslint's recommended rules, ported, plus Oxlint's own
+	        correctness category. It reads a component's <script> only, so no rule sees markup:
+	        raw-html-coverage.test.ts guards {@html}, and svelte-check judges the compiler's
+	        warnings. A rule switched off below says why. */
+	lint: {
+		plugins: ['oxc', 'typescript', 'unicorn'],
+		// prefer-vite-plus-imports: tests import from vite-plus/test, not vitest.
+		jsPlugins: [{ name: 'vite-plus', specifier: 'vite-plus/oxlint-plugin' }],
+		categories: { correctness: 'warn' },
+		env: { builtin: true, browser: true, node: true },
+		ignorePatterns: notOurs,
+		rules: {
+			'constructor-super': 'error',
+			'for-direction': 'error',
+			'getter-return': 'error',
+			'no-async-promise-executor': 'error',
+			'no-case-declarations': 'error',
+			'no-class-assign': 'error',
+			'no-compare-neg-zero': 'error',
+			'no-cond-assign': 'error',
+			'no-const-assign': 'error',
+			'no-constant-binary-expression': 'error',
+			'no-constant-condition': 'error',
+			'no-control-regex': 'error',
+			'no-debugger': 'error',
+			'no-delete-var': 'error',
+			'no-dupe-class-members': 'error',
+			'no-dupe-else-if': 'error',
+			'no-dupe-keys': 'error',
+			'no-duplicate-case': 'error',
+			'no-empty': 'error',
+			'no-empty-character-class': 'error',
+			'no-empty-pattern': 'error',
+			'no-empty-static-block': 'error',
+			'no-ex-assign': 'error',
+			'no-extra-boolean-cast': 'error',
+			'no-fallthrough': 'error',
+			'no-func-assign': 'error',
+			'no-global-assign': 'error',
+			'no-import-assign': 'error',
+			'no-invalid-regexp': 'error',
+			'no-irregular-whitespace': 'error',
+			'no-loss-of-precision': 'error',
+			'no-misleading-character-class': 'error',
+			'no-new-native-nonconstructor': 'error',
+			'no-nonoctal-decimal-escape': 'error',
+			'no-obj-calls': 'error',
+			'no-prototype-builtins': 'error',
+			'no-redeclare': 'error',
+			'no-regex-spaces': 'error',
+			'no-self-assign': 'error',
+			'no-setter-return': 'error',
+			'no-shadow-restricted-names': 'error',
+			'no-sparse-arrays': 'error',
+			'no-this-before-super': 'error',
+			'no-unassigned-vars': 'error',
+			// TypeScript checks names; this rule can't see its globals ( typescript-eslint's advice ).
+			'no-undef': 'off',
+			'no-unexpected-multiline': 'error',
+			'no-unreachable': 'error',
+			'no-unsafe-finally': 'error',
+			'no-unsafe-negation': 'error',
+			'no-unsafe-optional-chaining': 'error',
+			'no-unused-labels': 'error',
+			'no-unused-private-class-members': 'error',
+			// `_` marks a parameter kept for its position: ( _, index ) => …
+			'no-unused-vars': ['error', { argsIgnorePattern: '^_', varsIgnorePattern: '^_', caughtErrors: 'none' }],
+			'no-useless-assignment': 'error',
+			'no-useless-backreference': 'error',
+			'no-useless-catch': 'error',
+			'no-useless-escape': 'error',
+			'no-with': 'error',
+			'preserve-caught-error': 'error',
+			'require-yield': 'error',
+			'use-isnan': 'error',
+			'valid-typeof': 'error',
+			'no-array-constructor': 'error',
+			'no-unused-expressions': 'error',
+			'typescript/ban-ts-comment': 'error',
+			'typescript/no-duplicate-enum-values': 'error',
+			'typescript/no-empty-object-type': 'error',
+			'typescript/no-explicit-any': 'error',
+			'typescript/no-extra-non-null-assertion': 'error',
+			'typescript/no-misused-new': 'error',
+			'typescript/no-namespace': 'error',
+			'typescript/no-non-null-asserted-optional-chain': 'error',
+			'typescript/no-require-imports': 'error',
+			'typescript/no-this-alias': 'error',
+			'typescript/no-unnecessary-type-constraint': 'error',
+			'typescript/no-unsafe-declaration-merging': 'error',
+			'typescript/no-unsafe-function-type': 'error',
+			'typescript/no-wrapper-object-types': 'error',
+			'typescript/prefer-as-const': 'error',
+			'typescript/prefer-namespace-keyword': 'error',
+			'typescript/triple-slash-reference': 'error',
+			'vite-plus/prefer-vite-plus-imports': 'error'
+		},
+		overrides: [
+			{
+				// typescript-eslint's eslint-recommended: the compiler already catches these.
+				files: ['**/*.ts', '**/*.tsx', '**/*.mts', '**/*.cts'],
+				rules: {
+					'constructor-super': 'off',
+					'getter-return': 'off',
+					'no-class-assign': 'off',
+					'no-const-assign': 'off',
+					'no-dupe-class-members': 'off',
+					'no-dupe-keys': 'off',
+					'no-func-assign': 'off',
+					'no-import-assign': 'off',
+					'no-new-native-nonconstructor': 'off',
+					'no-obj-calls': 'off',
+					'no-redeclare': 'off',
+					'no-setter-return': 'off',
+					'no-this-before-super': 'off',
+					'no-unreachable': 'off',
+					'no-unsafe-negation': 'off',
+					'no-var': 'error',
+					'no-with': 'off',
+					'prefer-const': 'error',
+					'prefer-rest-params': 'error',
+					'prefer-spread': 'error'
+				}
+			},
+			{
+				// eslint-plugin-svelte's base config: a component's <script> isn't a plain module.
+				files: ['**/*.svelte'],
+				rules: { 'no-inner-declarations': 'off', 'no-self-assign': 'off' }
+			},
+			{
+				// A $bindable() prop's default is "assigned" and then assigned again: not useless.
+				files: ['**/*.svelte', '**/*.svelte.ts', '**/*.svelte.js'],
+				rules: { 'no-useless-assignment': 'off' }
+			}
+		],
+		options: { typeAware: false, typeCheck: false }
 	}
 }
 
@@ -114,7 +274,8 @@ export default defineConfig(async ({ mode, command }) => {
 		// reach the bundle. package.json's `#theme` names the default, which is all tools that
 		// skip this file ( svelte-check ) need: every theme has the same contract.
 		resolve: { alias: [{ find: /^#theme$/, replacement: path.resolve('src/lib/themes', client.theme, 'index.ts') }] },
-		plugins: [
+		// Lazy: `vp check`, `vp lint` and `vp fmt` read this file without starting the plugins.
+		plugins: lazyPlugins(() => [
 			modules(client),
 			tailwindcss(),
 			// Its content security policy opens only to the third parties this build's modules use.
@@ -127,6 +288,6 @@ export default defineConfig(async ({ mode, command }) => {
 				// and in package.json's `i18n` script, which compiles the same for svelte-check.
 				strategy: ['cookie', 'baseLocale']
 			})
-		]
+		])
 	}
 })

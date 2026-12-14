@@ -1,4 +1,4 @@
-import { afterAll, beforeAll, describe, expect, it, vi } from 'vitest'
+import { afterAll, beforeAll, describe, expect, it, vi } from 'vite-plus/test'
 import type { TenantRef } from '#lib/server/db/index.js'
 import { createTestDatabase, type TestDatabase } from '#lib/test/database.js'
 import { relativeTime } from '#lib/notifications.js'

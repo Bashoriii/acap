@@ -1,5 +1,5 @@
-import { describe, expect, it } from 'vitest'
-import { page, userEvent } from 'vitest/browser'
+import { describe, expect, it } from 'vite-plus/test'
+import { page, userEvent } from 'vite-plus/test/browser'
 import { render } from 'vitest-browser-svelte'
 import RichEditor from './RichEditor.svelte'
 import RichText from './RichText.svelte'

@@ -1,4 +1,4 @@
-import { afterAll, beforeAll, beforeEach, describe, expect, it, vi } from 'vitest'
+import { afterAll, beforeAll, beforeEach, describe, expect, it, vi } from 'vite-plus/test'
 import { hashPassword } from 'better-auth/crypto'
 import { createTestDatabase, type TestDatabase } from '#lib/test/database.js'
 import type { TenantRef } from '#lib/server/db/index.js'

@@ -1,4 +1,4 @@
-import { describe, expect, it } from 'vitest'
+import { describe, expect, it } from 'vite-plus/test'
 import { isHttpError, isRedirect, type RequestEvent } from '@sveltejs/kit'
 import { hasPermission } from '#lib/permissions.js'
 import type { Session } from './auth'

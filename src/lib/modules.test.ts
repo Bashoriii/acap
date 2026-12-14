@@ -1,5 +1,5 @@
 import path from 'node:path'
-import { describe, expect, it, vi } from 'vitest'
+import { describe, expect, it, vi } from 'vite-plus/test'
 import { definePreset } from '#config/define.js'
 import { MODULE_IDS, moduleDefinition, routeOwner, withRequirements, type ModuleId } from '#config/modules.js'
 import { full } from '#config/presets/full.js'

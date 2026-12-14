@@ -1,4 +1,4 @@
-import { describe, expect, it, vi } from 'vitest'
+import { describe, expect, it, vi } from 'vite-plus/test'
 import { handleError } from './hooks.server'
 import { log } from '#lib/server/log.js'
 

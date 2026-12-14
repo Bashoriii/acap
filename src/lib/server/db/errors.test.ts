@@ -1,4 +1,4 @@
-import { describe, expect, it, vi } from 'vitest'
+import { describe, expect, it, vi } from 'vite-plus/test'
 import { createTestDatabase, type TestDatabase } from '#lib/test/database.js'
 import { isForeignKeyViolation, isRestrictViolation, isUniqueViolation, withUniqueRetry } from './errors'
 

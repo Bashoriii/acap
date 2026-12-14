@@ -1,4 +1,4 @@
-import { describe, expect, it } from 'vitest'
+import { describe, expect, it } from 'vite-plus/test'
 import { routeHandlers } from '#lib/test/route-handlers.js'
 
 /* ―― » A tripwire, not a test of behaviour ( billing-app's audit-coverage ). The trail is

@@ -109,7 +109,7 @@ const cleanName = (name: string) =>
 	name
 		.split(/[\\/]/)
 		.pop()!
-		// eslint-disable-next-line no-control-regex -- control characters are what it removes
+		// oxlint-disable-next-line no-control-regex -- control characters are what it removes
 		.replace(/[\u0000-\u001f\u007f]/g, '')
 		.trim()
 		.slice(0, 200) || 'file'

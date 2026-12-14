@@ -1,4 +1,4 @@
-import { describe, expect, it } from 'vitest'
+import { describe, expect, it } from 'vite-plus/test'
 import type { PageQuery } from '#lib/components/data-table/index.js'
 import { describeQuery, exportAll, exportFormat, exportResponse, type ExportColumn } from './export'
 

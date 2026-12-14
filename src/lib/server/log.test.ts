@@ -1,5 +1,5 @@
 import { Writable } from 'node:stream'
-import { describe, expect, it, vi } from 'vitest'
+import { describe, expect, it, vi } from 'vite-plus/test'
 import { baseLog, createLog, log, withLog } from './log'
 
 // A logger that keeps what it writes, one parsed JSON object per line.

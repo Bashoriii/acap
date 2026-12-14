@@ -1,4 +1,4 @@
-import { afterEach, describe, expect, it, vi } from 'vitest'
+import { afterEach, describe, expect, it, vi } from 'vite-plus/test'
 import { toast } from 'svelte-sonner'
 import { refreshAll } from '$app/navigation'
 import { errorMessage, HttpError } from './http'

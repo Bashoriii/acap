@@ -1,4 +1,4 @@
-import { describe, expect, it, vi } from 'vitest'
+import { describe, expect, it, vi } from 'vite-plus/test'
 import { load } from './+page.server'
 
 // The print page reads one list of this app, through the visitor's own fetch, and nothing else.

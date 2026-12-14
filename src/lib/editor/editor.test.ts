@@ -1,5 +1,5 @@
 import * as v from 'valibot'
-import { describe, expect, it } from 'vitest'
+import { describe, expect, it } from 'vite-plus/test'
 import { isEmptyRichText, parseRichText, richTextSchema } from './document'
 import { renderEmailHTML, renderRichText } from './render'
 import type { RichText } from './schema'

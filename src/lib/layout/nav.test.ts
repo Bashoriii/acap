@@ -1,4 +1,4 @@
-import { describe, expect, it } from 'vitest'
+import { describe, expect, it } from 'vite-plus/test'
 import { filterNav, navSearchGroups, navTrail, type NavGroup } from './nav'
 import { navSearchFilter } from './search-score'
 

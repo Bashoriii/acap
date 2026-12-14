@@ -1,4 +1,4 @@
-import { afterAll, describe, expect, it, vi } from 'vitest'
+import { afterAll, describe, expect, it, vi } from 'vite-plus/test'
 
 describe('redis, unset', () => {
 	it('answers null and allows everything: the caller carries on', async () => {

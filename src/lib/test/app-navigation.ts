@@ -1,5 +1,5 @@
 import { onDestroy, onMount } from 'svelte'
-import { vi } from 'vitest'
+import { vi } from 'vite-plus/test'
 import type { BeforeNavigate, AfterNavigate } from '$app/navigation'
 import { page } from './app-state.svelte'
 
