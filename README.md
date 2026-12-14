@@ -907,11 +907,11 @@ version whose Chromium is installed; after bumping it, run `bunx playwright inst
 The toolchain is [Vite+](https://viteplus.dev) ( `vp`, the `vite-plus` package ): one config,
 `vite.config.ts`, for dev, build, tests, formatting and lint. `bun run lint` is `vp check`, where a
 warning fails too:
-Oxfmt checks the format ( tabs, single quotes, no semicolons, print width 160 ), then Oxlint
+Oxfmt checks the format ( tabs, single quotes, no semicolons, print width 160 ) of code,
+Markdown, JSON, YAML, CSS and HTML, keeping Markdown's line breaks as written; then Oxlint
 runs ESLint's and typescript-eslint's recommended rules, its own correctness category and the
 type-aware rules. `bun run lint:fix` repairs both. Vendored `ui/` components, generated code and
-the agent skills are left alone; so are Markdown, JSON, YAML, CSS and HTML, for now. A rule
-switched off in the config says why.
+the agent skills are left alone. A rule switched off in the config says why.
 
 Oxlint reads a component's `<script>` only, so no rule sees markup: `svelte-check` judges the
 compiler's warnings, and `src/lib/raw-html-coverage.test.ts` holds every `{@html}` to an
@@ -920,7 +920,8 @@ extensions format on save and show lint as you type.
 
 Vite, Vitest and vite-plus are one pinned set ( `overrides` in `package.json` ): upgrade them
 together with `bunx vite-plus@latest migrate --no-interactive --no-hooks --no-editor --no-agent`,
-never one alone. Formatting moved to Oxfmt in one commit, which `.git-blame-ignore-revs` skips.
+never one alone. Each move of formatting to Oxfmt is one commit, which `.git-blame-ignore-revs`
+skips.
 
 `.github/workflows/ci.yml` runs on every push and pull request: install, `svelte-check`, lint,
 both test projects (with Playwright's Chromium) and the build.
