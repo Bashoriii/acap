@@ -9,10 +9,10 @@
 		     src/lib/csp.test.ts checks they still are. -->
 		<script nonce="%sveltekit.nonce%">
 			try {
-				const mode = localStorage.getItem( 'mode-watcher-mode' ) ?? 'system'
-				const light = mode === 'light' || ( mode === 'system' && matchMedia( '(prefers-color-scheme: light)' ).matches )
+				const mode = localStorage.getItem('mode-watcher-mode') ?? 'system'
+				const light = mode === 'light' || (mode === 'system' && matchMedia('(prefers-color-scheme: light)').matches)
 
-				document.documentElement.classList.toggle( 'dark', !light )
+				document.documentElement.classList.toggle('dark', !light)
 				document.documentElement.style.colorScheme = light ? 'light' : 'dark'
 			} catch {}
 		</script>

@@ -39,23 +39,15 @@
 	        top; the bottom fades OUT as you reach the end, so arriving at the last item
 	        shows it whole rather than under a permanent haze. */
 	[data-slot='sidebar-content'] {
-		mask-image: linear-gradient(
-			to bottom,
-			transparent 0,
-			#000 var(--fade-top),
-			#000 calc(100% - var(--fade-bottom)),
-			transparent 100%
-		);
-		-webkit-mask-image: linear-gradient(
-			to bottom,
-			transparent 0,
-			#000 var(--fade-top),
-			#000 calc(100% - var(--fade-bottom)),
-			transparent 100%
-		);
-		animation: fade-edge-in linear both, fade-edge-out linear both;
+		mask-image: linear-gradient(to bottom, transparent 0, #000 var(--fade-top), #000 calc(100% - var(--fade-bottom)), transparent 100%);
+		-webkit-mask-image: linear-gradient(to bottom, transparent 0, #000 var(--fade-top), #000 calc(100% - var(--fade-bottom)), transparent 100%);
+		animation:
+			fade-edge-in linear both,
+			fade-edge-out linear both;
 		animation-timeline: scroll(self block), scroll(self block);
-		animation-range: 0 2rem, calc(100% - 2rem) 100%;
+		animation-range:
+			0 2rem,
+			calc(100% - 2rem) 100%;
 	}
 
 	/* ―― » The command palette: TOP ONLY. Its bottom already has a gradient overlay in
@@ -63,8 +55,8 @@
 	        honest, and not this sheet's business to duplicate. The scroller is the scroll
 	        area's viewport, not the list: the list does not overflow. */
 	[data-slot='command-list'] [data-slot='scroll-area-viewport'] {
-		mask-image: linear-gradient( to bottom, transparent 0, #000 var(--fade-top), #000 100% );
-		-webkit-mask-image: linear-gradient( to bottom, transparent 0, #000 var(--fade-top), #000 100% );
+		mask-image: linear-gradient(to bottom, transparent 0, #000 var(--fade-top), #000 100%);
+		-webkit-mask-image: linear-gradient(to bottom, transparent 0, #000 var(--fade-top), #000 100%);
 		animation: fade-edge-in linear both;
 		animation-timeline: scroll(self block);
 		animation-range: 0 2rem;
@@ -72,13 +64,21 @@
 }
 
 @keyframes fade-edge-in {
-	from { --fade-top: 0px; }
-	to { --fade-top: 2rem; }
+	from {
+		--fade-top: 0px;
+	}
+	to {
+		--fade-top: 2rem;
+	}
 }
 
 @keyframes fade-edge-out {
-	from { --fade-bottom: 2rem; }
-	to { --fade-bottom: 0px; }
+	from {
+		--fade-bottom: 2rem;
+	}
+	to {
+		--fade-bottom: 0px;
+	}
 }
 
 /* ―― » NOT gated on prefers-reduced-motion, deliberately. Nothing here moves: the

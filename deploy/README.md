@@ -4,15 +4,15 @@ One server with Docker runs everything: the app behind Caddy (HTTPS), Postgres, 
 a daily backup. The image is built by GitHub Actions and pulled by the server; this folder
 is all the server needs.
 
-| File | What it is |
-|---|---|
-| `docker-compose.yml` | The stack: `db`, `redis`, `migrate` (one shot), `app`, `caddy`, `backup` |
-| `Caddyfile` | HTTPS for the domain, and on demand for workspace hosts |
-| `.env.example` → `.env` | The stack's settings: image, domain, database passwords |
-| `app.env.example` → `app.env` | The app's settings (tenancy, auth, first admin, social sign-in) |
-| `first-run.sh` | Writes both env files with generated secrets, then starts everything |
-| `upgrade.sh` | Pulls the image `.env` names and restarts (migrations run first) |
-| `backup.sh` | The backup service's daily loop |
+| File                          | What it is                                                               |
+| ----------------------------- | ------------------------------------------------------------------------ |
+| `docker-compose.yml`          | The stack: `db`, `redis`, `migrate` (one shot), `app`, `caddy`, `backup` |
+| `Caddyfile`                   | HTTPS for the domain, and on demand for workspace hosts                  |
+| `.env.example` → `.env`       | The stack's settings: image, domain, database passwords                  |
+| `app.env.example` → `app.env` | The app's settings (tenancy, auth, first admin, social sign-in)          |
+| `first-run.sh`                | Writes both env files with generated secrets, then starts everything     |
+| `upgrade.sh`                  | Pulls the image `.env` names and restarts (migrations run first)         |
+| `backup.sh`                   | The backup service's daily loop                                          |
 
 ## Before you start
 

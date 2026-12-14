@@ -8,8 +8,9 @@ import { kitOptions } from './config/kit.ts'
 import { loadClient, modules } from './config/vite.ts'
 
 // Neither formatted nor linted: vendored ( shadcn-svelte's own style, synced by `bun run sync:ui`;
-// the agent skills ) or generated.
+// the agent skills and the skills CLI's lockfile ) or generated.
 const notOurs = [
+	'skills-lock.json',
 	'src/lib/components/ui/**',
 	'src/lib/hooks/is-mobile.svelte.ts',
 	'src/lib/paraglide/**',
@@ -108,8 +109,9 @@ const config: UserConfig = {
 			],
 		},
 	},
-	/* ―― » Oxfmt owns the style: `bun run lint:fix` writes it, `bun run lint` checks it. JS, TS
-	        and Svelte only, for now: Markdown, JSON, YAML, CSS and HTML stay as written. */
+	/* ―― » Oxfmt owns the style: `bun run lint:fix` writes it, `bun run lint` checks it. Every
+	        type it knows: JS, TS, Svelte, Markdown, JSON, YAML, CSS and HTML. Markdown keeps its
+	        line breaks ( proseWrap's default, preserve ). */
 	fmt: {
 		useTabs: true,
 		singleQuote: true,
@@ -117,7 +119,7 @@ const config: UserConfig = {
 		arrowParens: 'always',
 		printWidth: 160,
 		svelte: {},
-		ignorePatterns: [...notOurs, '**/*.md', '**/*.json', '**/*.jsonc', '**/*.yml', '**/*.yaml', '**/*.css', '**/*.html', '**/*.toml'],
+		ignorePatterns: notOurs,
 	},
 	/* ―― » Oxlint: ESLint's and typescript-eslint's recommended rules, ported, plus Oxlint's own
 	        correctness category. It reads a component's <script> only, so no rule sees markup:

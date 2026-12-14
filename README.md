@@ -12,12 +12,12 @@ bun run lint
 
 ## Defaults
 
-| What | Where |
-|---|---|
-| Default locale (`en`) and the locale list | `project.inlang/settings.json` → `baseLocale`, `locales` |
-| Translations | `messages/<locale>.json` |
-| Currency (`USD`), time zone (`UTC`) | `src/lib/config.ts` |
-| Error page (plain, every route) | `src/routes/+error.svelte`; `src/error.html` when even that can't render |
+| What                                      | Where                                                                    |
+| ----------------------------------------- | ------------------------------------------------------------------------ |
+| Default locale (`en`) and the locale list | `project.inlang/settings.json` → `baseLocale`, `locales`                 |
+| Translations                              | `messages/<locale>.json`                                                 |
+| Currency (`USD`), time zone (`UTC`)       | `src/lib/config.ts`                                                      |
+| Error page (plain, every route)           | `src/routes/+error.svelte`; `src/error.html` when even that can't render |
 
 The locale is resolved per request from the `PARAGLIDE_LOCALE` cookie, then `baseLocale`
 (see `strategy` in `vite.config.ts`). Formatting helpers live in `src/lib/format.ts`:
@@ -61,29 +61,29 @@ database). Everything under it returns 404 outside `vite dev` (production builds
 out, see Modules and clients). A module's playground pages show only when the build ships
 it.
 
-| Page | Shows |
-|---|---|
-| `/hello` | i18n, formatting, the mock API |
-| `/hello/save-bar` | `SaveBar` + `Draft` (`src/lib/components/save-bar`) |
-| `/hello/data-table` | `DataTable` (`src/lib/components/data-table`): in memory, and server-paged against a mock endpoint with its query in the URL |
-| `/hello/pickers` | `RemotePicker` (`src/lib/components/pickers`): one choice and several, over the mock customers endpoint |
-| `/hello/forms` | `apiForm` + SaveBar against a mock endpoint, a form action that works without JS, `MoneyInput` / `MaskedInput`, `FormSection` / `SettingsSection`, and a dialog taller than the window |
-| `/hello/components` | The `ui/` components the app doesn't use yet: chart, tabs, accordion, calendar, carousel, empty, item, input-otp, native-select, slider, progress, radio-group, button-group, pagination, menubar, navigation-menu, context-menu, drawer, hover-card |
-| `/hello/dashboard` | `Figure`, `StatCards`, `LifecycleRail`, `TrendChart` ( bar / area ), `UnitGrid`, `StatBreakdown`, `MonthPicker` on made-up numbers, with a reroll and a failed read |
-| `/hello/shell` | `AppShell` (`src/lib/layout`): sidebar, breadcrumb, command palette (Ctrl/⌘+/), user menu, `NavProgress` |
-| `/hello/avatar` | `AvatarField` and its crop dialog, cropping without uploading |
-| `/hello/brand` | `BrandMark` with and without a logo, `FaviconPreview`, the sign-in header |
-| `/hello/audit` | `AuditEntry`: trail entries worded from their stored action, names and changes |
-| `/hello/sign-ins` | `SignInList` and `OutcomeBadge` on made-up attempts |
-| `/hello/captcha` | `CaptchaWidget` with Turnstile's and hCaptcha's test keys |
-| `/hello/social` | `SocialButtons` and `ConnectedAccounts` (`src/lib/components/social`), posting to stand-in actions |
-| `/hello/media` | `MediaField` + library picker, `MediaGrid` (masonry / grid / list), `MediaLightbox` (with the public switch), `MediaDropzone` against a mock library |
-| `/hello/editor` | `RichEditor` with images and template variables; the server's validation and its HTML and email renders |
-| `/hello/notifications` | `NotificationBell`, `NotificationList` and the all-clear moment against a mock inbox |
-| `/hello/mail` | The dev outbox: every email the app sent, as HTML and text, plus a sample of each email |
-| `/hello/site` | Every public-site theme, switchable, with sign-up, a logo and a workspace's footer details on or off |
-| `/hello/help` | `HelpLink` for every article, and the sheet it opens |
-| `/hello/seo` | `<Seo>`: the tags it writes and a link preview with the theme's share image |
+| Page                   | Shows                                                                                                                                                                                                                                                |
+| ---------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `/hello`               | i18n, formatting, the mock API                                                                                                                                                                                                                       |
+| `/hello/save-bar`      | `SaveBar` + `Draft` (`src/lib/components/save-bar`)                                                                                                                                                                                                  |
+| `/hello/data-table`    | `DataTable` (`src/lib/components/data-table`): in memory, and server-paged against a mock endpoint with its query in the URL                                                                                                                         |
+| `/hello/pickers`       | `RemotePicker` (`src/lib/components/pickers`): one choice and several, over the mock customers endpoint                                                                                                                                              |
+| `/hello/forms`         | `apiForm` + SaveBar against a mock endpoint, a form action that works without JS, `MoneyInput` / `MaskedInput`, `FormSection` / `SettingsSection`, and a dialog taller than the window                                                               |
+| `/hello/components`    | The `ui/` components the app doesn't use yet: chart, tabs, accordion, calendar, carousel, empty, item, input-otp, native-select, slider, progress, radio-group, button-group, pagination, menubar, navigation-menu, context-menu, drawer, hover-card |
+| `/hello/dashboard`     | `Figure`, `StatCards`, `LifecycleRail`, `TrendChart` ( bar / area ), `UnitGrid`, `StatBreakdown`, `MonthPicker` on made-up numbers, with a reroll and a failed read                                                                                  |
+| `/hello/shell`         | `AppShell` (`src/lib/layout`): sidebar, breadcrumb, command palette (Ctrl/⌘+/), user menu, `NavProgress`                                                                                                                                             |
+| `/hello/avatar`        | `AvatarField` and its crop dialog, cropping without uploading                                                                                                                                                                                        |
+| `/hello/brand`         | `BrandMark` with and without a logo, `FaviconPreview`, the sign-in header                                                                                                                                                                            |
+| `/hello/audit`         | `AuditEntry`: trail entries worded from their stored action, names and changes                                                                                                                                                                       |
+| `/hello/sign-ins`      | `SignInList` and `OutcomeBadge` on made-up attempts                                                                                                                                                                                                  |
+| `/hello/captcha`       | `CaptchaWidget` with Turnstile's and hCaptcha's test keys                                                                                                                                                                                            |
+| `/hello/social`        | `SocialButtons` and `ConnectedAccounts` (`src/lib/components/social`), posting to stand-in actions                                                                                                                                                   |
+| `/hello/media`         | `MediaField` + library picker, `MediaGrid` (masonry / grid / list), `MediaLightbox` (with the public switch), `MediaDropzone` against a mock library                                                                                                 |
+| `/hello/editor`        | `RichEditor` with images and template variables; the server's validation and its HTML and email renders                                                                                                                                              |
+| `/hello/notifications` | `NotificationBell`, `NotificationList` and the all-clear moment against a mock inbox                                                                                                                                                                 |
+| `/hello/mail`          | The dev outbox: every email the app sent, as HTML and text, plus a sample of each email                                                                                                                                                              |
+| `/hello/site`          | Every public-site theme, switchable, with sign-up, a logo and a workspace's footer details on or off                                                                                                                                                 |
+| `/hello/help`          | `HelpLink` for every article, and the sheet it opens                                                                                                                                                                                                 |
+| `/hello/seo`           | `<Seo>`: the tags it writes and a link preview with the theme's share image                                                                                                                                                                          |
 
 The palette button in the playground's header tries every palette, style and radius on every
 page here (it only paints; reload to go back).
@@ -94,22 +94,22 @@ Every optional feature is a **module**, and a **client config** picks the ones a
 This comes from the fundraiser app's extension system. It's the template's "detachable"
 rule: a module that's off isn't hidden, it isn't in the bundle at all.
 
-| Module | What |
-|---|---|
-| `site` | The public site, in the client's theme. Off: `/` sends people to `/app` |
-| `users` | User administration (`/app/users`) |
-| `appearance` | The palette / style / radius picker and settings. Off: everyone gets the defaults |
-| `media` | Uploads, the media library, the image field, the editor's image picker |
-| `editor` | Rich text (TipTap), its validation and its HTML / email renders |
-| `notifications` | The bell, the inbox, per-type preferences |
-| `mail` | Per-workspace SMTP, password reset, verification, invites, notification emails. Needs `editor` |
+| Module          | What                                                                                           |
+| --------------- | ---------------------------------------------------------------------------------------------- |
+| `site`          | The public site, in the client's theme. Off: `/` sends people to `/app`                        |
+| `users`         | User administration (`/app/users`)                                                             |
+| `appearance`    | The palette / style / radius picker and settings. Off: everyone gets the defaults              |
+| `media`         | Uploads, the media library, the image field, the editor's image picker                         |
+| `editor`        | Rich text (TipTap), its validation and its HTML / email renders                                |
+| `notifications` | The bell, the inbox, per-type preferences                                                      |
+| `mail`          | Per-workspace SMTP, password reset, verification, invites, notification emails. Needs `editor` |
 
 Always there (core): auth, the dashboard shell, DataTable, forms, settings and the
 playground's core pages.
 
 ```ts
 // config/clients/acme.ts → CLIENT=acme bun run dev / bun run build
-export default defineClient( { extends: core, modules: { users: true, media: true, mail: true, editor: true }, theme: 'plain' } )
+export default defineClient({ extends: core, modules: { users: true, media: true, mail: true, editor: true }, theme: 'plain' })
 ```
 
 - **The registry** (`config/modules.ts`) lists each module: its description, the routes it
@@ -167,10 +167,10 @@ the active theme is built: the client config's `theme` (see Modules and clients;
 by default) is what `#theme` resolves to (`vite.config.ts`; package.json's entry names the
 default, for tools), and the `(site)` routes import nothing else. A build without the `site` module has no public site at all.
 
-| Theme | Look |
-|---|---|
+| Theme              | Look                                                                                 |
+| ------------------ | ------------------------------------------------------------------------------------ |
 | `aurora` (default) | billing-app's landing page: dark ink, teal, a light serif display, the network globe |
-| `plain` | The app's own tokens and ui/ components, light and dark. A neutral starting point |
+| `plain`            | The app's own tokens and ui/ components, light and dark. A neutral starting point    |
 
 - **Copy:** the words live in `src/lib/themes/content.ts` and the `site_*` messages, shared
   by every theme. Change your marketing copy there, not in a theme.
@@ -216,7 +216,7 @@ people may override it; each person overrides any knob from the palette button i
 - **Storage:** `appearance_settings` (one row per workspace, under RLS; no row = defaults) and
   three nullable columns on `users` (null = follow the workspace). Turning overrides off ignores
   people's choices without deleting them.
-- **Components:** `src/lib/components/ui/` is shadcn-svelte's *authoring* flavour — bare `cn-*`
+- **Components:** `src/lib/components/ui/` is shadcn-svelte's _authoring_ flavour — bare `cn-*`
   markers — and `src/lib/styles/style-<id>.css` holds each style's look. Update or add components
   with `bun run sync:ui -- --source <shadcn-svelte checkout> [name …]`, not `shadcn-svelte add`.
   The vendored set was synced from upstream commit `bc3c203`; syncing a newer checkout also
@@ -304,14 +304,14 @@ fundraiser app's storage, grid and lightbox, with billing-app's rules for what g
 A TipTap editor (from the fundraiser app) that stores **JSON** and renders on the **server**.
 
 ```svelte
-<RichEditor label="Body" bind:value={body} variables={[ { name: 'customer_name', label: 'Customer name' } ]} />
+<RichEditor label="Body" bind:value={body} variables={[{ name: 'customer_name', label: 'Customer name' }]} />
 <!-- or name="body" to post it with a form -->
 ```
 
 ```ts
-const schema = v.object( { body: richTextSchema } )            // validate on save ( #lib/editor/document )
-const html = renderRichText( body )                             // in a load → <RichText {html} />
-const mail = renderEmailHTML( body, { baseUrl, values: { customer_name: 'Ada' } } )
+const schema = v.object({ body: richTextSchema }) // validate on save ( #lib/editor/document )
+const html = renderRichText(body) // in a load → <RichText {html} />
+const mail = renderEmailHTML(body, { baseUrl, values: { customer_name: 'Ada' } })
 ```
 
 - **One schema** (`src/lib/editor/schema.ts`) for the editor, the validator and both renderers,
@@ -338,7 +338,7 @@ header, the inbox at `/app/notifications`, and per-type preferences at
 `/app/account/notifications`.
 
 ```ts
-await notify( { type: 'user.joined', params: { name, email }, to: { roles: [ 'admin' ], except: [ actorId ] } } )
+await notify({ type: 'user.joined', params: { name, email }, to: { roles: ['admin'], except: [actorId] } })
 ```
 
 - **The catalog** (`src/lib/server/notifications/catalog.ts`) says what each type means: a
@@ -369,7 +369,7 @@ Each workspace sends through **its own SMTP server**, set in Settings → Mail
 `BETTER_AUTH_SECRET`; if you rotate the secret, enter the SMTP password again.
 
 ```ts
-await sendMail( { to: { email, name }, template: 'user.invite', values: { inviter, link } } )
+await sendMail({ to: { email, name }, template: 'user.invite', values: { inviter, link } })
 ```
 
 - **What sends mail:**
@@ -398,7 +398,7 @@ await sendMail( { to: { email, name }, template: 'user.invite', values: { invite
 - **Invites** reuse better-auth's reset token with a 7-day expiry, so accepting an invite is
   the reset page. If the link expires, "Forgot password?" sends a new one. If the invite
   email can't be sent, the new account is removed again. Users who haven't accepted show as
-  *Invited* in the Users table.
+  _Invited_ in the Users table.
 - **Abuse limits:**
   - At most one reset email per account per minute.
   - The forgot-password form gives the same answer whether or not the address has an
@@ -424,15 +424,15 @@ await sendMail( { to: { email, name }, template: 'user.invite', values: { invite
 `/app` opens on the workspace's figures (`src/lib/server/dashboard.ts`), built from billing-app's
 dashboard pieces in `src/lib/components/dashboard`:
 
-| Piece | Shows |
-|---|---|
-| `Figure` | A big number that rolls to its new value (NumberFlow; reduced motion honoured; plain text kept for screen readers): `count`, `money` (`APP.currency`), `percent` |
-| `StatCards` | The 2-4 across figure row |
-| `StatBreakdown` | One total and its parts: two figures, a stacked bar, a legend with counts and shares |
-| `UnitGrid` | A whole as 100 cells (a waffle); legend rows can filter |
-| `LifecycleRail` | A population as a journey: stops on a rail, exits branching off; stops can filter |
-| `TrendChart` | A figure per period, grouped bars or an area (layerchart) |
-| `MonthPicker` | Previous / this month / next, never past the current month |
+| Piece           | Shows                                                                                                                                                            |
+| --------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `Figure`        | A big number that rolls to its new value (NumberFlow; reduced motion honoured; plain text kept for screen readers): `count`, `money` (`APP.currency`), `percent` |
+| `StatCards`     | The 2-4 across figure row                                                                                                                                        |
+| `StatBreakdown` | One total and its parts: two figures, a stacked bar, a legend with counts and shares                                                                             |
+| `UnitGrid`      | A whole as 100 cells (a waffle); legend rows can filter                                                                                                          |
+| `LifecycleRail` | A population as a journey: stops on a rail, exits branching off; stops can filter                                                                                |
+| `TrendChart`    | A figure per period, grouped bars or an area (layerchart)                                                                                                        |
+| `MonthPicker`   | Previous / this month / next, never past the current month                                                                                                       |
 
 - **A failed read is a dash, never a zero.** Each figure is its own query; one that throws is
   `null` (logged) and its card says `—` (`unavailable`), the rest still show. A figure whose
@@ -456,8 +456,8 @@ Who changed what in the workspace, at `/app/settings/audit` (module `audit`, per
 the URL. From billing-app's audit log.
 
 ```ts
-await audit( event, { action: 'user.role', target: { id, label: 'Bob <bob@x>' }, changes: { role: [ 'member', 'admin' ] } } )
-await audit( event, { action: 'captcha.settings', changes: changesBetween( before, form.data, { secret: [ 'secret' ] } ) } )
+await audit(event, { action: 'user.role', target: { id, label: 'Bob <bob@x>' }, changes: { role: ['member', 'admin'] } })
+await audit(event, { action: 'captcha.settings', changes: changesBetween(before, form.data, { secret: ['secret'] }) })
 ```
 
 - **Explicit, everywhere it matters.** Every handler that changes something calls `audit()`
@@ -480,8 +480,10 @@ await audit( event, { action: 'captcha.settings', changes: changesBetween( befor
 ## DataTable
 
 ```svelte
-<DataTable data={rows} {columns} />                           <!-- in memory -->
-<DataTable source={new TableSource( { path, initial } )} {columns} />  <!-- server-paged -->
+<!-- in memory -->
+<DataTable data={rows} {columns} />
+<!-- server-paged -->
+<DataTable source={new TableSource({ path, initial })} {columns} />
 ```
 
 - **Server mode**: create the `TableSource` in the page component from the load's first
@@ -527,10 +529,10 @@ await audit( event, { action: 'captcha.settings', changes: changesBetween( befor
 - **One schema, validated twice.** The browser validates for convenience; the server
   validates because it must:
 
-| Form | Browser | Server |
-|---|---|---|
-| Saves to a JSON endpoint | `apiForm( schema, { submit } )` (`src/lib/forms.ts`) | `await readJson( request, schema )` — 400 with field errors, shown under the fields |
-| `<form>` action (works without JS) | `superForm( data.form, { validators: valibot( schema ) } )` | `validateForm( event, schema, save )` (`src/lib/server/forms.ts`) |
+| Form                               | Browser                                                     | Server                                                                              |
+| ---------------------------------- | ----------------------------------------------------------- | ----------------------------------------------------------------------------------- |
+| Saves to a JSON endpoint           | `apiForm( schema, { submit } )` (`src/lib/forms.ts`)        | `await readJson( request, schema )` — 400 with field errors, shown under the fields |
+| `<form>` action (works without JS) | `superForm( data.form, { validators: valibot( schema ) } )` | `validateForm( event, schema, save )` (`src/lib/server/forms.ts`)                   |
 
 Numbers that arrive as text — a query string, FormData read by hand, a client that quotes
 its numbers — go through `numberish()` / `integerish()` (`src/lib/validation.ts`): a number
@@ -542,7 +544,7 @@ endpoint (the DataTable contract: `?search=&take=`) as the person types — neve
 over a first page that silently leaves the rest out — and says how many more there are.
 
 ```svelte
-<RemotePicker path="/api/users" toOption={( user ) => ( { value: user.id, label: user.name, hint: user.email } )} bind:value bind:label name="ownerId" />
+<RemotePicker path="/api/users" toOption={(user) => ({ value: user.id, label: user.name, hint: user.email })} bind:value bind:label name="ownerId" />
 <RemotePicker path="/api/users" {toOption} multiple bind:values bind:selected params={{ 'f.role': 'admin' }} name="reviewers" />
 ```
 
@@ -608,8 +610,8 @@ it's down — each helper answers `null` and its caller carries on: nothing that
 may stop people signing in.
 
 ```ts
-const window = await hit( await tenantKey( 'login', email ), 15 * 60_000 )   // { count, ttlMs } | null
-const { allowed } = await rateLimit( await tenantKey( 'contact', ip ), 5, 60_000 )
+const window = await hit(await tenantKey('login', email), 15 * 60_000) // { count, ttlMs } | null
+const { allowed } = await rateLimit(await tenantKey('contact', ip), 5, 60_000)
 ```
 
 - **Keys** go through `tenantKey()`, so one workspace's counters never touch another's.
@@ -633,6 +635,7 @@ from one tenant doesn't exist in another; the same email can sign up separately 
 
   All are form actions, so they work without JavaScript. A password reset ends every
   session of that account.
+
 - **First admin:** `bun run db:seed` creates `ADMIN_EMAIL` / `ADMIN_PASSWORD` in `TENANT_SLUG`.
 - **Demo admin:** the seed also creates `DEMO_EMAIL` / `DEMO_PASSWORD` (`.env.example` ships
   a known pair) for local work and coding agents' browser checks — never when
@@ -640,14 +643,15 @@ from one tenant doesn't exist in another; the same email can sign up separately 
 - **Roles:** `src/lib/permissions.ts` (`admin`, `member`). Add a resource there and grant it.
 - **Guards** (`src/lib/server/guards.ts`):
 
-| | Signed out | Lacks permission |
-|---|---|---|
-| Page: `requireUser( event )`, `requirePermission( event, { settings: [ 'update' ] } )` | → `/login?redirectTo=…` | 404 |
-| Endpoint: `requireApiUser`, `requireApiPermission` | 401 | 403 |
+|                                                                                        | Signed out              | Lacks permission |
+| -------------------------------------------------------------------------------------- | ----------------------- | ---------------- |
+| Page: `requireUser( event )`, `requirePermission( event, { settings: [ 'update' ] } )` | → `/login?redirectTo=…` | 404              |
+| Endpoint: `requireApiUser`, `requireApiPermission`                                     | 401                     | 403              |
 
-  Everything under `/app` is guarded in `hooks.server.ts` — a check in `+layout.server.ts`
-  alone doesn't protect a page's load or actions (they run in parallel). Pages that need
-  more than a signed-in user call `requirePermission` themselves.
+Everything under `/app` is guarded in `hooks.server.ts` — a check in `+layout.server.ts`
+alone doesn't protect a page's load or actions (they run in parallel). Pages that need
+more than a signed-in user call `requirePermission` themselves.
+
 - **Nav:** give a `NavItem` a `permission` and pass the nav through `filterNav( nav, … )` to
   hide it from users without it (the page still guards itself).
 - **Env:** `BETTER_AUTH_SECRET` (≥ 32 chars), `BETTER_AUTH_URL` (single tenancy; shared
@@ -693,8 +697,8 @@ sign-up forms, and **Connected accounts** on the profile page.
   `AUTH_SIGNUP` off, and the admins are notified as for a sign-up. An existing account with
   the same email is linked on first use (both providers are trusted for linking).
 - **Profile:** connect a provider (off to it and back) or disconnect one — never the last way
-  to sign in (better-auth refuses; a social-only person sets a password through *Forgot
-  password?*). Disconnecting wants a recent sign-in.
+  to sign in (better-auth refuses; a social-only person sets a password through _Forgot
+  password?_). Disconnecting wants a recent sign-in.
 - **Plain forms:** the buttons post to `/login/social`, which sends the browser on to the
   provider — no JavaScript needed. The provider comes back through
   `/api/auth/callback/<provider>`; a refusal lands on `/login?social&error=…`.
@@ -767,10 +771,10 @@ side sheet over whatever page is open.
 
 Cron jobs inside the app process (`src/lib/server/jobs`, on croner), in `APP.timeZone`:
 
-| Job | When | Does |
-|---|---|---|
-| `auth.expired` | hourly at :43 | Removes sessions and one-time links (resets, invites) past their expiry |
-| `signins.purge` | 03:17 daily | Removes sign-in attempts older than 90 days (module `signins`) |
+| Job             | When          | Does                                                                    |
+| --------------- | ------------- | ----------------------------------------------------------------------- |
+| `auth.expired`  | hourly at :43 | Removes sessions and one-time links (resets, invites) past their expiry |
+| `signins.purge` | 03:17 daily   | Removes sign-in attempts older than 90 days (module `signins`)          |
 
 - **One runner:** with several app instances, a job takes a Redis lock first (`withLock`,
   `src/lib/server/redis.ts`), so only one runs it. Without Redis it simply runs — so a job
@@ -878,10 +882,10 @@ bun run test:coverage  # + coverage report in /coverage
 Two Vitest projects, chosen by file name (config in `vite.config.ts`). Tests import from
 `vite-plus/test`, the Vitest that Vite+ bundles:
 
-| File | Runs in | For |
-|---|---|---|
-| `*.test.ts` | Node | logic, stores, endpoints — e.g. `table-source.test.ts`, `query.test.ts` |
-| `*.svelte.test.ts` | real Chromium | components — e.g. `SaveBar.svelte.test.ts`, `DataTable.svelte.test.ts` |
+| File               | Runs in       | For                                                                     |
+| ------------------ | ------------- | ----------------------------------------------------------------------- |
+| `*.test.ts`        | Node          | logic, stores, endpoints — e.g. `table-source.test.ts`, `query.test.ts` |
+| `*.svelte.test.ts` | real Chromium | components — e.g. `SaveBar.svelte.test.ts`, `DataTable.svelte.test.ts`  |
 
 Put the test next to the file it tests. Component tests have no SvelteKit runtime, so
 route `$app/*` to the test kit in `src/lib/test/`:

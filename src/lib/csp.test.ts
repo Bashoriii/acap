@@ -20,7 +20,7 @@ describe('content security policy', () => {
 		expect(layout).toContain('<ModeWatcher disableHeadScriptInjection />')
 		expect(theirs).toContain('modeStorageKey = "mode-watcher-mode"')
 		expect(theirs).toContain('darkClassNames = ["dark"]')
-		expect(html).toContain("localStorage.getItem( 'mode-watcher-mode' )")
+		expect(html).toContain("localStorage.getItem('mode-watcher-mode')")
 	})
 
 	it('allows the one inline handler Svelte’s server render writes, by its hash', () => {
