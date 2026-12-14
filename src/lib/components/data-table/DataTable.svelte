@@ -516,7 +516,6 @@
 									{#each exportFormats as format (format)}
 										<DropdownMenu.Item>
 											{#snippet child({ props })}
-												<!-- eslint-disable-next-line svelte/no-navigation-without-resolve -- an endpoint file download, not a route -->
 												<!-- A file downloads; the PDF is a page to print, in its own tab. -->
 												<a
 													{...props}

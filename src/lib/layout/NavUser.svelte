@@ -87,7 +87,6 @@
 							{#if item.href}
 								<DropdownMenu.Item>
 									{#snippet child({ props })}
-										<!-- eslint-disable-next-line svelte/no-navigation-without-resolve -- caller-supplied full path -->
 										<a href={item.href} {...props}>
 											{#if item.icon}
 												<item.icon />

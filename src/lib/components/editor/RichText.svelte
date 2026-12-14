@@ -7,5 +7,5 @@
 	let { html, class: className }: { html: string; class?: string } = $props()
 </script>
 
-<!-- eslint-disable-next-line svelte/no-at-html-tags -- renderRichText() output only ( see above ) -->
+<!-- Raw HTML, listed in raw-html-coverage.test.ts: renderRichText() output only ( see above ) -->
 <div class={['rich-text', className]}>{@html html}</div>

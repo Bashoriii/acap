@@ -55,7 +55,7 @@
 		<meta name="twitter:card" content="summary" />
 	{/if}
 	{#if ld}
-		<!-- eslint-disable-next-line svelte/no-at-html-tags -- JSON with every "<" escaped ( above ) -->
+		<!-- Raw HTML, listed in raw-html-coverage.test.ts: JSON with every "<" escaped ( above ) -->
 		{@html ld}
 	{/if}
 </svelte:head>

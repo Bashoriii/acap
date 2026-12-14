@@ -90,7 +90,6 @@
 				<Sidebar.MenuItem>
 					<Sidebar.MenuButton isActive={page.url.pathname === item.href} tooltipContent={item.title}>
 						{#snippet child({ props })}
-							<!-- eslint-disable-next-line svelte/no-navigation-without-resolve -- caller's nav config; hrefs are full paths -->
 							<a href={item.href} {...props}>
 								{#if item.icon}
 									<item.icon />

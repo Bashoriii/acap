@@ -19,7 +19,6 @@
 	<Sidebar.MenuItem>
 		<Sidebar.MenuButton size="lg">
 			{#snippet child({ props })}
-				<!-- eslint-disable-next-line svelte/no-navigation-without-resolve -- caller-supplied full path -->
 				<a {href} {...props}>
 					<BrandMark {name} {logo} />
 					<div class="grid flex-1 text-start text-sm leading-tight">
