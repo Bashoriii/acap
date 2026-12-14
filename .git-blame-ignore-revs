@@ -1,5 +1,8 @@
 # git blame skips these ( GitHub reads this file; locally: git config blame.ignoreRevsFile .git-blame-ignore-revs ).
 
+# style: Oxfmt formats Markdown, JSON, YAML, CSS and HTML too
+e4641cac65f9526ab6ac8f545a3062086f3279eb
+
 # style: trailing commas, Oxfmt's default
 34e411745d1d048ceb56872cb906a18a7c00979f
 
