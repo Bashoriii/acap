@@ -19,7 +19,9 @@ export async function loadClient(name = process.env.CLIENT || 'default'): Promis
 		.filter((file) => file.endsWith('.ts'))
 		.map((file) => file.slice(0, -3))
 
-	if (!clients.includes(name)) throw new Error(`CLIENT=${name}: there is no ${CLIENTS_DIR}/${name}.ts ( have: ${clients.join(', ')} ).`)
+	if (!clients.includes(name)) {
+		throw new Error(`CLIENT=${name}: there is no ${CLIENTS_DIR}/${name}.ts ( have: ${clients.join(', ')} ).`)
+	}
 
 	// Through Vite's module runner: a client file is TypeScript importing other TypeScript.
 	const { module } = await runnerImport<{ default: ClientConfig }>(path.resolve(CLIENTS_DIR, `${name}.ts`))
@@ -37,11 +39,17 @@ export function routeStub(file: string, whenOff?: string): string {
 		? `import { redirect } from '@sveltejs/kit'; const off = () => redirect( 307, ${JSON.stringify(whenOff)} )`
 		: "import { error } from '@sveltejs/kit'; const off = () => error( 404 )"
 
-	if (file.endsWith('.svelte')) return ''
+	if (file.endsWith('.svelte')) {
+		return ''
+	}
 
-	if (/\/\+server\.[jt]s$/.test(file)) return `${answer}\n${HTTP_METHODS.map((method) => `export const ${method} = off`).join('\n')}\n`
+	if (/\/\+server\.[jt]s$/.test(file)) {
+		return `${answer}\n${HTTP_METHODS.map((method) => `export const ${method} = off`).join('\n')}\n`
+	}
 
-	if (/\/\+(page|layout)(\.server)?\.[jt]s$/.test(file)) return `${answer}\nexport const load = off\n`
+	if (/\/\+(page|layout)(\.server)?\.[jt]s$/.test(file)) {
+		return `${answer}\nexport const load = off\n`
+	}
 
 	return 'export {}'
 }
@@ -72,21 +80,28 @@ export function modules(client: ResolvedClient): Plugin {
 		configResolved(config) {
 			building = config.command === 'build'
 
-			if (!config.isProduction || building)
+			if (!config.isProduction || building) {
 				config.logger.info(`client ${client.name}: ${MODULE_IDS.filter((id) => client.modules[id]).join(', ') || 'no modules'}`)
+			}
 		},
 		load(id) {
 			const file = id.split('?')[0].replaceAll('\\', '/')
 
-			if (!file.startsWith(`${root}/`)) return
+			if (!file.startsWith(`${root}/`)) {
+				return
+			}
 
 			const routeId = file.slice(root.length, file.lastIndexOf('/')) || '/'
 
-			if (building && routeIsUnder(routeId, '/(dev)')) return routeStub(file)
+			if (building && routeIsUnder(routeId, '/(dev)')) {
+				return routeStub(file)
+			}
 
 			const owner = off.find((module: ModuleId) => moduleDefinition(module).routes.some((owned) => routeIsUnder(routeId, owned)))
 
-			if (owner) return routeStub(file, moduleDefinition(owner).whenOff)
+			if (owner) {
+				return routeStub(file, moduleDefinition(owner).whenOff)
+			}
 		},
 	}
 }

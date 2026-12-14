@@ -23,8 +23,11 @@ export async function uploadMedia(files: File[], endpoint = '/api/media'): Promi
 		}
 	}
 
-	if (done.length) toast.success(m.media_uploaded({ count: done.length }), { id: progress })
-	else toast.dismiss(progress)
+	if (done.length) {
+		toast.success(m.media_uploaded({ count: done.length }), { id: progress })
+	} else {
+		toast.dismiss(progress)
+	}
 
 	return done
 }

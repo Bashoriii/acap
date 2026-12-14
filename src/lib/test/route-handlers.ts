@@ -23,8 +23,9 @@ function handlersIn(file: string, source: string): { name: string; body: string 
 	const section = (index: number) => source.slice(exports[index].index, exports[index + 1]?.index)
 	const indexOf = (name: string) => exports.findIndex((match) => match[1] === name)
 
-	if (file.endsWith('+server.ts'))
+	if (file.endsWith('+server.ts')) {
 		return exports.map((match, index) => ({ name: match[1], body: section(index) })).filter((handler) => METHODS.includes(handler.name))
+	}
 
 	const load = indexOf('load')
 	const actions = indexOf('actions')

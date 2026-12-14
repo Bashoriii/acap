@@ -19,7 +19,9 @@ export const moduleActive = async (id: ModuleId): Promise<boolean> => (await act
 
 // A page or endpoint the module doesn't own but can't work without it.
 export async function requireModule(id: ModuleId): Promise<void> {
-	if (!(await moduleActive(id))) error(404, 'Not found')
+	if (!(await moduleActive(id))) {
+		error(404, 'Not found')
+	}
 }
 
 /* ―― » A module's routes for a workspace that switched it off: 404, or its `whenOff`. ( Off in
@@ -33,7 +35,9 @@ export const handleModules: Handle = async ({ event, resolve }) => {
 	if (owner && !routeIsUnder(event.route.id!, '/(dev)') && !(await moduleActive(owner).catch(() => isBuilt(owner)))) {
 		const whenOff = moduleDefinition(owner).whenOff
 
-		if (whenOff) redirect(307, whenOff)
+		if (whenOff) {
+			redirect(307, whenOff)
+		}
 
 		error(404, 'Not found')
 	}

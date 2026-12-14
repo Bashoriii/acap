@@ -11,7 +11,9 @@ export function facetOptions(values: readonly string[], labels?: Record<string, 
 
 // filterFn for a faceted column: the row's value is one of the selected values.
 export function facetedFilter<T extends RowData>(row: Row<DataTableFeatures, T>, columnId: string, value: unknown): boolean {
-	if (!Array.isArray(value) || value.length === 0) return true
+	if (!Array.isArray(value) || value.length === 0) {
+		return true
+	}
 
 	return value.includes(row.getValue(columnId))
 }
@@ -28,12 +30,16 @@ export function calendarDay(date: Date): string {
 
 // filterFn for a date column driven by <DataTableDateRangeFilter>: inclusive [ from, to ] days.
 export function dateRangeFilter<T extends RowData>(row: Row<DataTableFeatures, T>, columnId: string, value: unknown): boolean {
-	if (!Array.isArray(value) || value.length !== 2) return true
+	if (!Array.isArray(value) || value.length !== 2) {
+		return true
+	}
 
 	const raw = row.getValue(columnId)
 	const date = raw instanceof Date ? raw : new Date(String(raw))
 
-	if (Number.isNaN(date.getTime())) return true
+	if (Number.isNaN(date.getTime())) {
+		return true
+	}
 
 	const day = calendarDay(date)
 

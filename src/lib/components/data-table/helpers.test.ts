@@ -59,7 +59,9 @@ describe('runBulk', () => {
 				[1, 2, 3],
 				(item) => {
 					seen.push(item)
-					if (item === 1) throw new Error('sync')
+					if (item === 1) {
+						throw new Error('sync')
+					}
 				},
 				copy,
 			),

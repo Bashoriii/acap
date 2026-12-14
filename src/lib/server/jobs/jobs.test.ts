@@ -46,7 +46,9 @@ describe('jobs', () => {
 	it('purges sign-in attempts past 90 days, in every workspace', async () => {
 		expect(await jobs.runJob(job('signins.purge'))).toBe(true)
 
-		for (const tenant of tenants) expect(await left(tenant, () => t.db.signInEvent.count())).toBe(2)
+		for (const tenant of tenants) {
+			expect(await left(tenant, () => t.db.signInEvent.count())).toBe(2)
+		}
 	})
 
 	it('removes expired sessions and tokens, and keeps live sessions', async () => {

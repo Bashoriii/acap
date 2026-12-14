@@ -26,7 +26,9 @@
 		validators: valibot(mailSettingsSchema),
 		resetForm: false,
 		onUpdated: ({ form: updated }) => {
-			if (updated.valid && updated.message) toast.success(updated.message)
+			if (updated.valid && updated.message) {
+				toast.success(updated.message)
+			}
 		},
 	})
 	const { form: values, errors, tainted, submitting, enhance } = form
@@ -37,7 +39,9 @@
 
 	// A port still at the old security's usual number follows the new one's.
 	function setSecurity(next: MailSecurity) {
-		if ($values.port === SECURITY_PORT[$values.security]) $values.port = SECURITY_PORT[next]
+		if ($values.port === SECURITY_PORT[$values.security]) {
+			$values.port = SECURITY_PORT[next]
+		}
 
 		$values.security = next
 	}

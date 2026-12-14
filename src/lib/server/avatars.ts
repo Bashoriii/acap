@@ -16,7 +16,9 @@ export const avatarUrl = (user: { avatarId?: string | null; image?: string | nul
 
 // Replace someone's avatar with `file`; the old one is deleted. Answers the new URL.
 export async function setAvatar(userId: string, file: File): Promise<string> {
-	if (sniff(new Uint8Array(await file.arrayBuffer()))?.kind !== 'image') error(415, m.avatar_not_image())
+	if (sniff(new Uint8Array(await file.arrayBuffer()))?.kind !== 'image') {
+		error(415, m.avatar_not_image())
+	}
 
 	const previous = await db.user.findUnique({ where: { id: userId }, select: { avatarId: true } })
 	const media = await saveMedia(file, userId)
@@ -24,7 +26,9 @@ export async function setAvatar(userId: string, file: File): Promise<string> {
 	await setMediaPublic(media.id, true)
 	await db.user.update({ where: { id: userId }, data: { avatarId: media.id } })
 
-	if (previous?.avatarId) await deleteMedia(previous.avatarId)
+	if (previous?.avatarId) {
+		await deleteMedia(previous.avatarId)
+	}
 
 	return mediaUrl(media.id, 'thumb')
 }
@@ -34,7 +38,9 @@ export async function setAvatar(userId: string, file: File): Promise<string> {
 export async function removeAvatar(userId: string): Promise<boolean> {
 	const user = await db.user.findUnique({ where: { id: userId }, select: { avatarId: true } })
 
-	if (!user?.avatarId) return false
+	if (!user?.avatarId) {
+		return false
+	}
 
 	// The foreign key clears avatar_id as the file goes.
 	await deleteMedia(user.avatarId)

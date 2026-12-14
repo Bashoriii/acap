@@ -27,7 +27,9 @@
 	const options = $derived(typeof mask === 'string' ? { mask } : mask)
 
 	$effect(() => {
-		if (!ref) return
+		if (!ref) {
+			return
+		}
 
 		const input = new MaskInput(ref, { ...options, onMaska: (detail) => (unmasked = detail.unmasked) })
 

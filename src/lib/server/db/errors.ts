@@ -31,7 +31,9 @@ export async function withUniqueRetry<T>(run: () => Promise<T>, attempts = 5): P
 		try {
 			return await run()
 		} catch (caught) {
-			if (attempt >= attempts || !isUniqueViolation(caught)) throw caught
+			if (attempt >= attempts || !isUniqueViolation(caught)) {
+				throw caught
+			}
 
 			await new Promise((resolve) => setTimeout(resolve, Math.random() * 8 * attempt))
 		}

@@ -16,7 +16,9 @@ import type { Session } from '#lib/server/auth.js'
 export async function requireUser(event: RequestEvent): Promise<Session> {
 	const session = await event.locals.session()
 
-	if (!session) redirect(303, `/login?redirectTo=${encodeURIComponent(event.url.pathname + event.url.search)}`)
+	if (!session) {
+		redirect(303, `/login?redirectTo=${encodeURIComponent(event.url.pathname + event.url.search)}`)
+	}
 
 	return session
 }
@@ -24,7 +26,9 @@ export async function requireUser(event: RequestEvent): Promise<Session> {
 export async function requirePermission(event: RequestEvent, permission: Permission): Promise<Session> {
 	const session = await requireUser(event)
 
-	if (!hasPermission(session.user.role, permission)) error(404, 'Not found')
+	if (!hasPermission(session.user.role, permission)) {
+		error(404, 'Not found')
+	}
 
 	return session
 }
@@ -32,7 +36,9 @@ export async function requirePermission(event: RequestEvent, permission: Permiss
 export async function requireApiUser(event: RequestEvent): Promise<Session> {
 	const session = await event.locals.session()
 
-	if (!session) error(401, 'Sign in required')
+	if (!session) {
+		error(401, 'Sign in required')
+	}
 
 	return session
 }
@@ -40,7 +46,9 @@ export async function requireApiUser(event: RequestEvent): Promise<Session> {
 export async function requireApiPermission(event: RequestEvent, permission: Permission): Promise<Session> {
 	const session = await requireApiUser(event)
 
-	if (!hasPermission(session.user.role, permission)) error(403, 'Not allowed')
+	if (!hasPermission(session.user.role, permission)) {
+		error(403, 'Not allowed')
+	}
 
 	return session
 }

@@ -60,15 +60,21 @@ async function failures(email: string, ip: string | null) {
 }
 
 async function requireCaptcha(captcha: ActiveCaptcha, token: string | null | undefined, ip: string | null): Promise<void> {
-	if (!token) throw new APIError('FORBIDDEN', { message: m.auth_captcha_required(), code: 'CAPTCHA_REQUIRED' })
+	if (!token) {
+		throw new APIError('FORBIDDEN', { message: m.auth_captcha_required(), code: 'CAPTCHA_REQUIRED' })
+	}
 
-	if (!(await verifyCaptcha(captcha, token, ip))) throw new APIError('FORBIDDEN', { message: m.auth_captcha_failed(), code: 'CAPTCHA_INVALID' })
+	if (!(await verifyCaptcha(captcha, token, ip))) {
+		throw new APIError('FORBIDDEN', { message: m.auth_captcha_failed(), code: 'CAPTCHA_INVALID' })
+	}
 }
 
 export const beforeAuth = createAuthMiddleware(async (ctx) => {
 	const signIn = ctx.path === '/sign-in/email'
 
-	if (!signIn && !BUDGET[ctx.path]) return
+	if (!signIn && !BUDGET[ctx.path]) {
+		return
+	}
 
 	const ip = ctx.headers?.get(CLIENT_IP) ?? null
 	const captcha = await activeCaptcha()
@@ -77,10 +83,14 @@ export const beforeAuth = createAuthMiddleware(async (ctx) => {
 		if (ip) {
 			const { allowed, retryAfterMs } = await rateLimit(await tenantKey('auth', ctx.path, ip), BUDGET[ctx.path], 60_000)
 
-			if (!allowed) throw new APIError('TOO_MANY_REQUESTS', { message: m.auth_too_many() }, { 'retry-after': String(Math.ceil(retryAfterMs / 1_000)) })
+			if (!allowed) {
+				throw new APIError('TOO_MANY_REQUESTS', { message: m.auth_too_many() }, { 'retry-after': String(Math.ceil(retryAfterMs / 1_000)) })
+			}
 		}
 
-		if (captcha) await requireCaptcha(captcha, ctx.headers?.get(CAPTCHA_TOKEN), ip)
+		if (captcha) {
+			await requireCaptcha(captcha, ctx.headers?.get(CAPTCHA_TOKEN), ip)
+		}
 
 		return
 	}
@@ -95,21 +105,29 @@ export const beforeAuth = createAuthMiddleware(async (ctx) => {
 		throw error
 	}
 
-	if (locked && !captcha)
+	if (locked && !captcha) {
 		await refuse('locked', tooMany(Math.max(account.count >= LOCK_AFTER ? account.ttlMs : 0, address.count >= ADDRESS_LOCK_AFTER ? address.ttlMs : 0)))
+	}
 
 	// The captcha first: a missing or wrong answer is told at once, not after the wait.
-	if (captcha && (locked || captcha.mode === 'always' || Math.max(account.count, address.count) >= captcha.triggerAfter))
+	if (captcha && (locked || captcha.mode === 'always' || Math.max(account.count, address.count) >= captcha.triggerAfter)) {
 		await requireCaptcha(captcha, ctx.headers?.get(CAPTCHA_TOKEN), ip).catch((caught: APIError) => refuse('captcha', caught))
+	}
 
-	if (account.count >= DELAY_AFTER) await sleep(Math.min((account.count - DELAY_AFTER + 1) * DELAY_STEP_MS, DELAY_MAX_MS))
+	if (account.count >= DELAY_AFTER) {
+		await sleep(Math.min((account.count - DELAY_AFTER + 1) * DELAY_STEP_MS, DELAY_MAX_MS))
+	}
 })
 
 // What better-auth's refusal was, for the sign-in log.
 function outcomeOf(returned: unknown): 'wrong-password' | 'unverified' | 'banned' | 'refused' {
-	if (!isAPIError(returned)) return 'refused'
+	if (!isAPIError(returned)) {
+		return 'refused'
+	}
 
-	if (returned.statusCode === 401) return 'wrong-password'
+	if (returned.statusCode === 401) {
+		return 'wrong-password'
+	}
 
 	const code = (returned.body as { code?: string } | undefined)?.code
 
@@ -120,7 +138,9 @@ function outcomeOf(returned: unknown): 'wrong-password' | 'unverified' | 'banned
 // Anything else ( unverified, banned, a captcha refused ) isn't a guess and counts nothing.
 // Every attempt goes into the sign-in log.
 export const afterAuth = createAuthMiddleware(async (ctx) => {
-	if (ctx.path !== '/sign-in/email') return
+	if (ctx.path !== '/sign-in/email') {
+		return
+	}
 
 	const email = normalise((ctx.body as { email?: unknown })?.email)
 	const ip = ctx.headers?.get(CLIENT_IP) ?? null
@@ -128,7 +148,9 @@ export const afterAuth = createAuthMiddleware(async (ctx) => {
 	const outcome = session ? 'success' : outcomeOf(ctx.context.returned)
 
 	if (session) {
-		if (email) await clear(await accountKey(email))
+		if (email) {
+			await clear(await accountKey(email))
+		}
 	} else if (outcome === 'wrong-password') {
 		await Promise.all([email && accountKey(email).then((key) => hit(key, WINDOW_MS)), ip && addressKey(ip).then((key) => hit(key, WINDOW_MS))])
 	}
@@ -144,7 +166,9 @@ export function authHeaders(event: RequestEvent, captcha?: string): Headers {
 	headers.set(CLIENT_IP, event.getClientAddress())
 	headers.delete(CAPTCHA_TOKEN)
 
-	if (captcha) headers.set(CAPTCHA_TOKEN, captcha)
+	if (captcha) {
+		headers.set(CAPTCHA_TOKEN, captcha)
+	}
 
 	return headers
 }
@@ -161,7 +185,9 @@ export async function captchaWidget(): Promise<CaptchaWidgetConfig | null> {
 export async function signInCaptcha(event: RequestEvent, email = ''): Promise<CaptchaWidgetConfig | null> {
 	const captcha = await activeCaptcha()
 
-	if (!captcha) return null
+	if (!captcha) {
+		return null
+	}
 
 	const { account, address } = await failures(normalise(email), event.getClientAddress())
 	const needed = captcha.mode === 'always' || Math.max(account.count, address.count) >= Math.min(captcha.triggerAfter, LOCK_AFTER)

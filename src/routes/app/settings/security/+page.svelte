@@ -24,7 +24,9 @@
 		validators: valibot(captchaSettingsSchema),
 		resetForm: false,
 		onUpdated: ({ form: updated }) => {
-			if (updated.valid && updated.message) toast.success(updated.message)
+			if (updated.valid && updated.message) {
+				toast.success(updated.message)
+			}
 		},
 	})
 	const { form: values, errors, tainted, submitting, enhance } = form

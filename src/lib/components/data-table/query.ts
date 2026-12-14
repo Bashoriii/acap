@@ -74,20 +74,32 @@ export function toPageQuery(query: TableQuery, paged = true): PageQuery {
 export function toSearchParams(query: PageQuery): URLSearchParams {
 	const params = new URLSearchParams({ skip: String(query.skip), take: String(query.take) })
 
-	if (query.search) params.set('search', query.search)
+	if (query.search) {
+		params.set('search', query.search)
+	}
 
-	if (query.searchBy && query.searchBy !== 'all') params.set('searchBy', query.searchBy)
+	if (query.searchBy && query.searchBy !== 'all') {
+		params.set('searchBy', query.searchBy)
+	}
 
 	if (query.sort) {
 		params.set('sort', query.sort)
 		params.set('dir', query.dir ?? 'asc')
 	}
 
-	if (query.startDate) params.set('startDate', query.startDate)
+	if (query.startDate) {
+		params.set('startDate', query.startDate)
+	}
 
-	if (query.endDate) params.set('endDate', query.endDate)
+	if (query.endDate) {
+		params.set('endDate', query.endDate)
+	}
 
-	for (const [column, values] of Object.entries(query.filters)) for (const value of values) params.append(`${FILTER_PREFIX}${column}`, value)
+	for (const [column, values] of Object.entries(query.filters)) {
+		for (const value of values) {
+			params.append(`${FILTER_PREFIX}${column}`, value)
+		}
+	}
 
 	return params
 }
@@ -109,7 +121,9 @@ export function parsePageQuery(params: URLSearchParams, { maxTake = PAGE_SIZE_MA
 	const filters: Record<string, string[]> = {}
 
 	for (const key of new Set(params.keys())) {
-		if (key.startsWith(FILTER_PREFIX) && key.length > FILTER_PREFIX.length) filters[key.slice(FILTER_PREFIX.length)] = params.getAll(key)
+		if (key.startsWith(FILTER_PREFIX) && key.length > FILTER_PREFIX.length) {
+			filters[key.slice(FILTER_PREFIX.length)] = params.getAll(key)
+		}
 	}
 
 	const sort = params.get('sort') || undefined
@@ -141,7 +155,9 @@ export const URL_KEYS = ['page', 'size', 'sort', 'dir', 'q', 'in', 'from', 'to']
 export function toUrlParams(query: TableQuery, { pageSize = PAGE_SIZE_DEFAULT } = {}): URLSearchParams {
 	const params = new URLSearchParams()
 	const set = (key: string, value: string | undefined, fallback?: string) => {
-		if (value && value !== fallback) params.set(key, value)
+		if (value && value !== fallback) {
+			params.set(key, value)
+		}
 	}
 
 	set('page', String(query.pageIndex + 1), '1')
@@ -153,7 +169,11 @@ export function toUrlParams(query: TableQuery, { pageSize = PAGE_SIZE_DEFAULT } 
 	set('from', query.startDate)
 	set('to', query.endDate)
 
-	for (const [column, values] of Object.entries(query.filters)) for (const value of values) params.append(column, value)
+	for (const [column, values] of Object.entries(query.filters)) {
+		for (const value of values) {
+			params.append(column, value)
+		}
+	}
 
 	return params
 }
@@ -172,7 +192,9 @@ export function fromUrlParams(params: ReadonlyURLSearchParams, { pageSize = PAGE
 	const filters: Record<string, string[]> = {}
 
 	for (const key of new Set(params.keys())) {
-		if (!(URL_KEYS as readonly string[]).includes(key)) filters[key] = params.getAll(key).filter(Boolean)
+		if (!(URL_KEYS as readonly string[]).includes(key)) {
+			filters[key] = params.getAll(key).filter(Boolean)
+		}
 	}
 
 	const sort = params.get('sort') || undefined

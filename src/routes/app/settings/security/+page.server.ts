@@ -34,9 +34,13 @@ export const actions: Actions = {
 			if (form.data.enabled) {
 				const { provider, hasSecret } = before
 
-				if (!form.data.siteKey) return setError(form, 'siteKey', m.captcha_key_needed())
+				if (!form.data.siteKey) {
+					return setError(form, 'siteKey', m.captcha_key_needed())
+				}
 
-				if (!form.data.secret && (!hasSecret || provider !== form.data.provider)) return setError(form, 'secret', m.captcha_key_needed())
+				if (!form.data.secret && (!hasSecret || provider !== form.data.provider)) {
+					return setError(form, 'secret', m.captcha_key_needed())
+				}
 			}
 
 			await saveCaptchaSettings(form.data)
@@ -55,7 +59,9 @@ export const actions: Actions = {
 		const token = typeof sent === 'string' ? sent : ''
 		const captcha = await storedCaptcha()
 
-		if (!captcha) return fail(400, { test: { ok: false, text: m.captcha_test_unsaved() } })
+		if (!captcha) {
+			return fail(400, { test: { ok: false, text: m.captcha_test_unsaved() } })
+		}
 
 		const ok = !!token && (await verifyCaptcha(captcha, token, event.getClientAddress()))
 

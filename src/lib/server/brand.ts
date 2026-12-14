@@ -13,7 +13,9 @@ export async function loadBrandSetting(): Promise<BrandSetting> {
 // The logo and favicon are the appearance module's, and they're images from the media
 // library: both modules on, in this build and for this workspace.
 export async function brandImagesOn(): Promise<boolean> {
-	if (!MODULES.appearance || !MODULES.media) return false
+	if (!MODULES.appearance || !MODULES.media) {
+		return false
+	}
 
 	const active = await activeModules()
 
@@ -44,7 +46,9 @@ export async function saveBrand(setting: BrandSetting): Promise<keyof BrandSetti
 	const images = new Set((await db.media.findMany({ where: { id: { in: ids }, kind: 'image' }, select: { id: true } })).map((row) => row.id))
 	const invalid = (['logo', 'favicon'] as const).find((field) => setting[field] !== null && !images.has(setting[field]))
 
-	if (invalid) return invalid
+	if (invalid) {
+		return invalid
+	}
 
 	const data = { logoId: setting.logo, faviconId: setting.favicon }
 	const { id: tenantId } = await currentTenant()

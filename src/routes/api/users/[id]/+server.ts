@@ -46,7 +46,9 @@ export const PATCH: RequestHandler = async (event) => {
 		changes: change.action === 'set-role' ? { role: [before?.role ?? null, change.role] } : null,
 	})
 
-	if (change.action === 'set-role') await notify({ type: 'role.changed', params: { role: change.role, by: user.name }, to: { users: [event.params.id] } })
+	if (change.action === 'set-role') {
+		await notify({ type: 'role.changed', params: { role: change.role, by: user.name }, to: { users: [event.params.id] } })
+	}
 
 	return Response.json({ ok: true })
 }

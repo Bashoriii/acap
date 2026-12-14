@@ -28,8 +28,9 @@ const flag = process.argv.indexOf('--source')
 const SOURCE = flag > -1 ? process.argv[flag + 1] : ''
 const extra = process.argv.slice(2).filter((arg, index, all) => arg !== '--source' && all[index - 1] !== '--source')
 
-if (!SOURCE || !existsSync(join(SOURCE, 'docs', 'src', 'lib', 'registry', 'ui')))
+if (!SOURCE || !existsSync(join(SOURCE, 'docs', 'src', 'lib', 'registry', 'ui'))) {
 	throw new Error('pass --source <a shadcn-svelte checkout containing docs/src/lib/registry>')
+}
 
 const SRC_UI = join(SOURCE, 'docs', 'src', 'lib', 'registry', 'ui')
 const SRC_STYLES = join(SOURCE, 'docs', 'src', 'lib', 'registry', 'styles')
@@ -54,13 +55,17 @@ const ICON_ELEMENT = /<IconPlaceholder\b([\s\S]*?)\/>/g
 const LIBRARY_PROP = /^(lucide|tabler|hugeicons|phosphor|remixicon)$/
 
 function transformIcons(body: string, file: string): string {
-	if (!body.includes('IconPlaceholder')) return body
+	if (!body.includes('IconPlaceholder')) {
+		return body
+	}
 
 	const used = new Set<string>()
 	let out = body.replace(ICON_ELEMENT, (_whole, attrs: string) => {
 		const lucide = /(?:^|\s)lucide="([A-Za-z0-9]+)"/.exec(attrs)
 
-		if (!lucide) throw new Error(`${file}: IconPlaceholder without a lucide name`)
+		if (!lucide) {
+			throw new Error(`${file}: IconPlaceholder without a lucide name`)
+		}
 
 		used.add(lucide[1])
 
@@ -73,17 +78,22 @@ function transformIcons(body: string, file: string): string {
 	const imports = [...used].sort().map((name) => {
 		const icon = kebabIcon(name)
 
-		if (!existsSync(join(ROOT, 'node_modules', '@lucide', 'svelte', 'dist', 'icons', `${icon}.svelte`)))
+		if (!existsSync(join(ROOT, 'node_modules', '@lucide', 'svelte', 'dist', 'icons', `${icon}.svelte`))) {
 			throw new Error(`${file}: no @lucide/svelte icon '${icon}' for ${name}`)
+		}
 
 		return `import ${name} from "@lucide/svelte/icons/${icon}";`
 	})
 
-	if (!ICON_IMPORT.test(out)) throw new Error(`${file}: uses IconPlaceholder but its import was not found`)
+	if (!ICON_IMPORT.test(out)) {
+		throw new Error(`${file}: uses IconPlaceholder but its import was not found`)
+	}
 
 	out = out.replace(ICON_IMPORT, (_whole, indent: string) => imports.map((line) => `${indent}${line}\n`).join(''))
 
-	if (out.includes('IconPlaceholder')) throw new Error(`${file}: an IconPlaceholder survived`)
+	if (out.includes('IconPlaceholder')) {
+		throw new Error(`${file}: an IconPlaceholder survived`)
+	}
 
 	return out
 }
@@ -120,14 +130,18 @@ function transform(body: string, file: string): string {
 		.replace(MENU_TRANSLUCENT, '')
 
 	for (const [anchor, replacement] of PATCHES[file] ?? []) {
-		if (!out.includes(anchor)) throw new Error(`${file}: patch anchor not found — upstream changed under a deliberate divergence, re-decide it:\n${anchor}`)
+		if (!out.includes(anchor)) {
+			throw new Error(`${file}: patch anchor not found — upstream changed under a deliberate divergence, re-decide it:\n${anchor}`)
+		}
 
 		out = out.replace(anchor, replacement)
 	}
 
 	out = transformIcons(out, file)
 
-	if (/[$#]lib\/registry\//.test(out)) throw new Error(`${file}: an unmapped $lib/registry import survived`)
+	if (/[$#]lib\/registry\//.test(out)) {
+		throw new Error(`${file}: an unmapped $lib/registry import survived`)
+	}
 
 	return out.replace(/\$lib\//g, '#lib/').replace(/\r\n/g, '\n')
 }
@@ -141,7 +155,9 @@ const ours = readdirSync(DEST_UI, { withFileTypes: true })
 const folders = [...new Set([...ours, ...extra])]
 
 for (const folder of folders) {
-	if (!upstream.includes(folder)) throw new Error(`upstream has no '${folder}' component`)
+	if (!upstream.includes(folder)) {
+		throw new Error(`upstream has no '${folder}' component`)
+	}
 }
 
 const markers = (text: string) => text.match(/cn-[a-z0-9-]+/g) ?? []

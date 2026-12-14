@@ -29,7 +29,9 @@ export const actions: Actions = {
 			// Without the media library there are no cards, so nothing to save or clear.
 			const invalid = (await brandImagesOn()) ? await saveBrand({ logo, favicon }) : null
 
-			if (invalid) return setError(form, invalid, m.brand_not_image())
+			if (invalid) {
+				return setError(form, invalid, m.brand_not_image())
+			}
 
 			await saveWorkspaceAppearance(setting)
 			await audit(event, { action: 'appearance.update', changes: changesBetween({ ...before, ...brand }, form.data) })

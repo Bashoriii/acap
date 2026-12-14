@@ -20,8 +20,9 @@ const { values } = parseArgs({
 })
 const { team, 'key-id': keyId, 'client-id': clientId, key: keyFile } = values
 
-if (!team || !keyId || !clientId || !keyFile)
+if (!team || !keyId || !clientId || !keyFile) {
 	throw new Error('Usage: bun run apple:secret -- --team <Team ID> --key-id <Key ID> --client-id <Services ID> --key <AuthKey.p8> [ --days 180 ]')
+}
 
 const days = Math.min(180, Number(values.days) || 180)
 const pem = readFileSync(keyFile, 'utf8').replace(/-----[^-]+-----|\s/g, '')

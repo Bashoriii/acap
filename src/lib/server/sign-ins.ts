@@ -22,10 +22,14 @@ export type SignInAttempt = {
 }
 
 export async function recordSignIn(attempt: SignInAttempt): Promise<void> {
-	if (!MODULES.signins) return
+	if (!MODULES.signins) {
+		return
+	}
 
 	try {
-		if (!(await moduleActive('signins'))) return
+		if (!(await moduleActive('signins'))) {
+			return
+		}
 
 		const email = attempt.email.trim().toLowerCase()
 		// The account the email belongs to, so its owner sees attempts on it.

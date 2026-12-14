@@ -61,7 +61,9 @@
 	}
 
 	function move(event: PointerEvent) {
-		if (drag) place(drag.left + event.clientX - drag.x, drag.top + event.clientY - drag.y)
+		if (drag) {
+			place(drag.left + event.clientX - drag.x, drag.top + event.clientY - drag.y)
+		}
 	}
 
 	function key(event: KeyboardEvent) {

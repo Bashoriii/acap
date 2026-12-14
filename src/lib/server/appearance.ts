@@ -34,15 +34,17 @@ export const appearanceClassOf = (cookies: Cookies) => appearanceClasses(parseAp
 export function rememberAppearance(cookies: Cookies, resolved: Appearance): void {
 	const value = serializeAppearance(resolved)
 
-	if (cookies.get(APPEARANCE_COOKIE) !== value)
+	if (cookies.get(APPEARANCE_COOKIE) !== value) {
 		cookies.set(APPEARANCE_COOKIE, value, { path: '/', httpOnly: true, secure: !dev, sameSite: 'lax', maxAge: 60 * 60 * 24 * 365 })
+	}
 }
 
 // The workspace default ( no row yet: the defaults ), one person's overrides, and the answer.
 export async function loadAppearance(userId: string): Promise<AppearanceState> {
 	// The module off: the defaults for everyone ( and the cookie heals to them ).
-	if (!MODULES.appearance || !(await moduleActive('appearance')))
+	if (!MODULES.appearance || !(await moduleActive('appearance'))) {
 		return { setting: DEFAULT_SETTING, override: NO_OVERRIDE, resolved: resolveAppearance(DEFAULT_SETTING) }
+	}
 
 	const [row, user] = await Promise.all([
 		db.appearanceSetting.findFirst({ select: { palette: true, style: true, radius: true, allowUserOverride: true } }),

@@ -18,7 +18,9 @@
 	let modifier = $state('Ctrl')
 
 	$effect(() => {
-		if (/Mac|iPhone|iPad/.test(navigator.userAgent)) modifier = '⌘'
+		if (/Mac|iPhone|iPad/.test(navigator.userAgent)) {
+			modifier = '⌘'
+		}
 	})
 
 	const collapsed = $derived(sidebar.state === 'collapsed' && !sidebar.isMobile)

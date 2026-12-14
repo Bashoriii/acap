@@ -14,7 +14,9 @@ export const PUT: RequestHandler = async (event) => {
 	const override = await readJson(event.request, appearanceOverrideSchema)
 	const { setting } = await loadAppearance(user.id)
 
-	if (!setting.allowUserOverride) error(403, m.appearance_not_allowed())
+	if (!setting.allowUserOverride) {
+		error(403, m.appearance_not_allowed())
+	}
 
 	await saveUserAppearance(user.id, override)
 

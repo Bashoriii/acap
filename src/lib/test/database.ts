@@ -37,8 +37,9 @@ export async function createTestDatabase() {
 	for (const dir of readdirSync(MIGRATIONS, { withFileTypes: true })
 		.filter((entry) => entry.isDirectory())
 		.map((entry) => entry.name)
-		.sort())
+		.sort()) {
 		await pglite.exec(readFileSync(path.join(MIGRATIONS, dir, 'migration.sql'), 'utf8'))
+	}
 
 	const port = await freePort()
 	const server = new PGLiteSocketServer({ db: pglite, port, host: '127.0.0.1' })

@@ -9,7 +9,9 @@ import type { RequestHandler } from './$types'
 // The playground's save: the real server path — validate with richTextSchema, then render
 // for the app and for an email ( variables filled in from sample values ).
 export const POST: RequestHandler = async ({ request, url }) => {
-	if (!dev) error(404)
+	if (!dev) {
+		error(404)
+	}
 
 	const { content } = await readJson(request, v.object({ content: richTextSchema }))
 

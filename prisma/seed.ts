@@ -12,11 +12,15 @@ const name = process.env.TENANT_NAME || 'Acme Inc'
 // An admin who signs in with a password. The owner bypasses RLS, so tenantId is set
 // explicitly; the hash is better-auth's own scrypt. An existing account is left as it is.
 async function seedAdmin(tenantId: string, label: string, email: string | undefined, password: string | undefined, userName: string) {
-	if (!email || !password) return console.log(`· no ${label} email / password: skipped`)
+	if (!email || !password) {
+		return console.log(`· no ${label} email / password: skipped`)
+	}
 
 	email = email.toLowerCase()
 
-	if (await prisma.user.findUnique({ where: { tenantId_email: { tenantId, email } } })) return console.log(`· ${label} ${email} exists`)
+	if (await prisma.user.findUnique({ where: { tenantId_email: { tenantId, email } } })) {
+		return console.log(`· ${label} ${email} exists`)
+	}
 
 	const hash = await hashPassword(password)
 
@@ -38,8 +42,11 @@ try {
 	await seedAdmin(tenant.id, 'admin', process.env.ADMIN_EMAIL, process.env.ADMIN_PASSWORD, process.env.ADMIN_NAME || 'Admin')
 
 	// A demo admin with a known password, for local work and coding agents. Never in production.
-	if (process.env.NODE_ENV === 'production') console.log('· production: skipped the demo admin')
-	else await seedAdmin(tenant.id, 'demo admin', process.env.DEMO_EMAIL, process.env.DEMO_PASSWORD, 'Demo')
+	if (process.env.NODE_ENV === 'production') {
+		console.log('· production: skipped the demo admin')
+	} else {
+		await seedAdmin(tenant.id, 'demo admin', process.env.DEMO_EMAIL, process.env.DEMO_PASSWORD, 'Demo')
+	}
 } finally {
 	await prisma.$disconnect()
 }

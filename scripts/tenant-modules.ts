@@ -15,10 +15,14 @@ import { MODULE_IDS, withRequirements, type ModuleId } from '../config/modules.t
 const [slug, ...changes] = process.argv.slice(2)
 const ownerUrl = process.env.DATABASE_OWNER_URL
 
-if (!ownerUrl) throw new Error('Set DATABASE_OWNER_URL ( see .env.example ).')
+if (!ownerUrl) {
+	throw new Error('Set DATABASE_OWNER_URL ( see .env.example ).')
+}
 
 const describe = (off: string[]) => {
-	if (!off.length) return 'everything the build ships'
+	if (!off.length) {
+		return 'everything the build ships'
+	}
 
 	// Off as well: what needs a module that's off.
 	const kept = withRequirements(MODULE_IDS.filter((id) => !off.includes(id)))
@@ -35,24 +39,34 @@ try {
 	if (!slug) {
 		const { rows } = await client.query<{ slug: string; modules_off: string[] | null }>('SELECT slug, modules_off FROM tenants ORDER BY slug')
 
-		for (const row of rows) console.log(`${row.slug}: ${describe(row.modules_off ?? [])}`)
+		for (const row of rows) {
+			console.log(`${row.slug}: ${describe(row.modules_off ?? [])}`)
+		}
 	} else {
 		const {
 			rows: [tenant],
 		} = await client.query<{ modules_off: string[] | null }>('SELECT modules_off FROM tenants WHERE slug = $1', [slug])
 
-		if (!tenant) throw new Error(`No tenant "${slug}".`)
+		if (!tenant) {
+			throw new Error(`No tenant "${slug}".`)
+		}
 
 		const off = new Set(tenant.modules_off ?? [])
 
 		for (const change of changes) {
 			const id = change.slice(1) as ModuleId
 
-			if (change === 'all') off.clear()
-			else if ((change[0] === '+' || change[0] === '-') && MODULE_IDS.includes(id)) {
-				if (change[0] === '-') off.add(id)
-				else off.delete(id)
-			} else throw new Error(`"${change}": use -<module>, +<module> or all. Modules: ${MODULE_IDS.join(', ')}.`)
+			if (change === 'all') {
+				off.clear()
+			} else if ((change[0] === '+' || change[0] === '-') && MODULE_IDS.includes(id)) {
+				if (change[0] === '-') {
+					off.add(id)
+				} else {
+					off.delete(id)
+				}
+			} else {
+				throw new Error(`"${change}": use -<module>, +<module> or all. Modules: ${MODULE_IDS.join(', ')}.`)
+			}
 		}
 
 		await client.query('UPDATE tenants SET modules_off = $1 WHERE slug = $2', [[...off], slug])

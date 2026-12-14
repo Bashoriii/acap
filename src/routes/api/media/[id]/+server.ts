@@ -13,7 +13,9 @@ export const PATCH: RequestHandler = async (event) => {
 	const { public: value } = await readJson(event.request, v.object({ public: v.boolean() }))
 	const media = await setMediaPublic(event.params.id, value)
 
-	if (!media) error(404)
+	if (!media) {
+		error(404)
+	}
 
 	await audit(event, { action: value ? 'media.publish' : 'media.unpublish', target: { id: media.id, label: media.name } })
 
@@ -27,7 +29,9 @@ export const DELETE: RequestHandler = async (event) => {
 
 	const name = await deleteMedia(event.params.id)
 
-	if (name === null) error(404)
+	if (name === null) {
+		error(404)
+	}
 
 	await audit(event, { action: 'media.delete', target: { id: event.params.id, label: name } })
 

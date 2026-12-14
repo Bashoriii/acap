@@ -31,5 +31,7 @@ export async function storageUsage(): Promise<StorageUsage> {
 export async function ensureRoom(name: string, bytes: number): Promise<void> {
 	const { used, quota } = await storageUsage()
 
-	if (quota !== null && used + bytes > quota) error(413, m.media_quota_full({ name, used: formatBytes(used), quota: formatBytes(quota) }))
+	if (quota !== null && used + bytes > quota) {
+		error(413, m.media_quota_full({ name, used: formatBytes(used), quota: formatBytes(quota) }))
+	}
 }

@@ -4,14 +4,18 @@
 export function shares(values: number[]): number[] {
 	const total = values.reduce((sum, value) => sum + value, 0)
 
-	if (total === 0) return values.map(() => 0)
+	if (total === 0) {
+		return values.map(() => 0)
+	}
 
 	const exact = values.map((value) => (value / total) * 100)
 	const floors = exact.map(Math.floor)
 	let left = 100 - floors.reduce((sum, value) => sum + value, 0)
 
 	for (const { index } of exact.map((value, index) => ({ index, rest: value - floors[index] })).sort((a, b) => b.rest - a.rest)) {
-		if (left === 0) break
+		if (left === 0) {
+			break
+		}
 
 		floors[index]++
 		left--

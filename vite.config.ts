@@ -134,6 +134,8 @@ const config: UserConfig = {
 		ignorePatterns: notOurs,
 		rules: {
 			'constructor-super': 'error',
+			// Braces on every if, else and loop: Oxfmt neither adds nor removes them.
+			curly: ['error', 'all'],
 			'for-direction': 'error',
 			'getter-return': 'error',
 			'no-async-promise-executor': 'error',

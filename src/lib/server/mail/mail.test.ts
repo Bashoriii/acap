@@ -14,7 +14,9 @@ vi.mock('nodemailer', () => ({
 
 			return {
 				sendMail: async (mail: Record<string, unknown>) => {
-					if (smtp.fail) throw smtp.fail
+					if (smtp.fail) {
+						throw smtp.fail
+					}
 
 					smtp.sent.push(mail)
 				},

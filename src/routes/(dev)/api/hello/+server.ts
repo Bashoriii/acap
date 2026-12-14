@@ -23,7 +23,9 @@ export type HelloResponse = {
 }
 
 export const GET: RequestHandler = () => {
-	if (!dev) error(404)
+	if (!dev) {
+		error(404)
+	}
 
 	return Response.json({
 		ok: true,

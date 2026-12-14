@@ -32,6 +32,8 @@ describe('isSaveShortcut', () => {
 	})
 
 	it('ignores every other key', () => {
-		for (const key of ['a', 'Enter', 'Escape', 'ArrowDown']) expect(isSaveShortcut(press({ key, ctrlKey: true }))).toBe(false)
+		for (const key of ['a', 'Enter', 'Escape', 'ArrowDown']) {
+			expect(isSaveShortcut(press({ key, ctrlKey: true }))).toBe(false)
+		}
 	})
 })

@@ -13,13 +13,19 @@ import type { RequestHandler } from './$types'
 export const GET: RequestHandler = async (event) => {
 	const variant = event.params.variant
 
-	if (variant !== undefined && variant !== 'thumb' && variant !== 'medium') error(404)
+	if (variant !== undefined && variant !== 'thumb' && variant !== 'medium') {
+		error(404)
+	}
 
 	const media = /^[0-9a-f-]{36}$/.test(event.params.id) ? await readMedia(event.params.id, variant) : null
 
-	if (!media) error(404)
+	if (!media) {
+		error(404)
+	}
 
-	if (!media.public) await requireApiPermission(event, { media: ['list'] })
+	if (!media.public) {
+		await requireApiPermission(event, { media: ['list'] })
+	}
 
 	return new Response(media.body(), {
 		headers: {

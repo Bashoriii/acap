@@ -25,7 +25,9 @@ export function normaliseHost(host: string): string {
 export function subdomainOf(host: string, appDomain: string): string | undefined {
 	const suffix = `.${normaliseHost(appDomain)}`
 
-	if (!host.endsWith(suffix)) return undefined
+	if (!host.endsWith(suffix)) {
+		return undefined
+	}
 
 	const label = host.slice(0, -suffix.length)
 
@@ -54,7 +56,9 @@ export async function resolveTenant(url: URL): Promise<TenantRef> {
 	const key = mode === 'single' ? `slug:${slug}` : `host:${host}`
 	const hit = cache.get(key)
 
-	if (hit && hit.expires > Date.now()) return hit.tenant
+	if (hit && hit.expires > Date.now()) {
+		return hit.tenant
+	}
 
 	await ensureSafeRole()
 
@@ -66,7 +70,9 @@ export async function resolveTenant(url: URL): Promise<TenantRef> {
 
 	if (!row || row.status !== 'active') {
 		// single: a setup problem, say how to fix it. shared: an unknown host is a 404.
-		if (mode === 'single') error(503, `No active tenant "${slug}". Run: bun run db:setup`)
+		if (mode === 'single') {
+			error(503, `No active tenant "${slug}". Run: bun run db:setup`)
+		}
 
 		error(404, 'Not found')
 	}

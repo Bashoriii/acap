@@ -49,16 +49,19 @@ describe('row-level security', () => {
 		expect(tables.length).toBeGreaterThan(1)
 
 		for (const table of tables) {
-			if (table.scoped)
+			if (table.scoped) {
 				expect(table, `${table.name}: run SELECT app_enable_tenant_rls( '${table.name}' ) in its migration`).toMatchObject({
 					rls: true,
 					forced: true,
 					policy: true,
 				})
-			else if (CONTROL_PLANE.includes(table.name))
+			} else if (CONTROL_PLANE.includes(table.name)) {
 				expect(table, `${table.name} must be read-only for the app`).toMatchObject({ readable: true, writable: false })
-			else if (BOOKKEEPING.includes(table.name)) expect(table, `${table.name} is the app's own bookkeeping`).toMatchObject({ readable: true, writable: true })
-			else expect(table, `${table.name} has no tenant_id: the app must not be able to read it`).toMatchObject({ readable: false })
+			} else if (BOOKKEEPING.includes(table.name)) {
+				expect(table, `${table.name} is the app's own bookkeeping`).toMatchObject({ readable: true, writable: true })
+			} else {
+				expect(table, `${table.name} has no tenant_id: the app must not be able to read it`).toMatchObject({ readable: false })
+			}
 		}
 	})
 

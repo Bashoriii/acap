@@ -38,24 +38,36 @@ export function navSearchFilter(entries: NavSearchEntry[]) {
 		// `keywords` must be passed on, or every synonym is silently ignored.
 		const base = computeCommandScore(value, search, keywords)
 
-		if (base <= MIN_SCORE) return 0
+		if (base <= MIN_SCORE) {
+			return 0
+		}
 
 		const query = search.trim().toLowerCase()
 		const title = titleOf.get(value)
 
-		if (title === undefined || query === '') return base * PLAIN_SCALE
+		if (title === undefined || query === '') {
+			return base * PLAIN_SCALE
+		}
 
-		if (title === query) return EXACT_TITLE
+		if (title === query) {
+			return EXACT_TITLE
+		}
 
 		const words = wordsOf(title)
 
-		if (topLevel.has(value) && words.includes(query)) return TOP_LEVEL_WORD + base * BAND_SPAN
+		if (topLevel.has(value) && words.includes(query)) {
+			return TOP_LEVEL_WORD + base * BAND_SPAN
+		}
 
-		if (words[0] === query) return FIRST_WORD + base * BAND_SPAN
+		if (words[0] === query) {
+			return FIRST_WORD + base * BAND_SPAN
+		}
 
 		const acronym = words.map((word) => word[0]).join('')
 
-		if (acronym.length >= 2 && acronym === query) return ACRONYM + base * BAND_SPAN
+		if (acronym.length >= 2 && acronym === query) {
+			return ACRONYM + base * BAND_SPAN
+		}
 
 		return base * PLAIN_SCALE
 	}

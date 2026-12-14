@@ -44,13 +44,17 @@ function paragraph(text: string): JSONContent {
 	let last = 0
 
 	for (const match of text.matchAll(TOKEN)) {
-		if (match.index > last) content.push({ type: 'text', text: text.slice(last, match.index) })
+		if (match.index > last) {
+			content.push({ type: 'text', text: text.slice(last, match.index) })
+		}
 
 		content.push({ type: 'variable', attrs: { name: match[1] } })
 		last = match.index + match[0].length
 	}
 
-	if (last < text.length) content.push({ type: 'text', text: text.slice(last) })
+	if (last < text.length) {
+		content.push({ type: 'text', text: text.slice(last) })
+	}
 
 	return content.length ? { type: 'paragraph', content } : { type: 'paragraph' }
 }

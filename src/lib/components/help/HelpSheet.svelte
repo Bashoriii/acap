@@ -22,13 +22,17 @@
 	$effect(() => {
 		const wanted = id
 
-		if (!wanted || article?.id === wanted) return
+		if (!wanted || article?.id === wanted) {
+			return
+		}
 
 		article = null
 		failed = null
 		http.get<Article>(`/api/help/${encodeURIComponent(wanted)}`).then(
 			(found) => {
-				if (wanted === id) article = found
+				if (wanted === id) {
+					article = found
+				}
 			},
 			(caught) => (failed = errorMessage(caught)),
 		)

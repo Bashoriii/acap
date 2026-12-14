@@ -11,7 +11,9 @@ import { SOCIAL_PROVIDERS, type SocialProvider } from '#lib/social.js'
         shared tenancy. */
 export function socialProviders(env: Record<string, string | undefined> = process.env) {
 	// The social module off ( config/modules.ts ): no providers, whatever the environment says.
-	if (!MODULES.social) return {}
+	if (!MODULES.social) {
+		return {}
+	}
 
 	return {
 		...(env.GOOGLE_CLIENT_ID && env.GOOGLE_CLIENT_SECRET ? { google: { clientId: env.GOOGLE_CLIENT_ID, clientSecret: env.GOOGLE_CLIENT_SECRET } } : {}),

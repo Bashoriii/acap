@@ -7,7 +7,9 @@ import type { RequestHandler } from './$types'
 export const GET: RequestHandler = ({ params }) => {
 	const n = Number(params.n)
 
-	if (!dev || !Number.isInteger(n)) error(404)
+	if (!dev || !Number.isInteger(n)) {
+		error(404)
+	}
 
 	const { width = 1000, height = 1000, name } = mockMedia(n) as { width?: number; height?: number; name: string }
 	const hue = (n * 47) % 360

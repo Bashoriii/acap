@@ -137,7 +137,9 @@ describe('sign-in guard', () => {
 		const forgot = (token?: string) =>
 			t.runWithTenant(a, () => auth.api.requestPasswordReset({ body: { email: 'nobody@example.test' }, headers: headers(token) }))
 
-		for (let attempt = 0; attempt < 3; attempt++) await expect(forgot()).resolves.toBeTruthy()
+		for (let attempt = 0; attempt < 3; attempt++) {
+			await expect(forgot()).resolves.toBeTruthy()
+		}
 
 		await expect(forgot()).rejects.toMatchObject({ statusCode: 429 })
 

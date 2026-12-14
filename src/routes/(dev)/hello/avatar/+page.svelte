@@ -9,7 +9,9 @@
 	let size = $state(0)
 
 	async function upload(picture: Blob) {
-		if (image) URL.revokeObjectURL(image)
+		if (image) {
+			URL.revokeObjectURL(image)
+		}
 
 		image = URL.createObjectURL(picture)
 		size = picture.size

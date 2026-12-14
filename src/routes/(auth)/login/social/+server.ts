@@ -13,14 +13,18 @@ export const POST: RequestHandler = async (event) => {
 	const form = await event.request.formData()
 	const provider = form.get('provider')
 
-	if (!isSocialProvider(provider) || !enabledSocialProviders().includes(provider)) error(404, 'Not found')
+	if (!isSocialProvider(provider) || !enabledSocialProviders().includes(provider)) {
+		error(404, 'Not found')
+	}
 
 	const { url } = await auth().api.signInSocial({
 		body: { provider, callbackURL: safeRedirect(form.get('redirectTo') as string | null), errorCallbackURL: '/login?social' },
 		headers: authHeaders(event),
 	})
 
-	if (!url) error(500, 'No authorization URL')
+	if (!url) {
+		error(500, 'No authorization URL')
+	}
 
 	redirect(303, url, { external: PROVIDER_ORIGINS })
 }

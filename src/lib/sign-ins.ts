@@ -40,7 +40,9 @@ export const methodLabel = (method: string): string =>
 /* ―― » "Chrome · Windows" from a user agent: enough to recognise one's own device, no more.
         ponytail: a handful of patterns; a UA library if the long tail matters. */
 export function deviceLabel(userAgent: string | null): string {
-	if (!userAgent) return '—'
+	if (!userAgent) {
+		return '—'
+	}
 
 	const browser = /Edg\//.test(userAgent)
 		? 'Edge'

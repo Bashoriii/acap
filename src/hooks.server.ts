@@ -39,7 +39,9 @@ const handleAppearance: Handle = ({ event, resolve }) =>
 // scheduled jobs start ( src/lib/server/jobs ). Neither while building, nor in the server
 // Vitest starts for the component tests: SvelteKit answers there too, but it's no deployment.
 export const init: ServerInit = () => {
-	if (building || process.env.VITEST) return
+	if (building || process.env.VITEST) {
+		return
+	}
 
 	checkEnv()
 	startJobs()
@@ -54,7 +56,9 @@ export const handleError: HandleServerError = ({ kind, error }) => {
 	const status = kind === 'unknown' ? 500 : error.status
 
 	// The request's method, path and id are on the line already ( handleLog ).
-	if (status >= 500) log.error({ err: error, status }, 'server fault')
+	if (status >= 500) {
+		log.error({ err: error, status }, 'server fault')
+	}
 }
 
 /* ―― » Each request in its own log context ( src/lib/server/log.ts ): an id — the proxy's, if
@@ -73,8 +77,11 @@ const handleLog: Handle = ({ event, resolve }) => {
 		const response = await resolve(event)
 		const ms = Math.round(performance.now() - started)
 
-		if (!dev && ms > 1_000) log.warn({ status: response.status, ms }, 'slow request')
-		else log.debug({ status: response.status, ms }, 'request')
+		if (!dev && ms > 1_000) {
+			log.warn({ status: response.status, ms }, 'slow request')
+		} else {
+			log.debug({ status: response.status, ms }, 'request')
+		}
 
 		try {
 			response.headers.set('x-request-id', id)
@@ -104,13 +111,19 @@ const handleHeaders: Handle = async ({ event, resolve }) => {
 	const response = await resolve(event)
 
 	try {
-		for (const [name, value] of Object.entries(HEADERS)) response.headers.set(name, value)
+		for (const [name, value] of Object.entries(HEADERS)) {
+			response.headers.set(name, value)
+		}
 
-		if (!dev && event.url.protocol === 'https:') response.headers.set('strict-transport-security', 'max-age=31536000; includeSubDomains')
+		if (!dev && event.url.protocol === 'https:') {
+			response.headers.set('strict-transport-security', 'max-age=31536000; includeSubDomains')
+		}
 
 		// Search engines index the public site and nothing else — never /app, the API or the
 		// sign-in pages; nothing at all where SEO_INDEX=false ( a staging copy ).
-		if (process.env.SEO_INDEX === 'false' || !event.route.id?.startsWith('/(site)')) response.headers.set('x-robots-tag', 'noindex')
+		if (process.env.SEO_INDEX === 'false' || !event.route.id?.startsWith('/(site)')) {
+			response.headers.set('x-robots-tag', 'noindex')
+		}
 	} catch {
 		// Immutable headers ( a response passed through from fetch ): leave them as they are.
 	}
@@ -151,7 +164,9 @@ const handleAuth: Handle = ({ event, resolve }) => {
 // server loads run in parallel, so a layout check doesn't protect a page's own load or
 // its actions. Permission checks stay per page ( requirePermission ).
 const handleAppGuard: Handle = async ({ event, resolve }) => {
-	if (event.url.pathname === '/app' || event.url.pathname.startsWith('/app/')) await requireUser(event)
+	if (event.url.pathname === '/app' || event.url.pathname.startsWith('/app/')) {
+		await requireUser(event)
+	}
 
 	return resolve(event)
 }

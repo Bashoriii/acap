@@ -64,7 +64,9 @@ export { formatBytes } from './bytes'
 export async function prepareImage(file: File): Promise<File> {
 	const isJpeg = file.type === 'image/jpeg'
 
-	if (!isJpeg && (file.type === 'image/gif' || !file.type.startsWith('image/') || file.size <= 2 * 1024 * 1024)) return file
+	if (!isJpeg && (file.type === 'image/gif' || !file.type.startsWith('image/') || file.size <= 2 * 1024 * 1024)) {
+		return file
+	}
 
 	let bitmap: ImageBitmap
 

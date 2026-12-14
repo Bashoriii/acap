@@ -19,7 +19,9 @@ export const POST: RequestHandler = async (event) => {
 	const { user } = await requireApiPermission(event, { media: ['create'] })
 	const file = (await event.request.formData().catch(() => undefined))?.get('file')
 
-	if (!(file instanceof File) || file.size === 0) error(400, m.media_no_file())
+	if (!(file instanceof File) || file.size === 0) {
+		error(400, m.media_no_file())
+	}
 
 	const media = await saveMedia(file, user.id)
 

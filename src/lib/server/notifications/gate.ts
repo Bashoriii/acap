@@ -4,7 +4,9 @@ import type * as Notifications from './index'
         from code outside the module. Loads the module only when this build ships it
         ( `MODULES.notifications` ); without it, notifying is a no-op and bundles nothing. */
 export async function notify<T extends Notifications.NotificationType>(notification: Parameters<typeof Notifications.notify<T>>[0]): Promise<void> {
-	if (MODULES.notifications) await (await import('./index')).notify(notification)
+	if (MODULES.notifications) {
+		await (await import('./index')).notify(notification)
+	}
 }
 
 // The bell's first page; null without the module.

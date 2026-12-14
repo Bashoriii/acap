@@ -46,7 +46,9 @@ export async function eachTenant(fn: () => Promise<number>): Promise<number> {
 	const tenants = await prisma.tenant.findMany({ where: { status: 'active' }, select: { id: true, slug: true, name: true, modulesOff: true } })
 	let total = 0
 
-	for (const tenant of tenants) total += await runWithTenant(tenant, fn)
+	for (const tenant of tenants) {
+		total += await runWithTenant(tenant, fn)
+	}
 
 	return total
 }
@@ -54,7 +56,9 @@ export async function eachTenant(fn: () => Promise<number>): Promise<number> {
 export async function currentTenant(): Promise<TenantRef> {
 	const resolve = scope.getStore()
 
-	if (!resolve) throw new Error('No tenant in scope. Requests get one from hooks.server.ts; elsewhere wrap the work in runWithTenant().')
+	if (!resolve) {
+		throw new Error('No tenant in scope. Requests get one from hooks.server.ts; elsewhere wrap the work in runWithTenant().')
+	}
 
 	return resolve()
 }
@@ -70,7 +74,9 @@ export const db = prisma.$extends({
 	query: {
 		$allModels: {
 			async $allOperations({ model, args, query }) {
-				if (model === 'Tenant') return query(args)
+				if (model === 'Tenant') {
+					return query(args)
+				}
 
 				const { id } = await currentTenant()
 				const [, result] = await prisma.$transaction([setTenant(prisma, id), query(args)])
@@ -97,8 +103,9 @@ export async function assertRlsRole(): Promise<void> {
 	const [role] = await prisma.$queryRaw<{ rolsuper: boolean; rolbypassrls: boolean }[]>`
 		SELECT rolsuper, rolbypassrls FROM pg_roles WHERE rolname = current_user`
 
-	if (!role || role.rolsuper || role.rolbypassrls)
+	if (!role || role.rolsuper || role.rolbypassrls) {
 		throw new Error(
 			'Unsafe database role: the app must connect as app_rls ( not a superuser, no BYPASSRLS ), or row-level security is off. Check DATABASE_URL.',
 		)
+	}
 }

@@ -22,7 +22,9 @@
 	// never fires in a non-compositing document ( headless, hidden tab ), leaving a palette
 	// that silently swallows typing. Same element, so it can't fight the library.
 	$effect(() => {
-		if (open) input?.focus()
+		if (open) {
+			input?.focus()
+		}
 	})
 </script>
 

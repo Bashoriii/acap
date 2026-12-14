@@ -81,7 +81,9 @@ export async function saveMailSettings(input: MailSettingsInput): Promise<void> 
 // Can this workspace send mail? Needs the module; then always in dev ( the outbox takes it ),
 // otherwise once a mail server is set up.
 export async function mailReady(): Promise<boolean> {
-	if (!MODULES.mail || !(await moduleActive('mail'))) return false
+	if (!MODULES.mail || !(await moduleActive('mail'))) {
+		return false
+	}
 
 	return dev || !!(await db.mailSetting.findFirst({ select: { id: true } }))
 }
@@ -103,7 +105,9 @@ export async function loadMailTemplate(key: MailTemplateKey): Promise<MailConten
 export async function saveMailTemplate(key: MailTemplateKey, input: MailTemplateInput): Promise<boolean> {
 	const ids = mediaIdsIn(input.body)
 
-	if (ids.length && (!MODULES.media || (await db.media.count({ where: { id: { in: ids }, kind: 'image' } })) !== ids.length)) return false
+	if (ids.length && (!MODULES.media || (await db.media.count({ where: { id: { in: ids }, kind: 'image' } })) !== ids.length)) {
+		return false
+	}
 
 	const locale = getLocale()
 	const { id: tenantId } = await currentTenant()
@@ -145,7 +149,9 @@ export async function sendMail({
 	template: MailTemplateKey
 	values?: Record<string, string>
 }): Promise<void> {
-	if (!MODULES.mail || !(await moduleActive('mail'))) throw new MailNotConfiguredError()
+	if (!MODULES.mail || !(await moduleActive('mail'))) {
+		throw new MailNotConfiguredError()
+	}
 
 	const [setting, content, tenant] = await Promise.all([
 		db.mailSetting.findFirst(),
@@ -158,10 +164,14 @@ export async function sendMail({
 		baseUrl: appUrl(),
 	})
 
-	if (dev) record({ workspace: tenant.name, to: to.email, ...mail, sent: !!setting })
+	if (dev) {
+		record({ workspace: tenant.name, to: to.email, ...mail, sent: !!setting })
+	}
 
 	if (!setting) {
-		if (dev) return
+		if (dev) {
+			return
+		}
 
 		throw new MailNotConfiguredError()
 	}
@@ -209,16 +219,18 @@ function isPrivate(address: string): boolean {
 			['169.254.0.0', 16],
 			['172.16.0.0', 12],
 			['192.168.0.0', 16],
-		] as const)
+		] as const) {
 			privateRanges.addSubnet(net, prefix, 'ipv4')
+		}
 
 		for (const [net, prefix] of [
 			['::', 128],
 			['::1', 128],
 			['fc00::', 7],
 			['fe80::', 10],
-		] as const)
+		] as const) {
 			privateRanges.addSubnet(net, prefix, 'ipv6')
+		}
 	}
 
 	return privateRanges.check(address, isIP(address) === 6 ? 'ipv6' : 'ipv4')
@@ -229,11 +241,15 @@ function isPrivate(address: string): boolean {
         The checked address is the one connected to: a second lookup could answer otherwise.
         Single tenancy trusts its admin ( a local relay is normal there ). */
 export async function connectableHost(host: string): Promise<string> {
-	if (tenancy() !== 'shared') return host
+	if (tenancy() !== 'shared') {
+		return host
+	}
 
 	const address = (await lookup(host)).address.replace(/^::ffff:/i, '')
 
-	if (isPrivate(address)) throw new Error(m.mail_host_private())
+	if (isPrivate(address)) {
+		throw new Error(m.mail_host_private())
+	}
 
 	return address
 }

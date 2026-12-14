@@ -9,7 +9,9 @@ export const GET: RequestHandler = async (event) => {
 
 	const article = await helpArticle(event.params.id)
 
-	if (!article) error(404, 'Not found')
+	if (!article) {
+		error(404, 'Not found')
+	}
 
 	return Response.json(article, { headers: { 'cache-control': 'private, max-age=300' } })
 }

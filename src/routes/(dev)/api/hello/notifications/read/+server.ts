@@ -4,7 +4,9 @@ import { mockNotifications } from '../../../../demo-data'
 import type { RequestHandler } from './$types'
 
 export const POST: RequestHandler = async ({ request }) => {
-	if (!dev) error(404)
+	if (!dev) {
+		error(404)
+	}
 
 	const { ids } = (await request.json().catch(() => ({}))) as { ids?: string[] }
 

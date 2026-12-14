@@ -118,7 +118,9 @@
 	const notifications = MODULES.notifications && data.notifications ? setNotifications(new NotificationStore(data.notifications)) : undefined
 
 	$effect(() => {
-		if (data.notifications) notifications?.hydrate(data.notifications)
+		if (data.notifications) {
+			notifications?.hydrate(data.notifications)
+		}
 	})
 
 	// <html> is never re-rendered: keep its appearance classes on the server's answer, which

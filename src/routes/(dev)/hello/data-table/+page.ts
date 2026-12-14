@@ -9,7 +9,9 @@ export const load: PageLoad = async ({ fetch, url }) => {
 	const params = toSearchParams(toPageQuery(fromUrlParams(url.searchParams)))
 	const response = await fetch(`/api/hello/customers?${params}&delay=0`)
 
-	if (!response.ok) error(response.status, 'Mock API failed')
+	if (!response.ok) {
+		error(response.status, 'Mock API failed')
+	}
 
 	return { customers: (await response.json()) as Paged<Customer, { mrr: number }> }
 }

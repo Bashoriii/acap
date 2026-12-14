@@ -194,7 +194,9 @@
 
 			spin += 0.0017
 
-			for (const orbit of orbits) orbit.node += orbit.speed
+			for (const orbit of orbits) {
+				orbit.node += orbit.speed
+			}
 		}
 
 		let frame = 0
@@ -206,7 +208,9 @@
 		const onResize = () => {
 			resize()
 
-			if (still) draw(0)
+			if (still) {
+				draw(0)
+			}
 		}
 
 		resize()
@@ -222,7 +226,9 @@
 		const observer = new IntersectionObserver(([entry]) => {
 			visible = entry.isIntersecting
 
-			if (visible && !frame) frame = requestAnimationFrame(loop)
+			if (visible && !frame) {
+				frame = requestAnimationFrame(loop)
+			}
 		})
 
 		observer.observe(canvas!)

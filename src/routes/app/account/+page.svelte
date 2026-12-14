@@ -22,7 +22,9 @@
 		// The layout shows the name too: reload it after a save.
 		invalidateAll: true,
 		onUpdated: ({ form: updated }) => {
-			if (updated.valid && updated.message) toast.success(updated.message)
+			if (updated.valid && updated.message) {
+				toast.success(updated.message)
+			}
 		},
 	})
 	const { form: values, errors, tainted, submitting, enhance } = form

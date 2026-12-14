@@ -55,11 +55,15 @@ export function attemptNavigation(to: string, { type = 'link', delta, willUnload
 		},
 	} as unknown as BeforeNavigate
 
-	for (const guard of guards) guard(navigation)
+	for (const guard of guards) {
+		guard(navigation)
+	}
 
 	return cancelled
 }
 
 export function resetNavigation(): void {
-	for (const spy of [goto, invalidate, refreshAll, preloadData, preloadCode]) spy.mockClear()
+	for (const spy of [goto, invalidate, refreshAll, preloadData, preloadCode]) {
+		spy.mockClear()
+	}
 }

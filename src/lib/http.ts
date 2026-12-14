@@ -64,12 +64,16 @@ export class HttpError<T = unknown> extends Error {
 	messageOr(fallback: string): string {
 		const message = (this.data as { message?: unknown } | null | undefined)?.message
 
-		if (typeof message === 'string' && message) return message
+		if (typeof message === 'string' && message) {
+			return message
+		}
 
 		if (Array.isArray(message)) {
 			const joined = message.filter((part) => typeof part === 'string').join(', ')
 
-			if (joined) return joined
+			if (joined) {
+				return joined
+			}
 		}
 
 		return fallback
@@ -87,7 +91,9 @@ export const isHttpError = (error: unknown): error is HttpError => error instanc
 
 // What to tell the user about a failed request: offline, the endpoint's message, or a fallback.
 export function errorMessage(error: unknown, fallback: string = m.http_failed()): string {
-	if (!isHttpError(error)) return fallback
+	if (!isHttpError(error)) {
+		return fallback
+	}
 
 	return error.unreachable ? m.http_unreachable() : error.messageOr(fallback)
 }
@@ -95,8 +101,13 @@ export function errorMessage(error: unknown, fallback: string = m.http_failed())
 function withParams(url: string, params: RequestOptions['params']): string {
 	const query = new URLSearchParams()
 
-	for (const [key, value] of Object.entries(params ?? {}))
-		for (const entry of Array.isArray(value) ? value : [value]) if (entry !== undefined && entry !== null) query.append(key, String(entry))
+	for (const [key, value] of Object.entries(params ?? {})) {
+		for (const entry of Array.isArray(value) ? value : [value]) {
+			if (entry !== undefined && entry !== null) {
+				query.append(key, String(entry))
+			}
+		}
+	}
 
 	const search = query.toString()
 
@@ -113,13 +124,19 @@ const isRawBody = (body: unknown): body is BodyInit =>
 	body instanceof ReadableStream
 
 async function parseBody(response: Response, parse: ParseAs): Promise<unknown> {
-	if (parse === 'none') return response
+	if (parse === 'none') {
+		return response
+	}
 
-	if (parse === 'blob') return response.blob()
+	if (parse === 'blob') {
+		return response.blob()
+	}
 
 	const text = await response.text()
 
-	if (parse === 'text' || !text) return parse === 'text' ? text : undefined
+	if (parse === 'text' || !text) {
+		return parse === 'text' ? text : undefined
+	}
 
 	try {
 		return JSON.parse(text)
@@ -132,7 +149,9 @@ async function parseBody(response: Response, parse: ParseAs): Promise<unknown> {
 const resolveUrl = (baseUrl: string | undefined, path: string) => (!baseUrl || /^[a-z][a-z0-9+.-]*:/i.test(path) ? path : `${baseUrl}${path}`)
 
 function resolveSignal(timeout: number, signal: AbortSignal | null | undefined): AbortSignal | undefined {
-	if (timeout <= 0) return signal ?? undefined
+	if (timeout <= 0) {
+		return signal ?? undefined
+	}
 
 	const timer = AbortSignal.timeout(timeout)
 
@@ -155,17 +174,23 @@ export function createHttp(defaults: HttpDefaults = {}): HttpClient {
 		const url = withParams(resolveUrl(defaults.baseUrl, path), params)
 		const merged = new Headers(defaults.headers)
 
-		for (const [key, value] of new Headers(headers)) merged.set(key, value)
+		for (const [key, value] of new Headers(headers)) {
+			merged.set(key, value)
+		}
 
 		// SvelteKit answers a thrown error() as JSON only when JSON is what's accepted.
-		if (!merged.has('Accept')) merged.set('Accept', 'application/json')
+		if (!merged.has('Accept')) {
+			merged.set('Accept', 'application/json')
+		}
 
 		const init: RequestInit = { method, headers: merged, signal: resolveSignal(timeout, signal), ...rest }
 
 		if (body !== undefined && body !== null) {
 			init.body = isRawBody(body) ? body : JSON.stringify(body)
 
-			if (!isRawBody(body) && !merged.has('Content-Type')) merged.set('Content-Type', 'application/json')
+			if (!isRawBody(body) && !merged.has('Content-Type')) {
+				merged.set('Content-Type', 'application/json')
+			}
 		}
 
 		let response: Response

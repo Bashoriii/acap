@@ -47,14 +47,18 @@
 			let started = false
 
 			const show = setTimeout(() => {
-				if (restart) value = 12
+				if (restart) {
+					value = 12
+				}
 
 				started = true
 				visible = true
 			}, delay)
 
 			const tick = setInterval(() => {
-				if (started) value += (CEILING - value) * 0.16
+				if (started) {
+					value += (CEILING - value) * 0.16
+				}
 			}, TICK)
 
 			return () => {
@@ -64,7 +68,9 @@
 		}
 
 		// The navigation beat the grace period: nothing was drawn.
-		if (untrack(() => !visible)) return
+		if (untrack(() => !visible)) {
+			return
+		}
 
 		// Land on 100%, fade, then unmount — timer-driven, not an outro, because outros
 		// don't tick in a hidden tab and the bar would never leave the DOM.

@@ -34,7 +34,9 @@ export const GET: RequestHandler = async (event) => {
 	const query = parsePageQuery(event.url.searchParams)
 	const format = exportFormat(event.url)
 
-	if (!format) return Response.json(await listUsers(query))
+	if (!format) {
+		return Response.json(await listUsers(query))
+	}
 
 	const filters = describeQuery(query, {
 		search: m.print_search(),
@@ -53,13 +55,18 @@ export const POST: RequestHandler = async (event) => {
 	const input = await readJson(event.request, newUserSchema)
 
 	// No password means an invite, which needs a way to send it.
-	if (!input.password && !(await mailReady())) error(400, m.validation_failed(), { errors: { password: [m.users_password_needed()] } })
+	if (!input.password && !(await mailReady())) {
+		error(400, m.validation_failed(), { errors: { password: [m.users_password_needed()] } })
+	}
 
 	await createUser(auth(), event.request.headers, input, user.name).catch((caught) => {
-		if (isAuthError(caught, 'USER_ALREADY_EXISTS_USE_ANOTHER_EMAIL') || isAuthError(caught, 'USER_ALREADY_EXISTS'))
+		if (isAuthError(caught, 'USER_ALREADY_EXISTS_USE_ANOTHER_EMAIL') || isAuthError(caught, 'USER_ALREADY_EXISTS')) {
 			error(409, m.validation_failed(), { errors: { email: [m.auth_email_taken()] } })
+		}
 
-		if (caught instanceof APIError) rethrowAuthError(caught)
+		if (caught instanceof APIError) {
+			rethrowAuthError(caught)
+		}
 
 		// The invite email didn't go ( createUser already took the account back out ).
 		log.error({ err: caught, scope: 'users' }, 'invite failed')

@@ -21,11 +21,12 @@ export const POST = async ({ request }) => {
 		return (typeof value === 'string' ? value : JSON.stringify(value)).slice(0, 300)
 	}
 
-	if (report)
+	if (report) {
 		log.warn(
 			{ scope: 'csp', directive: field('violated-directive'), blocked: field('blocked-uri'), page: field('document-uri') },
 			'content security policy blocked something',
 		)
+	}
 
 	return new Response(null, { status: 204 })
 }

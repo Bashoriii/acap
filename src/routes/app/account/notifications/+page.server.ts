@@ -17,7 +17,9 @@ export const actions: Actions = {
 		const { user } = await requireUser(event)
 		const form = await event.request.formData().catch(() => null)
 
-		if (!form) return fail(400)
+		if (!form) {
+			return fail(400)
+		}
 
 		const email = await mailReady()
 

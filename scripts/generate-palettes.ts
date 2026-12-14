@@ -62,7 +62,9 @@ async function registry(name: string): Promise<RegistryTheme> {
 	if (!cache.has(name)) {
 		const response = await fetch(`${REGISTRY}/${name}.json`)
 
-		if (!response.ok) throw new Error(`the registry has no colour '${name}' ( HTTP ${response.status} )`)
+		if (!response.ok) {
+			throw new Error(`the registry has no colour '${name}' ( HTTP ${response.status} )`)
+		}
 
 		cache.set(name, (await response.json()) as RegistryTheme)
 	}
@@ -73,12 +75,15 @@ async function registry(name: string): Promise<RegistryTheme> {
 function merged(base: Record<string, string>, accent: Record<string, string>): Record<string, string> {
 	const vars = { ...base, ...accent }
 
-	for (const key of DROPPED_KEYS) delete vars[key]
+	for (const key of DROPPED_KEYS) {
+		delete vars[key]
+	}
 
 	const unknown = Object.keys(vars).filter((key) => !COLOR_KEYS.has(key))
 
-	if (unknown.length > 0)
+	if (unknown.length > 0) {
 		throw new Error(`the registry ships keys outside the colour allow-list: ${unknown.join(', ')}. Decide each, then extend COLOR_KEYS or DROPPED_KEYS.`)
+	}
 
 	return vars
 }
@@ -96,8 +101,9 @@ for (const palette of PALETTES) {
 	const light = merged(base.cssVars.light, accent.cssVars.light)
 	const dark = merged(base.cssVars.dark, accent.cssVars.dark)
 
-	if (Object.keys(light).sort().join() !== Object.keys(dark).sort().join())
+	if (Object.keys(light).sort().join() !== Object.keys(dark).sort().join()) {
 		throw new Error(`palette '${palette.id}': its light and dark blocks define different variables`)
+	}
 
 	blocks.push(
 		`/* ${palette.id} — ${palette.base} ← ${palette.accent} */`,

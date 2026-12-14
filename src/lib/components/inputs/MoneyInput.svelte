@@ -44,7 +44,9 @@
 	let text = $state(value === null ? '' : shown.format(value))
 
 	$effect(() => {
-		if (!ref) return
+		if (!ref) {
+			return
+		}
 
 		const input = new MaskInput(ref, {
 			number: { locale, fraction, unsigned: (min ?? -1) >= 0 },

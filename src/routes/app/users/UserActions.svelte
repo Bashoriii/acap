@@ -25,7 +25,9 @@
 	const remove = () => mutate(path, { method: 'DELETE', success: m.users_deleted({ name }), refresh: false, onSuccess: onchange })
 
 	const setRole = (role: string) => {
-		if (role !== user.role) void change({ action: 'set-role', role: role as RoleName }, m.users_role_changed({ name, role: roleLabel(role) }))
+		if (role !== user.role) {
+			void change({ action: 'set-role', role: role as RoleName }, m.users_role_changed({ name, role: roleLabel(role) }))
+		}
 	}
 
 	// Ban and delete ask first, in one dialog. `confirming` outlives `open` so the text

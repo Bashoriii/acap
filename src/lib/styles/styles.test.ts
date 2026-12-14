@@ -17,7 +17,9 @@ describe('styles', () => {
 	})
 
 	it('each sheet is scoped to its own style class', () => {
-		for (const style of STYLES) expect(read(`lib/styles/style-${style}.css`).startsWith(`.style-${style} {`), style).toBe(true)
+		for (const style of STYLES) {
+			expect(read(`lib/styles/style-${style}.css`).startsWith(`.style-${style} {`), style).toBe(true)
+		}
 	})
 
 	it('every marker a component uses is styled by a sheet, or is one upstream leaves unstyled', () => {
@@ -55,8 +57,9 @@ describe('styles', () => {
 		const used = new Set<string>()
 
 		for (const folder of readdirSync('src/lib/components/ui')) {
-			for (const file of readdirSync(join('src/lib/components/ui', folder)))
-				(read(`lib/components/ui/${folder}/${file}`).match(/cn-[a-z0-9-]+/g) ?? []).forEach((marker) => used.add(marker))
+			for (const file of readdirSync(join('src/lib/components/ui', folder))) {
+				;(read(`lib/components/ui/${folder}/${file}`).match(/cn-[a-z0-9-]+/g) ?? []).forEach((marker) => used.add(marker))
+			}
 		}
 
 		expect([...used].filter((marker) => !styled.has(marker) && !structural.has(marker))).toEqual([])
@@ -82,6 +85,8 @@ describe('palettes', () => {
 	})
 
 	it('every radius sets --radius to its catalog value', () => {
-		for (const { id, value } of RADII) expect(css).toContain(`html.radius-${id} {\n\t--radius: ${value};\n}`)
+		for (const { id, value } of RADII) {
+			expect(css).toContain(`html.radius-${id} {\n\t--radius: ${value};\n}`)
+		}
 	})
 })

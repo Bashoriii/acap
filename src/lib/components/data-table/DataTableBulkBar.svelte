@@ -35,7 +35,9 @@
 	let pending = $state<Pending | null>(null)
 
 	async function execute(run: (rows: TData[]) => unknown, keepSelection?: boolean): Promise<void> {
-		if (busy || count === 0) return
+		if (busy || count === 0) {
+			return
+		}
 
 		busy = true
 
@@ -45,14 +47,18 @@
 		} finally {
 			busy = false
 
-			if (!keepSelection) table.resetRowSelection()
+			if (!keepSelection) {
+				table.resetRowSelection()
+			}
 
 			onsettled?.()
 		}
 	}
 
 	function dispatch(action: { confirm?: BulkConfirm; keepSelection?: boolean; run: (rows: TData[]) => unknown }): void {
-		if (busy || count === 0) return
+		if (busy || count === 0) {
+			return
+		}
 
 		if (action.confirm) {
 			pending = { confirm: action.confirm, keepSelection: action.keepSelection, run: action.run }
@@ -65,7 +71,9 @@
 	}
 
 	function proceed(): void {
-		if (!pending) return
+		if (!pending) {
+			return
+		}
 
 		const { run, keepSelection } = pending
 

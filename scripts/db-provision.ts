@@ -5,9 +5,13 @@ import pg from 'pg'
 const ownerUrl = process.env.DATABASE_OWNER_URL
 const password = process.env.APP_RLS_PASSWORD
 
-if (!ownerUrl || !password) throw new Error('Set DATABASE_OWNER_URL and APP_RLS_PASSWORD ( see .env.example ).')
+if (!ownerUrl || !password) {
+	throw new Error('Set DATABASE_OWNER_URL and APP_RLS_PASSWORD ( see .env.example ).')
+}
 
-if (password.length < 16) throw new Error('APP_RLS_PASSWORD must be at least 16 characters.')
+if (password.length < 16) {
+	throw new Error('APP_RLS_PASSWORD must be at least 16 characters.')
+}
 
 const client = new pg.Client({ connectionString: ownerUrl })
 

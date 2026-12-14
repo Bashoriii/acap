@@ -30,7 +30,9 @@
 	function take(list: FileList | null | undefined) {
 		const files = [...(list ?? [])]
 
-		if (files.length && !disabled) onfiles(multiple ? files : files.slice(0, 1))
+		if (files.length && !disabled) {
+			onfiles(multiple ? files : files.slice(0, 1))
+		}
 	}
 </script>
 

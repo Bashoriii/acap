@@ -25,8 +25,9 @@ describe('print page', () => {
 	})
 
 	it("refuses anything that isn't one of this app's lists", async () => {
-		for (const src of ['https://evil.test/api/x', '//evil.test/api/x', '/api/../app', '/api/auth/list-sessions', '/app/users', ''])
+		for (const src of ['https://evil.test/api/x', '//evil.test/api/x', '/api/../app', '/api/auth/list-sessions', '/app/users', '']) {
 			expect(((await run(src).result) as { status: number }).status, src).toBe(400)
+		}
 	})
 
 	it("passes on the endpoint's refusal", async () => {

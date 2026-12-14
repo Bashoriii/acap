@@ -45,7 +45,9 @@ export const actions: Actions = {
 			// Never send a password back to the browser.
 			form.data.newPassword = form.data.confirmPassword = ''
 
-			if (!owner) return message(form, m.auth_link_expired(), { status: 400 })
+			if (!owner) {
+				return message(form, m.auth_link_expired(), { status: 400 })
+			}
 
 			try {
 				// Also ends their other sessions and marks the email verified ( #lib/server/auth ).

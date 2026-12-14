@@ -47,7 +47,9 @@ export type ActiveCaptcha = CaptchaWidgetConfig & { secret: string; mode: 'adapt
 export async function storedCaptcha(): Promise<(ActiveCaptcha & { enabled: boolean }) | null> {
 	const row = await db.captchaSetting.findFirst()
 
-	if (!row?.siteKey || !row.secret || !isProvider(row.provider)) return null
+	if (!row?.siteKey || !row.secret || !isProvider(row.provider)) {
+		return null
+	}
 
 	try {
 		const secret = await symmetricDecrypt({ key: key(), data: row.secret })
@@ -70,7 +72,9 @@ export async function storedCaptcha(): Promise<(ActiveCaptcha & { enabled: boole
 /* ―― » The captcha in force for this workspace, or null: the module off, switched off, or
         incomplete. A half-set captcha is off rather than locking everyone out of sign-in. */
 export async function activeCaptcha(): Promise<ActiveCaptcha | null> {
-	if (!MODULES.captcha || !(await moduleActive('captcha'))) return null
+	if (!MODULES.captcha || !(await moduleActive('captcha'))) {
+		return null
+	}
 
 	const stored = await storedCaptcha()
 
@@ -90,9 +94,13 @@ const RECAPTCHA_MIN_SCORE = 0.5
 export async function verifyCaptcha(captcha: ActiveCaptcha, token: string, ip?: string | null): Promise<boolean> {
 	const body = new URLSearchParams({ secret: captcha.secret, response: token })
 
-	if (ip) body.set('remoteip', ip)
+	if (ip) {
+		body.set('remoteip', ip)
+	}
 
-	if (captcha.provider === 'hcaptcha') body.set('sitekey', captcha.siteKey)
+	if (captcha.provider === 'hcaptcha') {
+		body.set('sitekey', captcha.siteKey)
+	}
 
 	try {
 		const response = await fetch(VERIFY[captcha.provider], { method: 'POST', body, signal: AbortSignal.timeout(10_000) })
