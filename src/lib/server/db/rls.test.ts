@@ -110,4 +110,12 @@ describe('row-level security', () => {
 		await t.asOwner()
 		await expect(t.assertRlsRole()).rejects.toThrow(/Unsafe database role/)
 	})
+
+	it('refuses to run as a role that may rewrite the audit log, though it keeps to RLS', async () => {
+		await t.asOwner()
+		await t.prisma.$executeRawUnsafe('CREATE ROLE audit_rewriter IN ROLE pg_write_all_data')
+		await t.prisma.$executeRawUnsafe('SET ROLE audit_rewriter')
+
+		await expect(t.assertRlsRole()).rejects.toThrow(/Unsafe database role/)
+	})
 })
