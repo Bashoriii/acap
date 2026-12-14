@@ -654,8 +654,9 @@ more than a signed-in user call `requirePermission` themselves.
 
 - **Nav:** give a `NavItem` a `permission` and pass the nav through `filterNav( nav, … )` to
   hide it from users without it (the page still guards itself).
-- **Env:** `BETTER_AUTH_SECRET` (≥ 32 chars), `BETTER_AUTH_URL` (single tenancy; shared
-  derives it per request), `AUTH_SIGNUP`.
+- **Env:** `BETTER_AUTH_SECRET` (≥ 32 chars), `BETTER_AUTH_URL` (single tenancy, where emailed
+  links use it rather than the host a request claims; shared derives it per request from the
+  tenant's host), `AUTH_SIGNUP`.
 
 ### Sign-in protection (`/app/settings/security`)
 
