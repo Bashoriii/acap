@@ -1,6 +1,11 @@
 # ―― » The production image ( Dockerfile ), pushed to GitHub's registry as
-#      ghcr.io/<owner>/<repo>: :latest from main, :<tag> from a version tag ( v1.2.0 ), and
-#      :sha-<commit> from both. A server pulls it ( deploy/README.md ).
+#      ghcr.io/<owner>/<repo>: :latest from the default branch, :<tag> from a release tag, and
+#      :sha-<commit> from both. A server pulls it ( deploy/README.md ). Pull requests build it
+#      without pushing, so a broken Dockerfile shows before a release.
+#
+#      Release tags are release-v<version> ( release-v1.2.0 → :release-v1.2.0 ), never a bare
+#      v1.2.0: the long-lived branches are named v1.0.0 and v1.2.0, and a tag of the same name
+#      would win over the branch wherever git resolves the bare name.
 #
 #      Which client config it builds: the repository variable CLIENT ( Settings → Secrets and
 #      variables → Actions → Variables ), else default. One image per client? Add a matrix.
@@ -8,8 +13,10 @@ name: Image
 
 on:
   push:
-    branches: [ main ]
-    tags: [ 'v*' ]
+    # Every branch, as a branch filter can't name the default one: the job's `if` picks it.
+    branches: [ '**' ]
+    tags: [ 'release-v*' ]
+  pull_request:
   workflow_dispatch:
 
 permissions:
@@ -18,11 +25,15 @@ permissions:
 
 jobs:
   image:
+    # A push builds only the default branch or a release tag; pull requests and manual runs always.
+    if: ${{ github.event_name != 'push' || github.ref_type == 'tag' || github.ref_name == github.event.repository.default_branch }}
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v7
       - uses: docker/setup-buildx-action@v4
-      - uses: docker/login-action@v4
+      # Pull requests only build, and a fork's token couldn't push anyway.
+      - if: ${{ github.event_name != 'pull_request' }}
+        uses: docker/login-action@v4
         with:
           registry: ghcr.io
           username: ${{ github.actor }}
@@ -37,7 +48,7 @@ jobs:
             type=sha
       - uses: docker/build-push-action@v7
         with:
-          push: true
+          push: ${{ github.event_name != 'pull_request' }}
           tags: ${{ steps.meta.outputs.tags }}
           labels: ${{ steps.meta.outputs.labels }}
           build-args: CLIENT=${{ vars.CLIENT || 'default' }}
