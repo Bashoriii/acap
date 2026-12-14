@@ -53,7 +53,7 @@ Load these at the start of every task in this project, not only when one seems t
 - **Imports**: `#lib/…`, `#config/…` and `#theme` are package.json subpath imports ( SvelteKit 3
   has no `$lib` ); name the file, `.js` for a `.ts` one: `'#lib/server/db/index.js'`.
 - **Formatting is Oxfmt's**: don't hand-format; `bun run lint:fix` writes it ( settings in
-  `vite.config.ts` → `fmt` ). Comments explain why, in the `/* ―― » … */` banner for longer
+  `vite.config.ts` → `fmt` ), and the pre-commit hook ( `vp staged` ) fixes staged files too. Comments explain why, in the `/* ―― » … */` banner for longer
   notes. Match the surrounding code.
 - **Toolchain is Vite+** ( `vp`, the `vite-plus` package ): tests import from `vite-plus/test`.
   Vite, Vitest and vite-plus move together, never one alone: upgrade with
