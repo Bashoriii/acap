@@ -8,6 +8,12 @@
 	on_demand_tls {
 		ask http://app:3000/internal/tls-ask
 	}
+	# A request's Host must name the site its TLS connection was opened for, else a 421.
+	# Without this, a connection made to the domain could ask for any host and reach the app
+	# through the https:// block below, and the app would believe that host.
+	servers {
+		strict_sni_host on
+	}
 }
 
 (app) {
