@@ -3,8 +3,8 @@ import { listNotifications } from '#lib/server/notifications/index.js'
 import type { RequestHandler } from './$types'
 
 // GET — the caller's newest notifications and unread count ( ?limit=, at most 50 ).
-export const GET : RequestHandler = async( event ) => {
-	const { user } = await requireApiUser( event )
+export const GET: RequestHandler = async (event) => {
+	const { user } = await requireApiUser(event)
 
-	return Response.json( await listNotifications( user.id, Number( event.url.searchParams.get( 'limit' ) ) || 20 ) )
+	return Response.json(await listNotifications(user.id, Number(event.url.searchParams.get('limit')) || 20))
 }

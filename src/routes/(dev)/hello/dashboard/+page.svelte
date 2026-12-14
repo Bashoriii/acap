@@ -12,29 +12,29 @@
 
 	// The dashboard pieces on made-up figures. Reroll changes every number ( watch them roll );
 	// "Read failed" shows what a page says when the query behind a figure throws.
-	const roll = ( max : number ) => Math.round( Math.random() * max )
+	const roll = (max: number) => Math.round(Math.random() * max)
 
-	let seed = $state( 0 )
-	let failed = $state( false )
-	let month = $state( currentMonth() )
-	let stage = $state<string[]>( [] )
-	let tier = $state<string[]>( [] )
+	let seed = $state(0)
+	let failed = $state(false)
+	let month = $state(currentMonth())
+	let stage = $state<string[]>([])
+	let tier = $state<string[]>([])
 
-	const figures = $derived.by( () => {
+	const figures = $derived.by(() => {
 		void seed
 
 		return {
-			customers: 1200 + roll( 400 ),
-			revenue  : 48_000 + roll( 9_000 ),
-			churn    : 2 + roll( 6 ),
-			overdue  : roll( 30 ),
-			trial    : 80 + roll( 60 ),
-			active   : 600 + roll( 200 ),
-			paused   : 20 + roll( 40 ),
-			cancelled: 30 + roll( 40 ),
-			months   : lastMonths( 6, month ).map( ( window ) => ( { label: monthLabel( window, { month: 'short' } ), web: 100 + roll( 200 ), mobile: 60 + roll( 140 ) } ) )
+			customers: 1200 + roll(400),
+			revenue: 48_000 + roll(9_000),
+			churn: 2 + roll(6),
+			overdue: roll(30),
+			trial: 80 + roll(60),
+			active: 600 + roll(200),
+			paused: 20 + roll(40),
+			cancelled: 30 + roll(40),
+			months: lastMonths(6, month).map((window) => ({ label: monthLabel(window, { month: 'short' }), web: 100 + roll(200), mobile: 60 + roll(140) }))
 		}
-	} )
+	})
 </script>
 
 <svelte:head>
@@ -72,30 +72,57 @@
 
 <LifecycleRail
 	title={m.demo_dash_customers()}
-	stops={[ { key: 'trial', label: m.demo_dash_trial(), value: figures.trial, color: 'var(--chart-3)' }, { key: 'active', label: m.demo_dash_active(), value: figures.active, color: 'var(--chart-1)' } ]}
-	exits={[ { key: 'paused', label: m.demo_dash_paused(), value: figures.paused, color: 'var(--chart-4)' }, { key: 'cancelled', label: m.demo_dash_cancelled(), value: figures.cancelled, color: 'var(--destructive)' } ]}
+	stops={[
+		{ key: 'trial', label: m.demo_dash_trial(), value: figures.trial, color: 'var(--chart-3)' },
+		{ key: 'active', label: m.demo_dash_active(), value: figures.active, color: 'var(--chart-1)' }
+	]}
+	exits={[
+		{ key: 'paused', label: m.demo_dash_paused(), value: figures.paused, color: 'var(--chart-4)' },
+		{ key: 'cancelled', label: m.demo_dash_cancelled(), value: figures.cancelled, color: 'var(--destructive)' }
+	]}
 	active={stage}
-	onselect={( key ) => ( stage = key ? [ key ] : [] )}
+	onselect={(key) => (stage = key ? [key] : [])}
 	unavailable={failed}
 />
 
 <div class="grid gap-6 lg:grid-cols-2">
-	<TrendChart title={m.demo_dash_trend()} description={monthLabel( month )} series={[ { key: 'web', label: m.demo_ui_chart_web(), color: 'var(--chart-1)' }, { key: 'mobile', label: m.demo_ui_chart_mobile(), color: 'var(--chart-2)' } ]} data={figures.months} />
-	<TrendChart kind="area" title={m.demo_dash_trend()} description="kind=area" series={[ { key: 'web', label: m.demo_ui_chart_web(), color: 'var(--chart-1)' } ]} data={figures.months} />
+	<TrendChart
+		title={m.demo_dash_trend()}
+		description={monthLabel(month)}
+		series={[
+			{ key: 'web', label: m.demo_ui_chart_web(), color: 'var(--chart-1)' },
+			{ key: 'mobile', label: m.demo_ui_chart_mobile(), color: 'var(--chart-2)' }
+		]}
+		data={figures.months}
+	/>
+	<TrendChart
+		kind="area"
+		title={m.demo_dash_trend()}
+		description="kind=area"
+		series={[{ key: 'web', label: m.demo_ui_chart_web(), color: 'var(--chart-1)' }]}
+		data={figures.months}
+	/>
 </div>
 
 <div class="grid gap-6 lg:grid-cols-2">
 	<UnitGrid
 		title={m.demo_dash_plans()}
-		parts={[ { key: 'free', label: m.demo_dash_free(), value: figures.trial, color: 'var(--chart-2)' }, { key: 'pro', label: m.demo_dash_pro(), value: figures.active, color: 'var(--chart-1)', hint: m.demo_dash_pro_hint() } ]}
+		parts={[
+			{ key: 'free', label: m.demo_dash_free(), value: figures.trial, color: 'var(--chart-2)' },
+			{ key: 'pro', label: m.demo_dash_pro(), value: figures.active, color: 'var(--chart-1)', hint: m.demo_dash_pro_hint() }
+		]}
 		active={tier}
-		onselect={( key ) => ( tier = key ? [ key ] : [] )}
+		onselect={(key) => (tier = key ? [key] : [])}
 		unavailable={failed}
 	/>
 	<StatBreakdown
 		title={m.demo_dash_customers()}
 		totalHint={m.demo_dash_customers_hint()}
-		segments={[ { key: 'active', label: m.demo_dash_active(), value: figures.active, color: 'var(--chart-1)' }, { key: 'trial', label: m.demo_dash_trial(), value: figures.trial, color: 'var(--chart-3)' }, { key: 'cancelled', label: m.demo_dash_cancelled(), value: figures.cancelled, color: 'var(--destructive)' } ]}
+		segments={[
+			{ key: 'active', label: m.demo_dash_active(), value: figures.active, color: 'var(--chart-1)' },
+			{ key: 'trial', label: m.demo_dash_trial(), value: figures.trial, color: 'var(--chart-3)' },
+			{ key: 'cancelled', label: m.demo_dash_cancelled(), value: figures.cancelled, color: 'var(--destructive)' }
+		]}
 		rate={{ label: m.demo_dash_active(), of: 'active' }}
 		unavailable={failed}
 	/>

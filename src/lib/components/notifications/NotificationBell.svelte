@@ -19,60 +19,64 @@
 	        it owns the store's watch() while the shell is mounted — and a popover with the
 	        queue, mark-all-read, and the way to the inbox and the preferences. Clearing the
 	        last item while it's open earns the all-clear moment. */
-	let { store = getNotifications(), inbox = '/app/notifications', preferences = '/app/account/notifications' } : {
-		store ?       : NotificationStore
-		inbox ?       : string
-		preferences ? : string
+	let {
+		store = getNotifications(),
+		inbox = '/app/notifications',
+		preferences = '/app/account/notifications'
+	}: {
+		store?: NotificationStore
+		inbox?: string
+		preferences?: string
 	} = $props()
 
-	let open = $state( false )
+	let open = $state(false)
 	// The reward is for emptying the queue while looking at it, not for opening it empty.
-	let hadItems = $state( false )
+	let hadItems = $state(false)
 
 	// svelte-ignore state_referenced_locally
-	onMount( () => store.watch() )
+	onMount(() => store.watch())
 
-	const count = $derived( store.unread )
+	const count = $derived(store.unread)
 
 	// On open: fresh items, and the reward armed only if there is something to clear. Only
 	// `open` is tracked — re-arming on every queue change would cancel the reward.
-	$effect( () => {
-		if ( open ) {
-			untrack( () => {
+	$effect(() => {
+		if (open) {
+			untrack(() => {
 				hadItems = store.queue.length > 0
 				void store.refresh()
-			} )
+			})
 		}
-	} )
+	})
 
-	$effect( () => {
-		if ( store.queue.length > 0 )
-			hadItems = true
-	} )
+	$effect(() => {
+		if (store.queue.length > 0) hadItems = true
+	})
 
-	function go( href : string ) {
+	function go(href: string) {
 		open = false
-		void goto( href )
+		void goto(href)
 	}
 
-	async function openItem( item : NotificationItem ) {
+	async function openItem(item: NotificationItem) {
 		open = false
 
-		if ( !item.readAt )
-			await store.markRead( [ item.id ] )
+		if (!item.readAt) await store.markRead([item.id])
 
-		if ( item.href )
-			void goto( item.href )
+		if (item.href) void goto(item.href)
 	}
 </script>
 
 <Popover.Root bind:open>
 	<Popover.Trigger>
-		{#snippet child( { props } )}
-			<Button {...props} variant="ghost" size="icon" class="relative" aria-label={count ? m.notif_bell_unread( { count } ) : m.notif_title()}>
+		{#snippet child({ props })}
+			<Button {...props} variant="ghost" size="icon" class="relative" aria-label={count ? m.notif_bell_unread({ count }) : m.notif_title()}>
 				<BellIcon />
 				{#if count}
-					<span class="pointer-events-none absolute -top-0.5 -right-0.5 flex h-4 min-w-4 items-center justify-center rounded-full bg-primary px-1 text-[0.625rem] leading-none font-semibold text-primary-foreground ring-2 ring-background">{count > 99 ? '99+' : count}</span>
+					<span
+						class="pointer-events-none absolute -top-0.5 -right-0.5 flex h-4 min-w-4 items-center justify-center rounded-full bg-primary px-1 text-[0.625rem] leading-none font-semibold text-primary-foreground ring-2 ring-background"
+						>{count > 99 ? '99+' : count}</span
+					>
 				{/if}
 			</Button>
 		{/snippet}
@@ -82,7 +86,7 @@
 		<div class="flex items-center justify-between gap-2 border-b px-3 py-2.5">
 			<div class="flex items-center gap-2">
 				<span class="text-sm font-semibold">{m.notif_title()}</span>
-				{#if count}<span class="rounded-full bg-muted px-1.5 py-0.5 text-xs leading-none font-medium text-muted-foreground">{m.notif_new( { count } )}</span>{/if}
+				{#if count}<span class="rounded-full bg-muted px-1.5 py-0.5 text-xs leading-none font-medium text-muted-foreground">{m.notif_new({ count })}</span>{/if}
 			</div>
 			<Button variant="ghost" size="xs" class="text-muted-foreground" disabled={!count} onclick={() => store.markRead()}>
 				<CheckCheckIcon data-icon="inline-start" />{m.notif_mark_all()}
@@ -97,7 +101,7 @@
 			</div>
 		{:else if store.queue.length}
 			<ScrollArea class="*:data-[slot=scroll-area-viewport]:max-h-96">
-				<NotificationList compact items={store.queue} onopen={openItem} ondismiss={( item ) => store.markRead( [ item.id ] )} />
+				<NotificationList compact items={store.queue} onopen={openItem} ondismiss={(item) => store.markRead([item.id])} />
 			</ScrollArea>
 		{:else if hadItems}
 			<div in:fade={{ delay: 240, duration: 220 }}><AllClear compact /></div>
@@ -110,8 +114,15 @@
 		{/if}
 
 		<div class="flex items-center justify-between gap-2 border-t px-2 py-1.5">
-			<Button variant="ghost" size="xs" onclick={() => go( inbox )}>{m.notif_see_all()}</Button>
-			<Button variant="ghost" size="icon-xs" class="text-muted-foreground" title={m.notif_preferences()} aria-label={m.notif_preferences()} onclick={() => go( preferences )}><SettingsIcon /></Button>
+			<Button variant="ghost" size="xs" onclick={() => go(inbox)}>{m.notif_see_all()}</Button>
+			<Button
+				variant="ghost"
+				size="icon-xs"
+				class="text-muted-foreground"
+				title={m.notif_preferences()}
+				aria-label={m.notif_preferences()}
+				onclick={() => go(preferences)}><SettingsIcon /></Button
+			>
 		</div>
 	</Popover.Content>
 </Popover.Root>

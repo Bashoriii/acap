@@ -4,7 +4,7 @@
 	import ThemeToggle from '#lib/layout/ThemeToggle.svelte'
 	import type { Site } from '../contract'
 
-	let { site } : { site : Site } = $props()
+	let { site }: { site: Site } = $props()
 </script>
 
 <header class="sticky top-0 z-50 border-b bg-background/80 backdrop-blur">
@@ -14,7 +14,7 @@
 			{site.name}
 		</a>
 		<nav class="hidden items-center gap-5 text-sm text-muted-foreground md:flex">
-			{#each site.nav as link ( link.href )}
+			{#each site.nav as link (link.href)}
 				<a href={link.href} class="transition-colors hover:text-foreground">{link.label}</a>
 			{/each}
 		</nav>

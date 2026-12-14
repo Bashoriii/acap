@@ -14,22 +14,33 @@
 	let { data } = $props()
 
 	// svelte-ignore state_referenced_locally
-	const source = new TableSource<SignInRow>( { path: '/api/sign-ins', initial: data.entries } )
-	const muted = textCell( 'text-muted-foreground tabular-nums whitespace-nowrap' )
+	const source = new TableSource<SignInRow>({ path: '/api/sign-ins', initial: data.entries })
+	const muted = textCell('text-muted-foreground tabular-nums whitespace-nowrap')
 
-	const columns : ColumnDef<DataTableFeatures, SignInRow>[] = [
-		{ accessorKey: 'at', header: m.audit_when(), filterFn: dateRangeFilter, cell: ( { row } ) => muted( date( row.original.at ) ) },
+	const columns: ColumnDef<DataTableFeatures, SignInRow>[] = [
+		{ accessorKey: 'at', header: m.audit_when(), filterFn: dateRangeFilter, cell: ({ row }) => muted(date(row.original.at)) },
 		{ accessorKey: 'email', header: m.auth_email() },
-		{ accessorKey: 'outcome', header: m.signins_outcome(), filterFn: facetedFilter, cell: ( { row } ) => renderComponent( OutcomeBadge, { outcome: row.original.outcome } ) },
-		{ accessorKey: 'method', header: m.signins_method(), filterFn: facetedFilter, cell: ( { row } ) => methodLabel( row.original.method ) },
-		{ accessorKey: 'ip', header: m.audit_ip(), cell: ( { row } ) => muted( row.original.ip ?? '—' ) },
-		{ id: 'device', header: m.signins_device(), enableSorting: false, accessorFn: ( row ) => row.userAgent, cell: ( { row } ) => muted( deviceLabel( row.original.userAgent ) ) }
+		{
+			accessorKey: 'outcome',
+			header: m.signins_outcome(),
+			filterFn: facetedFilter,
+			cell: ({ row }) => renderComponent(OutcomeBadge, { outcome: row.original.outcome })
+		},
+		{ accessorKey: 'method', header: m.signins_method(), filterFn: facetedFilter, cell: ({ row }) => methodLabel(row.original.method) },
+		{ accessorKey: 'ip', header: m.audit_ip(), cell: ({ row }) => muted(row.original.ip ?? '—') },
+		{
+			id: 'device',
+			header: m.signins_device(),
+			enableSorting: false,
+			accessorFn: (row) => row.userAgent,
+			cell: ({ row }) => muted(deviceLabel(row.original.userAgent))
+		}
 	]
 
 	// Successes and refusals side by side, never stacked: a busy morning and a guessing attack
 	// must not draw the same picture ( billing-app's login trend ).
-	const day = new Intl.DateTimeFormat( getLocale(), { day: 'numeric', month: 'short', timeZone: 'UTC' } )
-	const trend = $derived( data.stats.daily.map( ( row ) => ( { label: day.format( new Date( `${ row.day }T00:00:00Z` ) ), success: row.success, failed: row.failed } ) ) )
+	const day = new Intl.DateTimeFormat(getLocale(), { day: 'numeric', month: 'short', timeZone: 'UTC' })
+	const trend = $derived(data.stats.daily.map((row) => ({ label: day.format(new Date(`${row.day}T00:00:00Z`)), success: row.success, failed: row.failed })))
 </script>
 
 <svelte:head>
@@ -53,7 +64,10 @@
 <TrendChart
 	title={m.signins_trend()}
 	description={m.signins_trend_desc()}
-	series={[ { key: 'success', label: m.signins_success(), color: 'var(--chart-1)' }, { key: 'failed', label: m.signins_refused_series(), color: 'var(--destructive)' } ]}
+	series={[
+		{ key: 'success', label: m.signins_success(), color: 'var(--chart-1)' },
+		{ key: 'failed', label: m.signins_refused_series(), color: 'var(--destructive)' }
+	]}
 	data={trend}
 	empty={m.signins_trend_empty()}
 />
@@ -63,8 +77,8 @@
 	{columns}
 	search={{ placeholder: m.signins_search() }}
 	filters={[
-		{ columnId: 'outcome', title: m.signins_outcome(), options: SIGN_IN_OUTCOMES.map( ( outcome ) => ( { value: outcome, label: outcomeLabel( outcome ) } ) ) },
-		{ columnId: 'method', title: m.signins_method(), options: SIGN_IN_METHODS.map( ( method ) => ( { value: method, label: methodLabel( method ) } ) ) }
+		{ columnId: 'outcome', title: m.signins_outcome(), options: SIGN_IN_OUTCOMES.map((outcome) => ({ value: outcome, label: outcomeLabel(outcome) })) },
+		{ columnId: 'method', title: m.signins_method(), options: SIGN_IN_METHODS.map((method) => ({ value: method, label: methodLabel(method) })) }
 	]}
 	dateRange={{ columnId: 'at' }}
 	exportTitle={m.signins_title()}

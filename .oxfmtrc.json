@@ -1,0 +1,26 @@
+{
+	"useTabs": true,
+	"singleQuote": true,
+	"semi": false,
+	"trailingComma": "none",
+	"arrowParens": "always",
+	"printWidth": 160,
+	"svelte": {},
+	"ignorePatterns": [
+		"src/lib/components/ui/**",
+		"src/lib/hooks/is-mobile.svelte.ts",
+		"src/lib/paraglide/**",
+		"src/lib/server/db/generated/**",
+		".claude/**",
+		".skills/**",
+		"graphify-out/**",
+		"**/*.md",
+		"**/*.json",
+		"**/*.jsonc",
+		"**/*.yml",
+		"**/*.yaml",
+		"**/*.css",
+		"**/*.html",
+		"**/*.toml"
+	]
+}

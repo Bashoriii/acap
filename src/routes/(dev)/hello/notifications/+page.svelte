@@ -7,16 +7,16 @@
 
 	// The bell and the queue against a mock inbox ( /api/hello/notifications, in memory ).
 	// The real ones live in /app's header and at /app/notifications.
-	const store = new NotificationStore( undefined, '/api/hello/notifications' )
+	const store = new NotificationStore(undefined, '/api/hello/notifications')
 
-	let replay = $state( 0 )
+	let replay = $state(0)
 
-	$effect( () => {
+	$effect(() => {
 		void store.refresh()
-	} )
+	})
 
 	async function reset() {
-		await fetch( '/api/hello/notifications?reset=1' )
+		await fetch('/api/hello/notifications?reset=1')
 		await store.refresh()
 	}
 </script>
@@ -42,7 +42,7 @@
 	<Card.Content>
 		<div class="overflow-hidden rounded-lg border">
 			{#if store.queue.length}
-				<NotificationList items={store.queue} onopen={( item ) => store.markRead( [ item.id ] )} ondismiss={( item ) => store.markRead( [ item.id ] )} />
+				<NotificationList items={store.queue} onopen={(item) => store.markRead([item.id])} ondismiss={(item) => store.markRead([item.id])} />
 			{:else}
 				<AllClear />
 			{/if}

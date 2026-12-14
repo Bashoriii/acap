@@ -22,40 +22,40 @@
 	let { data } = $props()
 
 	// ── Inputs and sections: plain values out of shaped fields.
-	let amount = $state<number | null>( 1250.5 )
-	let rupiah = $state<number | null>( null )
-	let phone = $state( '' )
+	let amount = $state<number | null>(1250.5)
+	let rupiah = $state<number | null>(null)
+	let phone = $state('')
 
 	// Field.Error takes [ { message } ]; superforms holds string[].
-	const shown = ( messages ?: string[] ) => messages?.map( ( message ) => ( { message } ) )
+	const shown = (messages?: string[]) => messages?.map((message) => ({ message }))
 
 	// ── API form: browser validation, PUT to a JSON endpoint that re-validates.
-	let failing = $state( false )
+	let failing = $state(false)
 
-	const profile = apiForm( profileSchema, {
-		id     : 'profile',
+	const profile = apiForm(profileSchema, {
+		id: 'profile',
 		initial: { name: 'Ada Lovelace', email: 'ada@example.test', website: '', seats: 3, plan: 'pro', bio: '', newsletter: true },
-		submit : ( values ) => http.put( `/api/hello/profile${ failing ? '?fail=1' : '' }`, values ),
+		submit: (values) => http.put(`/api/hello/profile${failing ? '?fail=1' : ''}`, values),
 		success: m.demo_forms_saved()
-	} )
+	})
 	const { form: values, errors, constraints, tainted, submitting, enhance } = profile
 
 	const planLabel = { free: 'Free', pro: 'Pro', team: 'Team' }
 
 	// Bypasses the browser's validation entirely, to show the endpoint enforces the schema.
-	let serverCheck = $state( '' )
+	let serverCheck = $state('')
 
 	async function sendInvalid() {
 		try {
-			await http.put( '/api/hello/profile', { name: '', email: 'not-an-email', seats: 0 } )
-		} catch ( caught ) {
-			serverCheck = JSON.stringify( isHttpError( caught ) ? caught.data : caught, null, 2 )
+			await http.put('/api/hello/profile', { name: '', email: 'not-an-email', seats: 0 })
+		} catch (caught) {
+			serverCheck = JSON.stringify(isHttpError(caught) ? caught.data : caught, null, 2)
 		}
 	}
 
 	// ── Form action: a real <form> post, enhanced; works with JavaScript off.
 	// svelte-ignore state_referenced_locally
-	const newsletter = superForm( data.newsletter, { validators: valibot( newsletterSchema ), resetForm: true } )
+	const newsletter = superForm(data.newsletter, { validators: valibot(newsletterSchema), resetForm: true })
 	const { form: nlValues, errors: nlErrors, message: nlMessage, submitting: nlSubmitting, enhance: nlEnhance } = newsletter
 </script>
 
@@ -80,47 +80,54 @@
 					<Field.Field data-invalid={$errors.name ? true : undefined}>
 						<Field.Label for="name">{m.demo_forms_name()}</Field.Label>
 						<Input id="name" name="name" bind:value={$values.name} aria-invalid={$errors.name ? true : undefined} {...$constraints.name} />
-						<Field.Error errors={shown( $errors.name )} />
+						<Field.Error errors={shown($errors.name)} />
 					</Field.Field>
 
 					<Field.Field data-invalid={$errors.email ? true : undefined}>
 						<Field.Label for="email">{m.demo_forms_email()}</Field.Label>
 						<Input id="email" name="email" type="email" bind:value={$values.email} aria-invalid={$errors.email ? true : undefined} {...$constraints.email} />
 						<Field.Description>{m.demo_forms_email_hint()}</Field.Description>
-						<Field.Error errors={shown( $errors.email )} />
+						<Field.Error errors={shown($errors.email)} />
 					</Field.Field>
 
 					<Field.Field data-invalid={$errors.website ? true : undefined}>
 						<Field.Label for="website">{m.demo_forms_website()}</Field.Label>
-						<Input id="website" name="website" type="url" placeholder="https://" bind:value={$values.website} aria-invalid={$errors.website ? true : undefined} />
-						<Field.Error errors={shown( $errors.website )} />
+						<Input
+							id="website"
+							name="website"
+							type="url"
+							placeholder="https://"
+							bind:value={$values.website}
+							aria-invalid={$errors.website ? true : undefined}
+						/>
+						<Field.Error errors={shown($errors.website)} />
 					</Field.Field>
 
 					<Field.Field data-invalid={$errors.seats ? true : undefined}>
 						<Field.Label for="seats">{m.demo_forms_seats()}</Field.Label>
 						<Input id="seats" name="seats" type="number" bind:value={$values.seats} aria-invalid={$errors.seats ? true : undefined} {...$constraints.seats} />
-						<Field.Error errors={shown( $errors.seats )} />
+						<Field.Error errors={shown($errors.seats)} />
 					</Field.Field>
 
 					<Field.Field data-invalid={$errors.plan ? true : undefined}>
 						<Field.Label for="plan">{m.demo_forms_plan()}</Field.Label>
-						<Select.Root type="single" name="plan" bind:value={() => $values.plan, ( value ) => ( $values.plan = value as Profile['plan'] )}>
-							<Select.Trigger id="plan" class="w-full">{planLabel[ $values.plan ]}</Select.Trigger>
+						<Select.Root type="single" name="plan" bind:value={() => $values.plan, (value) => ($values.plan = value as Profile['plan'])}>
+							<Select.Trigger id="plan" class="w-full">{planLabel[$values.plan]}</Select.Trigger>
 							<Select.Content>
-								{#each PLANS as plan ( plan )}
-									<Select.Item value={plan} label={planLabel[ plan ]}>{planLabel[ plan ]}</Select.Item>
+								{#each PLANS as plan (plan)}
+									<Select.Item value={plan} label={planLabel[plan]}>{planLabel[plan]}</Select.Item>
 								{/each}
 							</Select.Content>
 						</Select.Root>
-						<Field.Error errors={shown( $errors.plan )} />
+						<Field.Error errors={shown($errors.plan)} />
 					</Field.Field>
 				</div>
 
 				<Field.Field data-invalid={$errors.bio ? true : undefined}>
 					<Field.Label for="bio">{m.demo_forms_bio()}</Field.Label>
 					<Textarea id="bio" name="bio" rows={3} bind:value={$values.bio} aria-invalid={$errors.bio ? true : undefined} />
-					<Field.Description>{m.demo_forms_bio_hint( { count: $values.bio.length } )}</Field.Description>
-					<Field.Error errors={shown( $errors.bio )} />
+					<Field.Description>{m.demo_forms_bio_hint({ count: $values.bio.length })}</Field.Description>
+					<Field.Error errors={shown($errors.bio)} />
 				</Field.Field>
 
 				<Field.Field orientation="horizontal">
@@ -141,7 +148,7 @@
 		</Card.Footer>
 	</Card.Root>
 
-	<SaveBar show={profile.isTainted( $tainted )} saving={$submitting} saveType="submit" ondiscard={() => profile.reset()} />
+	<SaveBar show={profile.isTainted($tainted)} saving={$submitting} saveType="submit" ondiscard={() => profile.reset()} />
 </form>
 
 {#if serverCheck}
@@ -162,8 +169,15 @@
 		<form method="POST" action="?/subscribe" use:nlEnhance novalidate class="flex flex-wrap items-start gap-3">
 			<Field.Field data-invalid={$nlErrors.email ? true : undefined} class="min-w-64 flex-1">
 				<Field.Label for="newsletter-email" class="sr-only">{m.demo_forms_email()}</Field.Label>
-				<Input id="newsletter-email" name="email" type="email" placeholder="you@example.test" bind:value={$nlValues.email} aria-invalid={$nlErrors.email ? true : undefined} />
-				<Field.Error errors={shown( $nlErrors.email )} />
+				<Input
+					id="newsletter-email"
+					name="email"
+					type="email"
+					placeholder="you@example.test"
+					bind:value={$nlValues.email}
+					aria-invalid={$nlErrors.email ? true : undefined}
+				/>
+				<Field.Error errors={shown($nlErrors.email)} />
 			</Field.Field>
 			<Button type="submit" disabled={$nlSubmitting}>
 				{#if $nlSubmitting}
@@ -190,12 +204,12 @@
 				<Field.Field>
 					<Field.Label for="demo-amount">{m.demo_inputs_amount()}</Field.Label>
 					<MoneyInput id="demo-amount" bind:value={amount} min={0} name="amount" />
-					<Field.Description>value: <code>{JSON.stringify( amount )}</code></Field.Description>
+					<Field.Description>value: <code>{JSON.stringify(amount)}</code></Field.Description>
 				</Field.Field>
 				<Field.Field>
 					<Field.Label for="demo-rupiah">{m.demo_inputs_rupiah()}</Field.Label>
 					<MoneyInput id="demo-rupiah" bind:value={rupiah} currency="IDR" placeholder="0" />
-					<Field.Description>value: <code>{JSON.stringify( rupiah )}</code></Field.Description>
+					<Field.Description>value: <code>{JSON.stringify(rupiah)}</code></Field.Description>
 				</Field.Field>
 			</div>
 		</FormSection>
@@ -229,23 +243,23 @@
 		<!-- A dialog taller than the window: it scrolls inside the screen, its scrollbar shows,
 		     and the footer stays reachable over a fade ( src/lib/layout/scroll-fade.css ). -->
 		<Dialog.Root>
-			<Dialog.Trigger>{#snippet child( { props } )}<Button {...props} variant="outline" size="sm">{m.demo_inputs_tall()}</Button>{/snippet}</Dialog.Trigger>
+			<Dialog.Trigger>{#snippet child({ props })}<Button {...props} variant="outline" size="sm">{m.demo_inputs_tall()}</Button>{/snippet}</Dialog.Trigger>
 			<Dialog.Content>
 				<Dialog.Header>
 					<Dialog.Title>{m.demo_inputs_tall()}</Dialog.Title>
 					<Dialog.Description>{m.demo_inputs_tall_desc()}</Dialog.Description>
 				</Dialog.Header>
 				<div class="flex flex-col gap-4">
-					{#each Array.from( { length: 14 }, ( _, index ) => index + 1 ) as n ( n )}
+					{#each Array.from({ length: 14 }, (_, index) => index + 1) as n (n)}
 						<Field.Field>
-							<Field.Label for="demo-tall-{n}">{m.demo_inputs_field( { n } )}</Field.Label>
+							<Field.Label for="demo-tall-{n}">{m.demo_inputs_field({ n })}</Field.Label>
 							<Input id="demo-tall-{n}" />
 						</Field.Field>
 					{/each}
 				</div>
 				<Dialog.Footer>
-					<Dialog.Close>{#snippet child( { props } )}<Button {...props} variant="outline">{m.table_cancel()}</Button>{/snippet}</Dialog.Close>
-					<Dialog.Close>{#snippet child( { props } )}<Button {...props}>{m.demo_inputs_save()}</Button>{/snippet}</Dialog.Close>
+					<Dialog.Close>{#snippet child({ props })}<Button {...props} variant="outline">{m.table_cancel()}</Button>{/snippet}</Dialog.Close>
+					<Dialog.Close>{#snippet child({ props })}<Button {...props}>{m.demo_inputs_save()}</Button>{/snippet}</Dialog.Close>
 				</Dialog.Footer>
 			</Dialog.Content>
 		</Dialog.Root>

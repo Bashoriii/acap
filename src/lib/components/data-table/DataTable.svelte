@@ -64,76 +64,76 @@
 		columns,
 		getRowId,
 		pageSize = PAGE_SIZE_DEFAULT,
-		pageSizeOptions = [ 10, 20, 30, 50 ],
+		pageSizeOptions = [10, 20, 30, 50],
 		initialColumnVisibility = {},
 		visibilityKey,
 		search,
 		filters = [],
 		dateRange,
 		segments = [],
-		segment = $bindable( '' ),
+		segment = $bindable(''),
 		instance = $bindable(),
 		enableSelection = false,
 		bulkActions = [],
 		exportTitle,
-		exportFormats = [ 'csv', 'xlsx', 'pdf' ],
+		exportFormats = ['csv', 'xlsx', 'pdf'],
 		emptyMessage = m.table_empty(),
 		toolbarActions,
 		onQuery,
 		rowCount,
 		loading,
 		syncUrl = false
-	} : {
-		source ?                  : TableSource<TData, TStats>
-		data ?                    : TData[]
-		columns                   : ColumnDef<DataTableFeatures, TData>[]
+	}: {
+		source?: TableSource<TData, TStats>
+		data?: TData[]
+		columns: ColumnDef<DataTableFeatures, TData>[]
 		// Stable row identity; defaults to `row.id`, then the index.
-		getRowId ?                : ( row : TData, index : number ) => string
-		pageSize ?                : number
-		pageSizeOptions ?         : number[]
-		initialColumnVisibility ? : ColumnVisibilityState
+		getRowId?: (row: TData, index: number) => string
+		pageSize?: number
+		pageSizeOptions?: number[]
+		initialColumnVisibility?: ColumnVisibilityState
 		// localStorage key for column choices; defaults to the route, null disables.
-		visibilityKey ?           : string | null
-		search ?                  : SearchConfig
-		filters ?                 : FacetedFilterConfig[]
-		dateRange ?               : DateRangeConfig
-		segments ?                : SegmentOption[]
-		segment ?                 : string
+		visibilityKey?: string | null
+		search?: SearchConfig
+		filters?: FacetedFilterConfig[]
+		dateRange?: DateRangeConfig
+		segments?: SegmentOption[]
+		segment?: string
 		// The TanStack table, for controls outside the toolbar ( e.g. a chart that filters ).
-		instance ?                : TableType<DataTableFeatures, TData>
-		enableSelection ?         : boolean
-		bulkActions ?             : BulkAction<TData>[]
+		instance?: TableType<DataTableFeatures, TData>
+		enableSelection?: boolean
+		bulkActions?: BulkAction<TData>[]
 		// Shows the Export menu ( server mode ): every row matching the current query.
-		exportTitle ?             : string
-		exportFormats ?           : ExportFormat[]
-		emptyMessage ?            : string
+		exportTitle?: string
+		exportFormats?: ExportFormat[]
+		emptyMessage?: string
 		// Extra toolbar buttons ( e.g. "New customer" ).
-		toolbarActions ?          : Snippet
+		toolbarActions?: Snippet
 		// Server mode without a TableSource: receive the query yourself.
-		onQuery ?                 : ( query : TableQuery ) => void
-		rowCount ?                : number
-		loading ?                 : boolean
+		onQuery?: (query: TableQuery) => void
+		rowCount?: number
+		loading?: boolean
 		// Read and write the query in the URL ( see `fromUrlParams` ). The page's load must read
 		// it too, so the server render matches. One synced table per page.
-		syncUrl ?                 : boolean
+		syncUrl?: boolean
 	} = $props()
 
 	const id = $props.id()
 
 	// These seed state the table then owns, so only the initial props are read.
 	// svelte-ignore state_referenced_locally
-	let pagination = $state<PaginationState>( { pageIndex: 0, pageSize } )
-	let sorting = $state<SortingState>( [] )
-	let columnFilters = $state<ColumnFiltersState>( [] )
-	let rowSelection = $state<RowSelectionState>( {} )
+	let pagination = $state<PaginationState>({ pageIndex: 0, pageSize })
+	let sorting = $state<SortingState>([])
+	let columnFilters = $state<ColumnFiltersState>([])
+	let rowSelection = $state<RowSelectionState>({})
 	// svelte-ignore state_referenced_locally
-	let columnVisibility = $state<ColumnVisibilityState>( initialColumnVisibility )
-	let searchValue = $state( '' )
-	let searchColumn = $state( 'all' )
+	let columnVisibility = $state<ColumnVisibilityState>(initialColumnVisibility)
+	let searchValue = $state('')
+	let searchColumn = $state('all')
 
 	// One object, so changing only the scope still re-filters: TanStack memoises the
 	// filtered rows on the global filter's identity.
-	const globalFilter = $derived( { value: searchValue, column: searchColumn } )
+	const globalFilter = $derived({ value: searchValue, column: searchColumn })
 
 	// How the table was wired, not something that changes mid-life.
 	// svelte-ignore state_referenced_locally
@@ -142,85 +142,79 @@
 	const report = onQuery ?? source?.apply
 
 	// Cancel a pending keystroke / in-flight page / address-bar write when the table goes away.
-	$effect( () => () => {
+	$effect(() => () => {
 		source?.destroy()
 		writeUrlSoon.cancel()
-	} )
+	})
 
-	const rows = $derived( data ?? source?.rows ?? [] )
-	const total = $derived( rowCount ?? source?.total ?? 0 )
-	const busy = $derived( loading ?? source?.loading ?? false )
-	const failed = $derived( source?.error ?? '' )
+	const rows = $derived(data ?? source?.rows ?? [])
+	const total = $derived(rowCount ?? source?.total ?? 0)
+	const busy = $derived(loading ?? source?.loading ?? false)
+	const failed = $derived(source?.error ?? '')
 
-	function defaultRowId( row : TData, index : number ) : string {
-		const rowId = ( row as { id ?: unknown } )?.id
+	function defaultRowId(row: TData, index: number): string {
+		const rowId = (row as { id?: unknown })?.id
 
-		return rowId === undefined || rowId === null ? String( index ) : String( rowId )
+		return rowId === undefined || rowId === null ? String(index) : String(rowId)
 	}
 
-	function currentQuery( immediate : boolean ) : TableQuery {
-		const facets : Record<string, string[]> = {}
-		let startDate : string | undefined
-		let endDate : string | undefined
+	function currentQuery(immediate: boolean): TableQuery {
+		const facets: Record<string, string[]> = {}
+		let startDate: string | undefined
+		let endDate: string | undefined
 
-		for ( const filter of columnFilters ) {
-			if ( !Array.isArray( filter.value ) || filter.value.length === 0 )
-				continue
+		for (const filter of columnFilters) {
+			if (!Array.isArray(filter.value) || filter.value.length === 0) continue
 
 			// The date filter is a [ from, to ] pair on a column; it travels as its own params.
-			if ( dateRange && filter.id === dateRange.columnId ) {
-				[ startDate, endDate ] = filter.value.map( String )
+			if (dateRange && filter.id === dateRange.columnId) {
+				;[startDate, endDate] = filter.value.map(String)
 
 				continue
 			}
 
-			facets[ filter.id ] = filter.value.map( String )
+			facets[filter.id] = filter.value.map(String)
 		}
 
 		return {
 			pageIndex: pagination.pageIndex,
-			pageSize : pagination.pageSize,
-			search   : searchValue,
-			searchBy : searchColumn,
-			sort     : sorting[ 0 ]?.id,
-			dir      : sorting[ 0 ] ? ( sorting[ 0 ].desc ? 'desc' : 'asc' ) : undefined,
-			filters  : facets,
+			pageSize: pagination.pageSize,
+			search: searchValue,
+			searchBy: searchColumn,
+			sort: sorting[0]?.id,
+			dir: sorting[0] ? (sorting[0].desc ? 'desc' : 'asc') : undefined,
+			filters: facets,
 			startDate,
 			endDate,
 			immediate
 		}
 	}
 
-	function emitQuery( immediate : boolean ) : void {
-		if ( !report && !syncUrl )
-			return
+	function emitQuery(immediate: boolean): void {
+		if (!report && !syncUrl) return
 
-		const query = currentQuery( immediate )
+		const query = currentQuery(immediate)
 
-		if ( syncUrl ) {
+		if (syncUrl) {
 			writeUrlSoon.cancel()
 
-			if ( immediate )
-				writeUrl( query )
-			else
-				writeUrlSoon( query )
+			if (immediate) writeUrl(query)
+			else writeUrlSoon(query)
 		}
 
-		if ( !report )
-			return
+		if (!report) return
 
 		// New query, new rows: a selection made on the old page would act on rows not shown.
 		rowSelection = {}
-		report( query )
+		report(query)
 	}
 
 	// Narrowing returns to page 1 — page 4 of a one-page result would read as "no results".
-	function firstPage() : void {
-		if ( pagination.pageIndex !== 0 )
-			pagination = { ...pagination, pageIndex: 0 }
+	function firstPage(): void {
+		if (pagination.pageIndex !== 0) pagination = { ...pagination, pageIndex: 0 }
 	}
 
-	const table = createTable( {
+	const table = createTable({
 		features,
 		get columns() {
 			return columns
@@ -248,58 +242,60 @@
 				return globalFilter
 			}
 		},
-		getRowId          : ( row, index ) => ( getRowId ?? defaultRowId )( row, index ),
+		getRowId: (row, index) => (getRowId ?? defaultRowId)(row, index),
 		enableRowSelection: () => enableSelection,
 		autoResetPageIndex: false,
-		manualPagination  : serverMode,
-		manualSorting     : serverMode,
-		manualFiltering   : serverMode,
+		manualPagination: serverMode,
+		manualSorting: serverMode,
+		manualFiltering: serverMode,
 		get rowCount() {
 			return serverMode ? total : undefined
 		},
 		// In-memory search: 'all' = the picker's columns ( or every column ), else just one.
-		globalFilterFn: ( row, columnId, filter : { value : string, column : string } ) => {
+		globalFilterFn: (row, columnId, filter: { value: string; column: string }) => {
 			const query = filter.value.trim().toLowerCase()
 
-			if ( !query )
-				return true
+			if (!query) return true
 
-			const inScope = filter.column === 'all'
-				? search?.columns?.some( ( option ) => option.value === columnId ) ?? true
-				: columnId === filter.column
+			const inScope = filter.column === 'all' ? (search?.columns?.some((option) => option.value === columnId) ?? true) : columnId === filter.column
 
-			return inScope && String( row.getValue( columnId ) ?? '' ).toLowerCase().includes( query )
+			return (
+				inScope &&
+				String(row.getValue(columnId) ?? '')
+					.toLowerCase()
+					.includes(query)
+			)
 		},
-		onPaginationChange: ( updater ) => {
-			const next = typeof updater === 'function' ? updater( pagination ) : updater
+		onPaginationChange: (updater) => {
+			const next = typeof updater === 'function' ? updater(pagination) : updater
 
 			// A new page size re-slices from the top; staying on page 4 would skip rows.
 			pagination = next.pageSize === pagination.pageSize ? next : { ...next, pageIndex: 0 }
-			emitQuery( true )
+			emitQuery(true)
 		},
-		onSortingChange: ( updater ) => {
-			sorting = typeof updater === 'function' ? updater( sorting ) : updater
+		onSortingChange: (updater) => {
+			sorting = typeof updater === 'function' ? updater(sorting) : updater
 			firstPage()
-			emitQuery( true )
+			emitQuery(true)
 		},
-		onColumnFiltersChange: ( updater ) => {
-			columnFilters = typeof updater === 'function' ? updater( columnFilters ) : updater
+		onColumnFiltersChange: (updater) => {
+			columnFilters = typeof updater === 'function' ? updater(columnFilters) : updater
 			firstPage()
-			emitQuery( true )
+			emitQuery(true)
 		},
-		onColumnVisibilityChange: ( updater ) => {
-			columnVisibility = typeof updater === 'function' ? updater( columnVisibility ) : updater
+		onColumnVisibilityChange: (updater) => {
+			columnVisibility = typeof updater === 'function' ? updater(columnVisibility) : updater
 		},
-		onRowSelectionChange: ( updater ) => {
-			rowSelection = typeof updater === 'function' ? updater( rowSelection ) : updater
+		onRowSelectionChange: (updater) => {
+			rowSelection = typeof updater === 'function' ? updater(rowSelection) : updater
 		},
-		onGlobalFilterChange: ( updater ) => {
-			const next = typeof updater === 'function' ? updater( globalFilter ) : updater
+		onGlobalFilterChange: (updater) => {
+			const next = typeof updater === 'function' ? updater(globalFilter) : updater
 
 			searchValue = next?.value ?? ''
 			searchColumn = next?.column ?? 'all'
 		}
-	} )
+	})
 
 	// Read by the parent through bind:instance.
 	instance = table
@@ -307,165 +303,164 @@
 	/* ―― » URL state ( `syncUrl` ). Only what this table shows is taken from the address: its
 	        filter columns, its search scopes, a sortable column. Other params ( another
 	        component's, a campaign tag ) are left as they are. */
-	const facetIds = $derived( filters.map( ( filter ) => filter.columnId ) )
+	const facetIds = $derived(filters.map((filter) => filter.columnId))
 	// What this table last put in the address bar, to tell its own writes from a navigation.
 	// svelte-ignore state_referenced_locally
 	let written = page.url.search
 
-	function adopt( query : TableQuery ) : void {
-		const sortable = query.sort && table.getAllFlatColumns().find( ( column ) => column.id === query.sort )?.getCanSort()
-		const scoped = query.searchBy === 'all' || search?.columns?.some( ( option ) => option.value === query.searchBy )
+	function adopt(query: TableQuery): void {
+		const sortable =
+			query.sort &&
+			table
+				.getAllFlatColumns()
+				.find((column) => column.id === query.sort)
+				?.getCanSort()
+		const scoped = query.searchBy === 'all' || search?.columns?.some((option) => option.value === query.searchBy)
 
 		pagination = { pageIndex: query.pageIndex, pageSize: query.pageSize }
-		sorting = sortable ? [ { id: query.sort!, desc: query.dir === 'desc' } ] : []
+		sorting = sortable ? [{ id: query.sort!, desc: query.dir === 'desc' }] : []
 		searchValue = query.search
 		searchColumn = scoped ? query.searchBy : 'all'
 		columnFilters = [
-			...Object.entries( query.filters ).filter( ( [ id, values ] ) => facetIds.includes( id ) && values.length ).map( ( [ id, value ] ) => ( { id, value } ) ),
-			...( dateRange && query.startDate && query.endDate ? [ { id: dateRange.columnId, value: [ query.startDate, query.endDate ] } ] : [] )
+			...Object.entries(query.filters)
+				.filter(([id, values]) => facetIds.includes(id) && values.length)
+				.map(([id, value]) => ({ id, value })),
+			...(dateRange && query.startDate && query.endDate ? [{ id: dateRange.columnId, value: [query.startDate, query.endDate] }] : [])
 		]
 	}
 
-	function writeUrl( query : TableQuery ) : void {
-		const params = new URLSearchParams( location.search )
+	function writeUrl(query: TableQuery): void {
+		const params = new URLSearchParams(location.search)
 
-		for ( const key of [ ...URL_KEYS, ...facetIds ] )
-			params.delete( key )
+		for (const key of [...URL_KEYS, ...facetIds]) params.delete(key)
 
-		for ( const [ key, value ] of toUrlParams( query, { pageSize } ) )
-			params.append( key, value )
+		for (const [key, value] of toUrlParams(query, { pageSize })) params.append(key, value)
 
-		written = String( params ) ? `?${ params }` : ''
+		written = String(params) ? `?${params}` : ''
 
-		if ( written !== location.search )
-			void goto( `${ location.pathname }${ written }${ location.hash }`, { shallow: true, replace: true, state: page.state } )
+		if (written !== location.search) void goto(`${location.pathname}${written}${location.hash}`, { shallow: true, replace: true, state: page.state })
 	}
 
 	// Typing rewrites the address once per pause, like the source's request.
-	const writeUrlSoon = debounce( 300, writeUrl )
+	const writeUrlSoon = debounce(300, writeUrl)
 
 	// How the table was wired, read once like `serverMode`.
 	// svelte-ignore state_referenced_locally
-	if ( syncUrl ) {
+	if (syncUrl) {
 		// svelte-ignore state_referenced_locally
-		adopt( fromUrlParams( page.url.searchParams, { pageSize } ) )
+		adopt(fromUrlParams(page.url.searchParams, { pageSize }))
 		// The load read the same address, so the first page already matches: no request.
 		// svelte-ignore state_referenced_locally
-		source?.seed( currentQuery( true ) )
+		source?.seed(currentQuery(true))
 	}
 
 	// A link to this page with another query ( the nav's bare /app/users ) keeps the table
 	// mounted: take the new address. The table's own writes come through here too, as shallow
 	// navigations, and are told apart by `written`.
-	afterNavigate( ( { type, to } ) => {
-		if ( !syncUrl || type === 'enter' || !to || to.url.search === written )
-			return
+	afterNavigate(({ type, to }) => {
+		if (!syncUrl || type === 'enter' || !to || to.url.search === written) return
 
 		written = to.url.search
-		adopt( fromUrlParams( to.url.searchParams, { pageSize } ) )
+		adopt(fromUrlParams(to.url.searchParams, { pageSize }))
 		rowSelection = {}
-		report?.( currentQuery( true ) )
-	} )
+		report?.(currentQuery(true))
+	})
 
-	function setSearch( value : string ) : void {
+	function setSearch(value: string): void {
 		searchValue = value
 		firstPage()
 		// Typing: the source debounces it, so a word is one request, not five.
-		emitQuery( false )
+		emitQuery(false)
 	}
 
-	function setSearchColumn( column : string ) : void {
+	function setSearchColumn(column: string): void {
 		searchColumn = column
 		firstPage()
-		emitQuery( true )
+		emitQuery(true)
 	}
 
-	function resetFilters() : void {
+	function resetFilters(): void {
 		// Assigned directly ( not resetColumnFilters + reset search ) so it is ONE query.
 		columnFilters = []
 		searchValue = ''
 		searchColumn = 'all'
 		firstPage()
-		emitQuery( true )
+		emitQuery(true)
 	}
 
 	// ―― » Column choices survive reloads, per route ( or per `visibilityKey` ).
-	const storageKey = $derived( visibilityKey === null ? null : `table-visibility:${ visibilityKey ?? page.url.pathname }` )
-	let visibilityLoaded = $state( false )
+	const storageKey = $derived(visibilityKey === null ? null : `table-visibility:${visibilityKey ?? page.url.pathname}`)
+	let visibilityLoaded = $state(false)
 
-	$effect( () => {
+	$effect(() => {
 		const key = storageKey
 
-		if ( !browser || key === null || visibilityLoaded )
-			return
+		if (!browser || key === null || visibilityLoaded) return
 
 		try {
-			const saved = localStorage.getItem( key )
+			const saved = localStorage.getItem(key)
 
-			if ( saved )
-				columnVisibility = JSON.parse( saved ) as ColumnVisibilityState
+			if (saved) columnVisibility = JSON.parse(saved) as ColumnVisibilityState
 		} catch {
 			// Corrupt or blocked storage: keep the configured default.
 		}
 
 		visibilityLoaded = true
-	} )
+	})
 
-	$effect( () => {
+	$effect(() => {
 		const key = storageKey
-		const value = JSON.stringify( columnVisibility )
+		const value = JSON.stringify(columnVisibility)
 
-		if ( browser && key !== null && visibilityLoaded ) {
+		if (browser && key !== null && visibilityLoaded) {
 			try {
-				localStorage.setItem( key, value )
+				localStorage.setItem(key, value)
 			} catch {
 				// Storage full or blocked: the choice just won't persist.
 			}
 		}
-	} )
+	})
 
 	// Back to page 1 when the active segment swaps the rows ( not on mount ). Untracked:
 	// setPageIndex re-enters onPaginationChange, which reads and writes `pagination`.
-	let lastSegment : string | null = null
+	let lastSegment: string | null = null
 
-	$effect( () => {
+	$effect(() => {
 		const current = segment
 
-		untrack( () => {
-			if ( lastSegment !== null && lastSegment !== current )
-				table.setPageIndex( 0 )
+		untrack(() => {
+			if (lastSegment !== null && lastSegment !== current) table.setPageIndex(0)
 
 			lastSegment = current
-		} )
-	} )
+		})
+	})
 
-	const filteredCount = $derived( serverMode ? total : table.getFilteredRowModel().rows.length )
-	const pageCount = $derived( Math.max( 1, table.getPageCount() ) )
+	const filteredCount = $derived(serverMode ? total : table.getFilteredRowModel().rows.length)
+	const pageCount = $derived(Math.max(1, table.getPageCount()))
 
 	// In memory, data that shrinks under the table must not strand it past the last page.
 	// ( Server mode: the page IS the query, and `total` is briefly stale mid-request. )
-	$effect( () => {
+	$effect(() => {
 		const last = pageCount - 1
 
-		if ( !serverMode )
-			untrack( () => {
-				if ( pagination.pageIndex > last )
-					pagination = { ...pagination, pageIndex: last }
-			} )
-	} )
+		if (!serverMode)
+			untrack(() => {
+				if (pagination.pageIndex > last) pagination = { ...pagination, pageIndex: last }
+			})
+	})
 
-	const isFiltered = $derived( columnFilters.length > 0 || searchValue.length > 0 )
+	const isFiltered = $derived(columnFilters.length > 0 || searchValue.length > 0)
 	// Only data columns can be hidden from the menu; action / select columns stay put.
-	const hideable = $derived( table.getAllColumns().filter( ( column ) => column.getCanHide() && column.accessorFn !== undefined ) )
-	const hasToolbar = $derived( !!( search || filters.length || dateRange || exportTitle || toolbarActions || segments.length || hideable.length ) )
+	const hideable = $derived(table.getAllColumns().filter((column) => column.getCanHide() && column.accessorFn !== undefined))
+	const hasToolbar = $derived(!!(search || filters.length || dateRange || exportTitle || toolbarActions || segments.length || hideable.length))
 
-	function columnLabel( column : Column<DataTableFeatures, TData, unknown> ) : string {
+	function columnLabel(column: Column<DataTableFeatures, TData, unknown>): string {
 		const { meta, header } = column.columnDef
 
-		return meta?.title ?? ( typeof header === 'string' && header ? header : column.id )
+		return meta?.title ?? (typeof header === 'string' && header ? header : column.id)
 	}
 
-	const exportLabels : Record<ExportFormat, string> = { csv: 'CSV', xlsx: 'Excel (.xlsx)', pdf: 'PDF' }
+	const exportLabels: Record<ExportFormat, string> = { csv: 'CSV', xlsx: 'Excel (.xlsx)', pdf: 'PDF' }
 </script>
 
 <div class="flex w-full flex-col gap-4">
@@ -485,8 +480,8 @@
 						/>
 					{/if}
 
-					{#each filters as filter ( filter.columnId )}
-						{@const column = table.getAllFlatColumns().find( ( candidate ) => candidate.id === filter.columnId )}
+					{#each filters as filter (filter.columnId)}
+						{@const column = table.getAllFlatColumns().find((candidate) => candidate.id === filter.columnId)}
 						{#if column}
 							<DataTableFacetedFilter {column} title={filter.title} options={filter.options} />
 						{/if}
@@ -508,7 +503,7 @@
 					{#if exportTitle && source}
 						<DropdownMenu.Root>
 							<DropdownMenu.Trigger>
-								{#snippet child( { props } )}
+								{#snippet child({ props })}
 									<Button {...props} variant="outline" size="sm">
 										<DownloadIcon />
 										<!-- Label kept for screen readers when the icon stands alone. -->
@@ -518,12 +513,17 @@
 							</DropdownMenu.Trigger>
 							<DropdownMenu.Content align="end">
 								<DropdownMenu.Group>
-									{#each exportFormats as format ( format )}
+									{#each exportFormats as format (format)}
 										<DropdownMenu.Item>
-											{#snippet child( { props } )}
+											{#snippet child({ props })}
 												<!-- eslint-disable-next-line svelte/no-navigation-without-resolve -- an endpoint file download, not a route -->
 												<!-- A file downloads; the PDF is a page to print, in its own tab. -->
-												<a {...props} href={source.exportUrl( format )} download={format === 'pdf' ? undefined : ''} target={format === 'pdf' ? '_blank' : undefined}>{exportLabels[ format ]}</a>
+												<a
+													{...props}
+													href={source.exportUrl(format)}
+													download={format === 'pdf' ? undefined : ''}
+													target={format === 'pdf' ? '_blank' : undefined}>{exportLabels[format]}</a
+												>
 											{/snippet}
 										</DropdownMenu.Item>
 									{/each}
@@ -535,7 +535,7 @@
 					{#if hideable.length}
 						<DropdownMenu.Root>
 							<DropdownMenu.Trigger>
-								{#snippet child( { props } )}
+								{#snippet child({ props })}
 									<Button {...props} variant="outline" size="sm">
 										<Settings2Icon />
 										<span class="sr-only lg:not-sr-only">{m.table_columns()}</span>
@@ -545,12 +545,9 @@
 							</DropdownMenu.Trigger>
 							<DropdownMenu.Content align="end" class="w-56">
 								<DropdownMenu.Group>
-									{#each hideable as column ( column.id )}
-										<DropdownMenu.CheckboxItem
-											checked={column.getIsVisible()}
-											onCheckedChange={( value ) => column.toggleVisibility( !!value )}
-										>
-											{columnLabel( column )}
+									{#each hideable as column (column.id)}
+										<DropdownMenu.CheckboxItem checked={column.getIsVisible()} onCheckedChange={(value) => column.toggleVisibility(!!value)}>
+											{columnLabel(column)}
 										</DropdownMenu.CheckboxItem>
 									{/each}
 								</DropdownMenu.Group>
@@ -564,12 +561,12 @@
 
 			{#if segments.length}
 				<div class="flex flex-wrap items-center gap-2">
-					{#each segments as option ( option.value )}
+					{#each segments as option (option.value)}
 						<Button
 							variant={segment === option.value ? 'default' : 'outline'}
 							size="sm"
 							aria-pressed={segment === option.value}
-							onclick={() => ( segment = option.value )}
+							onclick={() => (segment = option.value)}
 						>
 							{option.label}
 							{#if option.count !== undefined}
@@ -600,16 +597,18 @@
 	<!-- Loading dims the current page instead of blanking it: the user keeps their place. -->
 	<div data-slot="data-table-shell" class="border-border bg-card relative overflow-x-auto rounded-lg border" aria-busy={busy}>
 		{#if busy}
-			<div class="border-border bg-background/90 text-muted-foreground pointer-events-none absolute top-3 right-3 z-10 flex items-center gap-1.5 rounded-md border px-2 py-1 text-xs">
+			<div
+				class="border-border bg-background/90 text-muted-foreground pointer-events-none absolute top-3 right-3 z-10 flex items-center gap-1.5 rounded-md border px-2 py-1 text-xs"
+			>
 				<Spinner class="size-3.5" />
 				{m.table_loading()}
 			</div>
 		{/if}
 		<Table.Root class={busy ? 'opacity-60 transition-opacity' : 'transition-opacity'}>
 			<Table.Header>
-				{#each table.getHeaderGroups() as headerGroup ( headerGroup.id )}
+				{#each table.getHeaderGroups() as headerGroup (headerGroup.id)}
 					<Table.Row class="bg-muted/40 hover:bg-muted/40">
-						{#each headerGroup.headers as header ( header.id )}
+						{#each headerGroup.headers as header (header.id)}
 							{@const sorted = header.column.getIsSorted()}
 							{@const title = header.column.columnDef.header}
 							<Table.Head
@@ -644,9 +643,9 @@
 				{/each}
 			</Table.Header>
 			<Table.Body>
-				{#each table.getRowModel().rows as row ( row.id )}
+				{#each table.getRowModel().rows as row (row.id)}
 					<Table.Row class="border-border" data-state={row.getIsSelected() ? 'selected' : undefined}>
-						{#each row.getVisibleCells() as cell ( cell.id )}
+						{#each row.getVisibleCells() as cell (cell.id)}
 							<Table.Cell class="px-4 py-2.5">
 								<FlexRender {cell} />
 							</Table.Cell>
@@ -666,38 +665,58 @@
 	<div class="flex flex-wrap items-center justify-between gap-3">
 		<p class="text-muted-foreground text-sm tabular-nums">
 			{#if enableSelection}
-				{m.table_selected( { selected: table.getFilteredSelectedRowModel().rows.length, count: filteredCount } )}
+				{m.table_selected({ selected: table.getFilteredSelectedRowModel().rows.length, count: filteredCount })}
 			{:else}
-				{m.table_total( { count: filteredCount } )}
+				{m.table_total({ count: filteredCount })}
 			{/if}
 		</p>
 
 		<div class="flex flex-wrap items-center gap-4 sm:gap-6">
 			<div class="hidden items-center gap-2 lg:flex">
 				<Label for="{id}-page-size" class="text-sm font-medium">{m.table_rows_per_page()}</Label>
-				<Select.Root type="single" value={`${ pagination.pageSize }`} onValueChange={( value ) => table.setPageSize( Number( value ) )}>
+				<Select.Root type="single" value={`${pagination.pageSize}`} onValueChange={(value) => table.setPageSize(Number(value))}>
 					<Select.Trigger size="sm" class="w-20" id="{id}-page-size">{pagination.pageSize}</Select.Trigger>
 					<Select.Content side="top">
-						{#each pageSizeOptions as size ( size )}
-							<Select.Item value={`${ size }`}>{size}</Select.Item>
+						{#each pageSizeOptions as size (size)}
+							<Select.Item value={`${size}`}>{size}</Select.Item>
 						{/each}
 					</Select.Content>
 				</Select.Root>
 			</div>
 
-			<p class="text-sm font-medium tabular-nums">{m.table_page_of( { page: pagination.pageIndex + 1, count: pageCount } )}</p>
+			<p class="text-sm font-medium tabular-nums">{m.table_page_of({ page: pagination.pageIndex + 1, count: pageCount })}</p>
 
 			<div class="flex items-center gap-2">
-				<Button variant="outline" size="icon-sm" class="hidden lg:flex" onclick={() => table.setPageIndex( 0 )} disabled={!table.getCanPreviousPage()} aria-label={m.table_first_page()}>
+				<Button
+					variant="outline"
+					size="icon-sm"
+					class="hidden lg:flex"
+					onclick={() => table.setPageIndex(0)}
+					disabled={!table.getCanPreviousPage()}
+					aria-label={m.table_first_page()}
+				>
 					<ChevronsLeftIcon />
 				</Button>
-				<Button variant="outline" size="icon-sm" onclick={() => table.previousPage()} disabled={!table.getCanPreviousPage()} aria-label={m.table_previous_page()}>
+				<Button
+					variant="outline"
+					size="icon-sm"
+					onclick={() => table.previousPage()}
+					disabled={!table.getCanPreviousPage()}
+					aria-label={m.table_previous_page()}
+				>
 					<ChevronLeftIcon />
 				</Button>
 				<Button variant="outline" size="icon-sm" onclick={() => table.nextPage()} disabled={!table.getCanNextPage()} aria-label={m.table_next_page()}>
 					<ChevronRightIcon />
 				</Button>
-				<Button variant="outline" size="icon-sm" class="hidden lg:flex" onclick={() => table.setPageIndex( table.getPageCount() - 1 )} disabled={!table.getCanNextPage()} aria-label={m.table_last_page()}>
+				<Button
+					variant="outline"
+					size="icon-sm"
+					class="hidden lg:flex"
+					onclick={() => table.setPageIndex(table.getPageCount() - 1)}
+					disabled={!table.getCanNextPage()}
+					aria-label={m.table_last_page()}
+				>
 					<ChevronsRightIcon />
 				</Button>
 			</div>

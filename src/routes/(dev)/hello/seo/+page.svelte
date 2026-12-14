@@ -10,14 +10,18 @@
 	const description = 'Three plans, every module included. Start free; pay per seat when your team grows.'
 
 	// What <Seo> wrote into the head, read back after hydration.
-	let tags = $state<[ string, string ][]>( [] )
+	let tags = $state<[string, string][]>([])
 
-	onMount( () => {
-		tags = [ ...document.head.querySelectorAll( 'link[rel=canonical], meta[name=description], meta[property^="og:"], meta[name^="twitter:"], script[type="application/ld+json"]' ) ].map( ( tag ) => [
-			tag.getAttribute( 'property' ) ?? tag.getAttribute( 'name' ) ?? ( tag.tagName === 'LINK' ? 'canonical' : 'json-ld' ),
-			tag.getAttribute( 'content' ) ?? tag.getAttribute( 'href' ) ?? tag.textContent ?? ''
-		] )
-	} )
+	onMount(() => {
+		tags = [
+			...document.head.querySelectorAll(
+				'link[rel=canonical], meta[name=description], meta[property^="og:"], meta[name^="twitter:"], script[type="application/ld+json"]'
+			)
+		].map((tag) => [
+			tag.getAttribute('property') ?? tag.getAttribute('name') ?? (tag.tagName === 'LINK' ? 'canonical' : 'json-ld'),
+			tag.getAttribute('content') ?? tag.getAttribute('href') ?? tag.textContent ?? ''
+		])
+	})
 </script>
 
 <Seo {title} {description} siteName="Acme" image={shareImage} imageAlt="Acme" jsonLd={{ '@context': 'https://schema.org', '@type': 'WebPage', name: title }} />
@@ -46,7 +50,7 @@
 	</Card.Header>
 	<Card.Content>
 		<dl class="grid gap-x-4 gap-y-1.5 text-sm sm:grid-cols-[10rem_minmax(0,1fr)]">
-			{#each tags as [ name, value ], index ( index )}
+			{#each tags as [name, value], index (index)}
 				<dt class="font-mono text-xs text-muted-foreground">{name}</dt>
 				<dd class="min-w-0 font-mono text-xs break-all">{value}</dd>
 			{/each}

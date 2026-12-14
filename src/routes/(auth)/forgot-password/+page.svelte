@@ -18,18 +18,17 @@
 	let widget = $state<CaptchaWidget>()
 
 	// svelte-ignore state_referenced_locally
-	const form = superForm( data.form, {
-		validators: valibot( forgotSchema ),
-		resetForm : false,
+	const form = superForm(data.form, {
+		validators: valibot(forgotSchema),
+		resetForm: false,
 		// The captcha's answer rides along when it's shown; it counts once, so ask anew after.
-		onSubmit  : async( { formData } ) => {
-			if ( widget )
-				formData.set( 'captcha', await widget.getToken() ?? '' )
+		onSubmit: async ({ formData }) => {
+			if (widget) formData.set('captcha', (await widget.getToken()) ?? '')
 		},
-		onResult  : () => widget?.reset()
-	} )
+		onResult: () => widget?.reset()
+	})
 	const { form: values, errors, message, submitting, enhance } = form
-	const shown = ( messages ?: string[] ) => messages?.map( ( text ) => ( { message: text } ) )
+	const shown = (messages?: string[]) => messages?.map((text) => ({ message: text }))
 </script>
 
 <svelte:head>
@@ -55,7 +54,7 @@
 				<Field.Field data-invalid={$errors.email ? true : undefined}>
 					<Field.Label for="email">{m.auth_email()}</Field.Label>
 					<Input id="email" name="email" type="email" autocomplete="username" bind:value={$values.email} aria-invalid={$errors.email ? true : undefined} />
-					<Field.Error errors={shown( $errors.email )} />
+					<Field.Error errors={shown($errors.email)} />
 				</Field.Field>
 
 				{#if MODULES.captcha && data.captcha}

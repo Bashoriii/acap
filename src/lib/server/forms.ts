@@ -15,30 +15,28 @@ type Schema = v.GenericSchema | v.GenericSchemaAsync
 
 // Parse a JSON body. Invalid → throws 400 { message, errors: { field: [ … ] } }, which
 // `http` surfaces as HttpError.fieldErrors and apiForm puts under the fields.
-export async function readJson<S extends Schema>( request : Request, schema : S ) : Promise<v.InferOutput<S>> {
-	const body = await request.json().catch( () => undefined )
-	const result = await v.safeParseAsync( schema, body )
+export async function readJson<S extends Schema>(request: Request, schema: S): Promise<v.InferOutput<S>> {
+	const body = await request.json().catch(() => undefined)
+	const result = await v.safeParseAsync(schema, body)
 
-	if ( !result.success )
-		error( 400, m.validation_failed(), { errors: fieldErrors( result.issues ) } )
+	if (!result.success) error(400, m.validation_failed(), { errors: fieldErrors(result.issues) })
 
 	return result.output
 }
 
 // Typed concretely here: a generic superValidate wrapper otherwise hits TypeScript's
 // "type instantiation is excessively deep" limit.
-const adapterFor = ( schema : Schema ) => valibot( schema ) as unknown as ValidationAdapter<Record<string, unknown>>
+const adapterFor = (schema: Schema) => valibot(schema) as unknown as ValidationAdapter<Record<string, unknown>>
 
 // Validate a form action. Invalid → fail( 400, { form } ); valid → onValid( form ), or { form }.
-export async function validateForm<S extends Schema, R = { form : SuperValidated<Infer<S>> }>(
-	source : Request | RequestEvent,
-	schema : S,
-	onValid ?: ( form : SuperValidated<Infer<S>> ) => R | Promise<R>
+export async function validateForm<S extends Schema, R = { form: SuperValidated<Infer<S>> }>(
+	source: Request | RequestEvent,
+	schema: S,
+	onValid?: (form: SuperValidated<Infer<S>>) => R | Promise<R>
 ) {
-	const form = await superValidate( source, adapterFor( schema ) ) as unknown as SuperValidated<Infer<S>>
+	const form = (await superValidate(source, adapterFor(schema))) as unknown as SuperValidated<Infer<S>>
 
-	if ( !form.valid )
-		return fail( 400, { form } )
+	if (!form.valid) return fail(400, { form })
 
-	return onValid ? await onValid( form ) : { form } as R
+	return onValid ? await onValid(form) : ({ form } as R)
 }

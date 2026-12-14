@@ -9,15 +9,22 @@
 	let { data } = $props()
 
 	// svelte-ignore state_referenced_locally
-	const source = new TableSource<AuditRow>( { path: '/api/audit', initial: data.entries } )
-	const muted = textCell( 'text-muted-foreground tabular-nums whitespace-nowrap' )
+	const source = new TableSource<AuditRow>({ path: '/api/audit', initial: data.entries })
+	const muted = textCell('text-muted-foreground tabular-nums whitespace-nowrap')
 
-	const columns : ColumnDef<DataTableFeatures, AuditRow>[] = [
-		{ accessorKey: 'at', header: m.audit_when(), filterFn: dateRangeFilter, cell: ( { row } ) => muted( date( row.original.at ) ) },
+	const columns: ColumnDef<DataTableFeatures, AuditRow>[] = [
+		{ accessorKey: 'at', header: m.audit_when(), filterFn: dateRangeFilter, cell: ({ row }) => muted(date(row.original.at)) },
 		{ accessorKey: 'actorName', header: m.audit_who() },
-		{ id: 'what', header: m.audit_what(), enableSorting: false, meta: { title: m.audit_what() }, accessorFn: ( row ) => row.action, cell: ( { row } ) => renderComponent( AuditEntry, { entry: row.original } ) },
-		{ id: 'resource', accessorFn: ( row ) => row.action.split( '.' )[ 0 ], filterFn: facetedFilter, enableHiding: false, header: '', cell: () => '' },
-		{ accessorKey: 'ip', header: m.audit_ip(), enableSorting: false, cell: ( { row } ) => muted( row.original.ip ?? '' ) }
+		{
+			id: 'what',
+			header: m.audit_what(),
+			enableSorting: false,
+			meta: { title: m.audit_what() },
+			accessorFn: (row) => row.action,
+			cell: ({ row }) => renderComponent(AuditEntry, { entry: row.original })
+		},
+		{ id: 'resource', accessorFn: (row) => row.action.split('.')[0], filterFn: facetedFilter, enableHiding: false, header: '', cell: () => '' },
+		{ accessorKey: 'ip', header: m.audit_ip(), enableSorting: false, cell: ({ row }) => muted(row.original.ip ?? '') }
 	]
 </script>
 
@@ -35,7 +42,9 @@
 	{columns}
 	initialColumnVisibility={{ resource: false }}
 	search={{ placeholder: m.audit_search() }}
-	filters={[ { columnId: 'resource', title: m.audit_area(), options: AUDIT_RESOURCES.map( ( resource ) => ( { value: resource, label: auditResourceLabel( resource ) } ) ) } ]}
+	filters={[
+		{ columnId: 'resource', title: m.audit_area(), options: AUDIT_RESOURCES.map((resource) => ({ value: resource, label: auditResourceLabel(resource) })) }
+	]}
 	dateRange={{ columnId: 'at' }}
 	exportTitle={m.audit_title()}
 	syncUrl

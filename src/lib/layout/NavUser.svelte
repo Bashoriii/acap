@@ -2,19 +2,19 @@
 	import type { Component } from 'svelte'
 
 	export type NavUserInfo = {
-		name     : string
-		email ?  : string
+		name: string
+		email?: string
 		// Avatar URL. Omitted → initials only ( an undefined src would fetch the page ).
-		avatar ? : string
+		avatar?: string
 		// Secondary line when there's no email, e.g. the role.
-		detail ? : string
+		detail?: string
 	}
 
 	export type NavUserItem = {
-		label     : string
-		icon ?    : Component
-		href ?    : string
-		onclick ? : () => void
+		label: string
+		icon?: Component
+		href?: string
+		onclick?: () => void
 	}
 </script>
 
@@ -31,18 +31,18 @@
 		user,
 		items = [],
 		onlogout
-	} : {
-		user       : NavUserInfo
-		items ?    : NavUserItem[]
+	}: {
+		user: NavUserInfo
+		items?: NavUserItem[]
 		// Renders "Log out" when given.
-		onlogout ? : () => void
+		onlogout?: () => void
 	} = $props()
 
 	const sidebar = Sidebar.useSidebar()
-	const monogram = $derived( initials( user.name ) || '?' )
+	const monogram = $derived(initials(user.name) || '?')
 </script>
 
-{#snippet identity( fallbackClass : string )}
+{#snippet identity(fallbackClass: string)}
 	<Avatar.Root class="size-8 rounded-lg">
 		{#if user.avatar}
 			<Avatar.Image src={user.avatar} alt="" />
@@ -61,13 +61,9 @@
 	<Sidebar.MenuItem>
 		<DropdownMenu.Root>
 			<DropdownMenu.Trigger>
-				{#snippet child( { props } )}
-					<Sidebar.MenuButton
-						size="lg"
-						class="data-[state=open]:bg-sidebar-accent data-[state=open]:text-sidebar-accent-foreground"
-						{...props}
-					>
-						{@render identity( 'bg-sidebar-accent' )}
+				{#snippet child({ props })}
+					<Sidebar.MenuButton size="lg" class="data-[state=open]:bg-sidebar-accent data-[state=open]:text-sidebar-accent-foreground" {...props}>
+						{@render identity('bg-sidebar-accent')}
 						<ChevronsUpDownIcon class="ms-auto" />
 					</Sidebar.MenuButton>
 				{/snippet}
@@ -80,17 +76,17 @@
 			>
 				<DropdownMenu.Label class="p-0 font-normal">
 					<div class="flex items-center gap-2 px-1 py-1.5">
-						{@render identity( 'bg-muted' )}
+						{@render identity('bg-muted')}
 					</div>
 				</DropdownMenu.Label>
 
 				{#if items.length}
 					<DropdownMenu.Separator />
 					<DropdownMenu.Group>
-						{#each items as item ( item.label )}
+						{#each items as item (item.label)}
 							{#if item.href}
 								<DropdownMenu.Item>
-									{#snippet child( { props } )}
+									{#snippet child({ props })}
 										<!-- eslint-disable-next-line svelte/no-navigation-without-resolve -- caller-supplied full path -->
 										<a href={item.href} {...props}>
 											{#if item.icon}

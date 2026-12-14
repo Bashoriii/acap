@@ -18,19 +18,18 @@
 	let widget = $state<CaptchaWidget>()
 
 	// svelte-ignore state_referenced_locally
-	const form = superForm( data.form, {
-		validators: valibot( loginSchema ),
+	const form = superForm(data.form, {
+		validators: valibot(loginSchema),
 		// The captcha's answer rides along when it's shown; it counts once, so ask anew after.
-		onSubmit  : async( { formData } ) => {
-			if ( widget )
-				formData.set( 'captcha', await widget.getToken() ?? '' )
+		onSubmit: async ({ formData }) => {
+			if (widget) formData.set('captcha', (await widget.getToken()) ?? '')
 		},
-		onResult  : () => widget?.reset()
-	} )
+		onResult: () => widget?.reset()
+	})
 	// After a failed attempt the action says whether the next one needs it.
-	const captcha = $derived( ( page.form as { captcha ?: typeof data.captcha } | null )?.captcha ?? data.captcha )
+	const captcha = $derived((page.form as { captcha?: typeof data.captcha } | null)?.captcha ?? data.captcha)
 	const { form: values, errors, message, submitting, enhance } = form
-	const shown = ( messages ?: string[] ) => messages?.map( ( text ) => ( { message: text } ) )
+	const shown = (messages?: string[]) => messages?.map((text) => ({ message: text }))
 </script>
 
 <svelte:head>
@@ -62,18 +61,27 @@
 				<Field.Field data-invalid={$errors.email ? true : undefined}>
 					<Field.Label for="email">{m.auth_email()}</Field.Label>
 					<Input id="email" name="email" type="email" autocomplete="username" bind:value={$values.email} aria-invalid={$errors.email ? true : undefined} />
-					<Field.Error errors={shown( $errors.email )} />
+					<Field.Error errors={shown($errors.email)} />
 				</Field.Field>
 
 				<Field.Field data-invalid={$errors.password ? true : undefined}>
 					<div class="flex items-center justify-between gap-2">
 						<Field.Label for="password">{m.auth_password()}</Field.Label>
 						{#if data.forgot}
-							<a href="/forgot-password" class="text-sm text-muted-foreground underline-offset-4 hover:text-foreground hover:underline">{m.auth_forgot_link()}</a>
+							<a href="/forgot-password" class="text-sm text-muted-foreground underline-offset-4 hover:text-foreground hover:underline"
+								>{m.auth_forgot_link()}</a
+							>
 						{/if}
 					</div>
-					<Input id="password" name="password" type="password" autocomplete="current-password" bind:value={$values.password} aria-invalid={$errors.password ? true : undefined} />
-					<Field.Error errors={shown( $errors.password )} />
+					<Input
+						id="password"
+						name="password"
+						type="password"
+						autocomplete="current-password"
+						bind:value={$values.password}
+						aria-invalid={$errors.password ? true : undefined}
+					/>
+					<Field.Error errors={shown($errors.password)} />
 				</Field.Field>
 
 				{#if MODULES.captcha && captcha}
@@ -88,7 +96,7 @@
 				</Button>
 			</Field.Group>
 		</form>
-		{#if MODULES.social}<SocialButtons providers={data.social} redirectTo={page.url.searchParams.get( 'redirectTo' )} />{/if}
+		{#if MODULES.social}<SocialButtons providers={data.social} redirectTo={page.url.searchParams.get('redirectTo')} />{/if}
 	</Card.Content>
 	{#if data.signUp}
 		<Card.Footer class="text-muted-foreground justify-center text-sm">

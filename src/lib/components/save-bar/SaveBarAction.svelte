@@ -16,36 +16,36 @@
 		loading = false,
 		variant = 'secondary',
 		type = 'button',
-		element = $bindable( null ),
+		element = $bindable(null),
 		class: className
-	} : {
-		label     : string
-		icon ?    : Component
-		onclick ? : () => void
-		disabled ?: boolean
+	}: {
+		label: string
+		icon?: Component
+		onclick?: () => void
+		disabled?: boolean
 		// Swaps the icon for a spinner and locks the button.
-		loading ? : boolean
-		variant ? : ButtonProps['variant']
+		loading?: boolean
+		variant?: ButtonProps['variant']
 		// 'submit' lets the save button drive a real <form>.
-		type ?    : 'button' | 'submit'
+		type?: 'button' | 'submit'
 		// Bound out so the bar can click it from Ctrl/Cmd+S ( works for submit buttons too ).
-		element ? : HTMLButtonElement | null
-		class ?   : string
+		element?: HTMLButtonElement | null
+		class?: string
 	} = $props()
 
-	const Icon = $derived( icon )
+	const Icon = $derived(icon)
 </script>
 
 <Tooltip.Root>
 	<Tooltip.Trigger>
-		{#snippet child( { props } )}
+		{#snippet child({ props })}
 			<Button
 				{...props}
 				bind:ref={element}
 				{variant}
 				{type}
 				size="sm"
-				class={cn( 'rounded-full max-sm:size-10 max-sm:p-0', className )}
+				class={cn('rounded-full max-sm:size-10 max-sm:p-0', className)}
 				{onclick}
 				disabled={disabled || loading}
 				aria-label={label}

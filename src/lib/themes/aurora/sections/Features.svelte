@@ -4,7 +4,7 @@
 	import Eyebrow from '../Eyebrow.svelte'
 	import Lines from '../Lines.svelte'
 
-	let { features } : { features : HomeContent['features'] } = $props()
+	let { features }: { features: HomeContent['features'] } = $props()
 </script>
 
 <section id="features" class="relative mx-auto max-w-310 scroll-mt-20 px-5 py-[clamp(72px,11vh,132px)] sm:px-8 lg:px-18">
@@ -17,9 +17,9 @@
 	</div>
 
 	<div class="mt-[clamp(40px,6vh,64px)] grid grid-cols-1 gap-4.5 md:grid-cols-2 lg:grid-cols-3">
-		{#each features.items as item, index ( item.title )}
+		{#each features.items as item, index (item.title)}
 			<div
-				use:reveal={{ delay: ( index % 3 ) * 70 }}
+				use:reveal={{ delay: (index % 3) * 70 }}
 				class="rounded-2xl border border-white/7 bg-linear-to-b from-white/[0.035] to-white/[0.008] px-7 py-7.5 transition-all duration-300 hover:-translate-y-1 hover:border-(--teal)/30"
 			>
 				<div class="flex size-11.5 items-center justify-center rounded-xl border border-(--teal)/18 bg-(--teal)/8 text-(--teal)">

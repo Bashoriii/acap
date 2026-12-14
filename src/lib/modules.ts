@@ -10,26 +10,27 @@ export { MODULE_IDS, type ModuleId } from '#config/modules.js'
                     modules off per tenant ). Pages get the list as `data.modules` from the
                     /app layout; the server asks #lib/server/modules. */
 
-export const BUILT : Readonly<Record<ModuleId, boolean>> = __BUILT_MODULES__
+export const BUILT: Readonly<Record<ModuleId, boolean>> = __BUILT_MODULES__
 
 // The client config this build came from ( config/clients/<name>.ts ).
-export const CLIENT : string = __CLIENT__
+export const CLIENT: string = __CLIENT__
 
-export const isBuilt = ( id : ModuleId ) : boolean => BUILT[ id ] === true
+export const isBuilt = (id: ModuleId): boolean => BUILT[id] === true
 
-export const BUILT_MODULES = MODULE_IDS.filter( isBuilt )
+export const BUILT_MODULES = MODULE_IDS.filter(isBuilt)
 
-export const moduleLabel = ( id : ModuleId ) : string => ( {
-	site         : m.module_site(),
-	users        : m.module_users(),
-	appearance   : m.module_appearance(),
-	media        : m.module_media(),
-	editor       : m.module_editor(),
-	notifications: m.module_notifications(),
-	captcha      : m.module_captcha(),
-	social       : m.module_social(),
-	help         : m.module_help(),
-	audit        : m.module_audit(),
-	signins      : m.module_signins(),
-	mail         : m.module_mail()
-} )[ id ]
+export const moduleLabel = (id: ModuleId): string =>
+	({
+		site: m.module_site(),
+		users: m.module_users(),
+		appearance: m.module_appearance(),
+		media: m.module_media(),
+		editor: m.module_editor(),
+		notifications: m.module_notifications(),
+		captcha: m.module_captcha(),
+		social: m.module_social(),
+		help: m.module_help(),
+		audit: m.module_audit(),
+		signins: m.module_signins(),
+		mail: m.module_mail()
+	})[id]

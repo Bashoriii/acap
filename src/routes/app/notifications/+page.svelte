@@ -16,19 +16,16 @@
 	const store = getNotifications()
 
 	// Emptying a queue that held something is worth the all-clear; arriving empty is not.
-	let hadItems = $state( store.queue.length > 0 )
+	let hadItems = $state(store.queue.length > 0)
 
-	$effect( () => {
-		if ( store.queue.length > 0 )
-			hadItems = true
-	} )
+	$effect(() => {
+		if (store.queue.length > 0) hadItems = true
+	})
 
-	async function openItem( item : NotificationItem ) {
-		if ( !item.readAt )
-			await store.markRead( [ item.id ] )
+	async function openItem(item: NotificationItem) {
+		if (!item.readAt) await store.markRead([item.id])
 
-		if ( item.href )
-			void goto( item.href )
+		if (item.href) void goto(item.href)
 	}
 </script>
 
@@ -43,8 +40,12 @@
 			<p class="text-sm text-muted-foreground">{m.notif_page_desc()}</p>
 		</div>
 		<div class="flex gap-2">
-			<Button variant="outline" size="sm" disabled={!store.unread} onclick={() => store.markRead()}><CheckCheckIcon data-icon="inline-start" />{m.notif_mark_all()}</Button>
-			<Button variant="ghost" size="icon-sm" href="/app/account/notifications" title={m.notif_preferences()} aria-label={m.notif_preferences()}><SettingsIcon /></Button>
+			<Button variant="outline" size="sm" disabled={!store.unread} onclick={() => store.markRead()}
+				><CheckCheckIcon data-icon="inline-start" />{m.notif_mark_all()}</Button
+			>
+			<Button variant="ghost" size="icon-sm" href="/app/account/notifications" title={m.notif_preferences()} aria-label={m.notif_preferences()}
+				><SettingsIcon /></Button
+			>
 		</div>
 	</div>
 
@@ -56,7 +57,7 @@
 				<button type="button" class="ms-auto font-medium underline underline-offset-2" onclick={() => store.refresh()}>{m.notif_retry()}</button>
 			</div>
 		{:else if store.queue.length}
-			<NotificationList items={store.queue} onopen={openItem} ondismiss={( item ) => store.markRead( [ item.id ] )} />
+			<NotificationList items={store.queue} onopen={openItem} ondismiss={(item) => store.markRead([item.id])} />
 		{:else if hadItems}
 			<div in:fade={{ delay: 240, duration: 220 }}><AllClear /></div>
 		{:else}

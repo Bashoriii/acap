@@ -7,7 +7,7 @@
 
 	let { data } = $props()
 
-	const name = $derived( data.brand?.name ?? APP.name )
+	const name = $derived(data.brand?.name ?? APP.name)
 </script>
 
 <Seo title="{data.title} · {name}" description={data.summary} siteName={name} image={shareImage} />
@@ -17,6 +17,6 @@
 	{#if data.html}
 		<RichText html={data.html} class="mt-8" />
 	{:else}
-		<p class="mt-6 text-muted-foreground">{m.site_page_unwritten( { name: data.brand?.name ?? APP.name } )}</p>
+		<p class="mt-6 text-muted-foreground">{m.site_page_unwritten({ name: data.brand?.name ?? APP.name })}</p>
 	{/if}
 </main>

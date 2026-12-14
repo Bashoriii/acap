@@ -4,12 +4,12 @@
 	// What the editor's node views reach through `editor.storage`.
 	declare module '@tiptap/core' {
 		interface Storage {
-			image    : { pick : ( ( apply : ( row : MediaRow ) => void ) => void ) | null }
-			variable : { labels : Record<string, string> }
+			image: { pick: ((apply: (row: MediaRow) => void) => void) | null }
+			variable: { labels: Record<string, string> }
 		}
 	}
 
-	export type EditorVariable = { name : string, label : string }
+	export type EditorVariable = { name: string; label: string }
 </script>
 
 <script lang="ts">
@@ -69,7 +69,7 @@
 
 	        Until the editor mounts, the server-rendered HTML stands in, so nothing jumps. */
 	let {
-		value = $bindable( null ),
+		value = $bindable(null),
 		name,
 		label,
 		placeholder = m.editor_placeholder(),
@@ -79,138 +79,242 @@
 		mediaEndpoint = '/api/media',
 		invalid = false,
 		class: className
-	} : {
-		value ?         : RichText | null
-		name ?          : string
-		label           : string
-		placeholder ?   : string
-		images ?        : boolean
-		variables ?     : EditorVariable[]
-		mediaEndpoint ? : string
-		invalid ?       : boolean
-		class ?         : string
+	}: {
+		value?: RichText | null
+		name?: string
+		label: string
+		placeholder?: string
+		images?: boolean
+		variables?: EditorVariable[]
+		mediaEndpoint?: string
+		invalid?: boolean
+		class?: string
 	} = $props()
 
 	let editor = $state<Readable<Editor>>()
-	let picking = $state( false )
-	let pending : ( ( row : MediaRow ) => void ) | undefined
-	let link = $state( '' )
-	let linkOpen = $state( false )
-	let linkError = $state( false )
+	let picking = $state(false)
+	let pending: ((row: MediaRow) => void) | undefined
+	let link = $state('')
+	let linkOpen = $state(false)
+	let linkError = $state(false)
 
 	// svelte-ignore state_referenced_locally
-	const fallback = renderRichText( value ?? EMPTY_RICH_TEXT )
+	const fallback = renderRichText(value ?? EMPTY_RICH_TEXT)
 
-	function pick( apply : ( row : MediaRow ) => void ) {
+	function pick(apply: (row: MediaRow) => void) {
 		pending = apply
 		picking = true
 	}
 
-	onMount( () => {
+	onMount(() => {
 		// Instance state for the node views; plain objects, read when they render.
-		const labels = Object.fromEntries( variables.map( ( variable ) => [ variable.name, variable.label ] ) )
+		const labels = Object.fromEntries(variables.map((variable) => [variable.name, variable.label]))
 
-		editor = createEditor( {
+		editor = createEditor({
 			extensions: [
-				...richTextExtensions.filter( ( extension ) => extension.name !== 'image' && extension.name !== 'variable' ),
-				RichImage.extend( { addStorage: () => ( { pick: images ? pick : null } ), addNodeView: () => SvelteNodeViewRenderer( ImageView ) } ),
-				Variable.extend( { addStorage: () => ( { labels } ), addNodeView: () => SvelteNodeViewRenderer( VariableView ) } ),
+				...richTextExtensions.filter((extension) => extension.name !== 'image' && extension.name !== 'variable'),
+				RichImage.extend({ addStorage: () => ({ pick: images ? pick : null }), addNodeView: () => SvelteNodeViewRenderer(ImageView) }),
+				Variable.extend({ addStorage: () => ({ labels }), addNodeView: () => SvelteNodeViewRenderer(VariableView) }),
 				Typography,
-				Placeholder.configure( { placeholder } )
+				Placeholder.configure({ placeholder })
 			],
-			content    : value ?? EMPTY_RICH_TEXT,
+			content: value ?? EMPTY_RICH_TEXT,
 			editorProps: { attributes: { class: 'rich-text rich-editor__content', 'aria-label': label, 'aria-multiline': 'true', role: 'textbox' } },
-			onUpdate   : ( { editor: instance } ) => {
+			onUpdate: ({ editor: instance }) => {
 				value = instance.getJSON() as RichText
 			}
-		} )
+		})
 
-		return () => get( editor! ).destroy()
-	} )
+		return () => get(editor!).destroy()
+	})
 
 	// A value set from outside ( a form reset, a loaded record ) replaces the document.
-	$effect( () => {
-		const instance = editor && get( editor )
+	$effect(() => {
+		const instance = editor && get(editor)
 		const next = value ?? EMPTY_RICH_TEXT
 
-		if ( instance && JSON.stringify( next ) !== JSON.stringify( instance.getJSON() ) )
-			instance.commands.setContent( next, { emitUpdate: false } )
-	} )
+		if (instance && JSON.stringify(next) !== JSON.stringify(instance.getJSON())) instance.commands.setContent(next, { emitUpdate: false })
+	})
 
-	const run = ( command : ( chain : ReturnType<Editor[ 'chain' ]> ) => ReturnType<Editor[ 'chain' ]> ) => () => editor && command( get( editor ).chain().focus() ).run()
+	const run = (command: (chain: ReturnType<Editor['chain']>) => ReturnType<Editor['chain']>) => () => editor && command(get(editor).chain().focus()).run()
 
 	function applyLink() {
 		const href = link.trim()
-		const full = href && !/^[a-z]+:|^[/#]/i.test( href ) ? `https://${ href }` : href
+		const full = href && !/^[a-z]+:|^[/#]/i.test(href) ? `https://${href}` : href
 
-		if ( !safeHref( full ) ) {
+		if (!safeHref(full)) {
 			linkError = true
 
 			return
 		}
 
-		run( ( chain ) => chain.extendMarkRange( 'link' ).setLink( { href: full } ) )()
+		run((chain) => chain.extendMarkRange('link').setLink({ href: full }))()
 		linkOpen = false
 	}
 
 	const groups = [
 		[
-			{ id: 'paragraph', label: m.editor_paragraph(), icon: PilcrowIcon, active: ( e : Editor ) => e.isActive( 'paragraph' ), run: run( ( c ) => c.setParagraph() ) },
-			{ id: 'h1', label: m.editor_heading( { level: 1 } ), icon: Heading1Icon, active: ( e : Editor ) => e.isActive( 'heading', { level: 1 } ), run: run( ( c ) => c.toggleHeading( { level: 1 } ) ) },
-			{ id: 'h2', label: m.editor_heading( { level: 2 } ), icon: Heading2Icon, active: ( e : Editor ) => e.isActive( 'heading', { level: 2 } ), run: run( ( c ) => c.toggleHeading( { level: 2 } ) ) },
-			{ id: 'h3', label: m.editor_heading( { level: 3 } ), icon: Heading3Icon, active: ( e : Editor ) => e.isActive( 'heading', { level: 3 } ), run: run( ( c ) => c.toggleHeading( { level: 3 } ) ) }
+			{ id: 'paragraph', label: m.editor_paragraph(), icon: PilcrowIcon, active: (e: Editor) => e.isActive('paragraph'), run: run((c) => c.setParagraph()) },
+			{
+				id: 'h1',
+				label: m.editor_heading({ level: 1 }),
+				icon: Heading1Icon,
+				active: (e: Editor) => e.isActive('heading', { level: 1 }),
+				run: run((c) => c.toggleHeading({ level: 1 }))
+			},
+			{
+				id: 'h2',
+				label: m.editor_heading({ level: 2 }),
+				icon: Heading2Icon,
+				active: (e: Editor) => e.isActive('heading', { level: 2 }),
+				run: run((c) => c.toggleHeading({ level: 2 }))
+			},
+			{
+				id: 'h3',
+				label: m.editor_heading({ level: 3 }),
+				icon: Heading3Icon,
+				active: (e: Editor) => e.isActive('heading', { level: 3 }),
+				run: run((c) => c.toggleHeading({ level: 3 }))
+			}
 		],
 		[
-			{ id: 'bold', label: m.editor_bold(), icon: BoldIcon, active: ( e : Editor ) => e.isActive( 'bold' ), run: run( ( c ) => c.toggleBold() ) },
-			{ id: 'italic', label: m.editor_italic(), icon: ItalicIcon, active: ( e : Editor ) => e.isActive( 'italic' ), run: run( ( c ) => c.toggleItalic() ) },
-			{ id: 'underline', label: m.editor_underline(), icon: UnderlineIcon, active: ( e : Editor ) => e.isActive( 'underline' ), run: run( ( c ) => c.toggleUnderline() ) },
-			{ id: 'strike', label: m.editor_strike(), icon: StrikethroughIcon, active: ( e : Editor ) => e.isActive( 'strike' ), run: run( ( c ) => c.toggleStrike() ) },
-			{ id: 'code', label: m.editor_code(), icon: CodeIcon, active: ( e : Editor ) => e.isActive( 'code' ), run: run( ( c ) => c.toggleCode() ) }
+			{ id: 'bold', label: m.editor_bold(), icon: BoldIcon, active: (e: Editor) => e.isActive('bold'), run: run((c) => c.toggleBold()) },
+			{ id: 'italic', label: m.editor_italic(), icon: ItalicIcon, active: (e: Editor) => e.isActive('italic'), run: run((c) => c.toggleItalic()) },
+			{
+				id: 'underline',
+				label: m.editor_underline(),
+				icon: UnderlineIcon,
+				active: (e: Editor) => e.isActive('underline'),
+				run: run((c) => c.toggleUnderline())
+			},
+			{ id: 'strike', label: m.editor_strike(), icon: StrikethroughIcon, active: (e: Editor) => e.isActive('strike'), run: run((c) => c.toggleStrike()) },
+			{ id: 'code', label: m.editor_code(), icon: CodeIcon, active: (e: Editor) => e.isActive('code'), run: run((c) => c.toggleCode()) }
 		],
 		[
-			{ id: 'bullets', label: m.editor_bullets(), icon: ListIcon, active: ( e : Editor ) => e.isActive( 'bulletList' ), run: run( ( c ) => c.toggleBulletList() ) },
-			{ id: 'numbers', label: m.editor_numbers(), icon: ListOrderedIcon, active: ( e : Editor ) => e.isActive( 'orderedList' ), run: run( ( c ) => c.toggleOrderedList() ) },
-			{ id: 'quote', label: m.editor_quote(), icon: QuoteIcon, active: ( e : Editor ) => e.isActive( 'blockquote' ), run: run( ( c ) => c.toggleBlockquote() ) },
-			{ id: 'divider', label: m.editor_divider(), icon: MinusIcon, active: () => false, run: run( ( c ) => c.setHorizontalRule() ) }
+			{ id: 'bullets', label: m.editor_bullets(), icon: ListIcon, active: (e: Editor) => e.isActive('bulletList'), run: run((c) => c.toggleBulletList()) },
+			{
+				id: 'numbers',
+				label: m.editor_numbers(),
+				icon: ListOrderedIcon,
+				active: (e: Editor) => e.isActive('orderedList'),
+				run: run((c) => c.toggleOrderedList())
+			},
+			{ id: 'quote', label: m.editor_quote(), icon: QuoteIcon, active: (e: Editor) => e.isActive('blockquote'), run: run((c) => c.toggleBlockquote()) },
+			{ id: 'divider', label: m.editor_divider(), icon: MinusIcon, active: () => false, run: run((c) => c.setHorizontalRule()) }
 		],
 		[
-			{ id: 'left', label: m.editor_align_left(), icon: AlignLeftIcon, active: ( e : Editor ) => e.isActive( { textAlign: 'left' } ), run: run( ( c ) => c.setTextAlign( 'left' ) ) },
-			{ id: 'center', label: m.editor_align_center(), icon: AlignCenterIcon, active: ( e : Editor ) => e.isActive( { textAlign: 'center' } ), run: run( ( c ) => c.setTextAlign( 'center' ) ) },
-			{ id: 'right', label: m.editor_align_right(), icon: AlignRightIcon, active: ( e : Editor ) => e.isActive( { textAlign: 'right' } ), run: run( ( c ) => c.setTextAlign( 'right' ) ) },
-			{ id: 'justify', label: m.editor_align_justify(), icon: AlignJustifyIcon, active: ( e : Editor ) => e.isActive( { textAlign: 'justify' } ), run: run( ( c ) => c.setTextAlign( 'justify' ) ) }
+			{
+				id: 'left',
+				label: m.editor_align_left(),
+				icon: AlignLeftIcon,
+				active: (e: Editor) => e.isActive({ textAlign: 'left' }),
+				run: run((c) => c.setTextAlign('left'))
+			},
+			{
+				id: 'center',
+				label: m.editor_align_center(),
+				icon: AlignCenterIcon,
+				active: (e: Editor) => e.isActive({ textAlign: 'center' }),
+				run: run((c) => c.setTextAlign('center'))
+			},
+			{
+				id: 'right',
+				label: m.editor_align_right(),
+				icon: AlignRightIcon,
+				active: (e: Editor) => e.isActive({ textAlign: 'right' }),
+				run: run((c) => c.setTextAlign('right'))
+			},
+			{
+				id: 'justify',
+				label: m.editor_align_justify(),
+				icon: AlignJustifyIcon,
+				active: (e: Editor) => e.isActive({ textAlign: 'justify' }),
+				run: run((c) => c.setTextAlign('justify'))
+			}
 		]
 	]
 </script>
 
-<div class={cn( 'overflow-hidden rounded-lg border bg-background focus-within:ring-3 focus-within:ring-ring/50', invalid && 'border-destructive', className )}>
+<div class={cn('overflow-hidden rounded-lg border bg-background focus-within:ring-3 focus-within:ring-ring/50', invalid && 'border-destructive', className)}>
 	<div role="toolbar" aria-label={m.editor_toolbar()} class="flex flex-wrap items-center gap-x-2 gap-y-1 border-b bg-muted/40 p-1.5">
 		{#if $editor}
 			<div class="flex items-center">
-				<Button variant="ghost" size="icon-sm" aria-label={m.editor_undo()} title={m.editor_undo()} disabled={!$editor.can().undo()} onclick={run( ( c ) => c.undo() )}><Undo2Icon /></Button>
-				<Button variant="ghost" size="icon-sm" aria-label={m.editor_redo()} title={m.editor_redo()} disabled={!$editor.can().redo()} onclick={run( ( c ) => c.redo() )}><Redo2Icon /></Button>
+				<Button
+					variant="ghost"
+					size="icon-sm"
+					aria-label={m.editor_undo()}
+					title={m.editor_undo()}
+					disabled={!$editor.can().undo()}
+					onclick={run((c) => c.undo())}><Undo2Icon /></Button
+				>
+				<Button
+					variant="ghost"
+					size="icon-sm"
+					aria-label={m.editor_redo()}
+					title={m.editor_redo()}
+					disabled={!$editor.can().redo()}
+					onclick={run((c) => c.redo())}><Redo2Icon /></Button
+				>
 			</div>
 
-			{#each groups as group, index ( index )}
+			{#each groups as group, index (index)}
 				<div class="flex items-center">
-					{#each group as item ( item.id )}
-						<Toggle size="sm" aria-label={item.label} title={item.label} pressed={item.active( $editor )} onPressedChange={item.run}><item.icon /></Toggle>
+					{#each group as item (item.id)}
+						<Toggle size="sm" aria-label={item.label} title={item.label} pressed={item.active($editor)} onPressedChange={item.run}><item.icon /></Toggle>
 					{/each}
 					{#if index === 1}
 						<!-- The link: a popover with the address, open and remove ( the fundraiser app's ). -->
-						<Popover.Root bind:open={linkOpen} onOpenChange={( open ) => { if ( open ) { link = $editor.getAttributes( 'link' ).href ?? ''; linkError = false } }}>
+						<Popover.Root
+							bind:open={linkOpen}
+							onOpenChange={(open) => {
+								if (open) {
+									link = $editor.getAttributes('link').href ?? ''
+									linkError = false
+								}
+							}}
+						>
 							<Popover.Trigger>
-								{#snippet child( { props } )}
-									<Toggle {...props} size="sm" aria-label={m.editor_link()} title={m.editor_link()} pressed={$editor.isActive( 'link' )}><LinkIcon /></Toggle>
+								{#snippet child({ props })}
+									<Toggle {...props} size="sm" aria-label={m.editor_link()} title={m.editor_link()} pressed={$editor.isActive('link')}><LinkIcon /></Toggle>
 								{/snippet}
 							</Popover.Trigger>
 							<Popover.Content class="w-80">
-								<form class="flex flex-col gap-2" onsubmit={( event ) => { event.preventDefault(); applyLink() }}>
+								<form
+									class="flex flex-col gap-2"
+									onsubmit={(event) => {
+										event.preventDefault()
+										applyLink()
+									}}
+								>
 									<InputGroup.Root>
-										<InputGroup.Input bind:value={link} placeholder={m.editor_link_placeholder()} aria-label={m.editor_link()} aria-invalid={linkError || undefined} oninput={() => ( linkError = false )} />
+										<InputGroup.Input
+											bind:value={link}
+											placeholder={m.editor_link_placeholder()}
+											aria-label={m.editor_link()}
+											aria-invalid={linkError || undefined}
+											oninput={() => (linkError = false)}
+										/>
 										<InputGroup.Addon align="inline-end">
-											<InputGroup.Button type="submit" size="icon-xs" aria-label={m.editor_link_apply()} title={m.editor_link_apply()} disabled={!link.trim()}><CornerDownLeftIcon /></InputGroup.Button>
-											<InputGroup.Button size="icon-xs" aria-label={m.editor_link_open()} title={m.editor_link_open()} disabled={!safeHref( link )} onclick={() => open( link, '_blank', 'noopener' )}><ExternalLinkIcon /></InputGroup.Button>
-											<InputGroup.Button size="icon-xs" aria-label={m.editor_link_remove()} title={m.editor_link_remove()} disabled={!$editor.isActive( 'link' )} onclick={() => { run( ( c ) => c.extendMarkRange( 'link' ).unsetLink() )(); linkOpen = false }}><TrashIcon /></InputGroup.Button>
+											<InputGroup.Button type="submit" size="icon-xs" aria-label={m.editor_link_apply()} title={m.editor_link_apply()} disabled={!link.trim()}
+												><CornerDownLeftIcon /></InputGroup.Button
+											>
+											<InputGroup.Button
+												size="icon-xs"
+												aria-label={m.editor_link_open()}
+												title={m.editor_link_open()}
+												disabled={!safeHref(link)}
+												onclick={() => open(link, '_blank', 'noopener')}><ExternalLinkIcon /></InputGroup.Button
+											>
+											<InputGroup.Button
+												size="icon-xs"
+												aria-label={m.editor_link_remove()}
+												title={m.editor_link_remove()}
+												disabled={!$editor.isActive('link')}
+												onclick={() => {
+													run((c) => c.extendMarkRange('link').unsetLink())()
+													linkOpen = false
+												}}><TrashIcon /></InputGroup.Button
+											>
 										</InputGroup.Addon>
 									</InputGroup.Root>
 									{#if linkError}<p class="text-xs text-destructive">{m.editor_link_invalid()}</p>{/if}
@@ -224,21 +328,29 @@
 			{#if images || variables.length}
 				<div class="flex items-center">
 					{#if images}
-						<Button variant="ghost" size="icon-sm" aria-label={m.editor_image()} title={m.editor_image()} onclick={() => pick( ( row ) => run( ( c ) => c.setImage( { src: mediumUrl( row ), alt: row.name.replace( /\.[^.]+$/, '' ) } ) )() )}><ImagePlusIcon /></Button>
+						<Button
+							variant="ghost"
+							size="icon-sm"
+							aria-label={m.editor_image()}
+							title={m.editor_image()}
+							onclick={() => pick((row) => run((c) => c.setImage({ src: mediumUrl(row), alt: row.name.replace(/\.[^.]+$/, '') }))())}><ImagePlusIcon /></Button
+						>
 					{/if}
 					{#if variables.length}
 						<DropdownMenu.Root>
 							<DropdownMenu.Trigger>
-								{#snippet child( { props } )}
-									<Button {...props} variant="ghost" size="sm" aria-label={m.editor_variable()} title={m.editor_variable()}><BracesIcon data-icon="inline-start" />{m.editor_variable()}</Button>
+								{#snippet child({ props })}
+									<Button {...props} variant="ghost" size="sm" aria-label={m.editor_variable()} title={m.editor_variable()}
+										><BracesIcon data-icon="inline-start" />{m.editor_variable()}</Button
+									>
 								{/snippet}
 							</DropdownMenu.Trigger>
 							<DropdownMenu.Content align="end">
 								<DropdownMenu.Group>
-									{#each variables as variable ( variable.name )}
-										<DropdownMenu.Item onclick={run( ( c ) => c.insertContent( { type: 'variable', attrs: { name: variable.name } } ) )}>
+									{#each variables as variable (variable.name)}
+										<DropdownMenu.Item onclick={run((c) => c.insertContent({ type: 'variable', attrs: { name: variable.name } }))}>
 											<span>{variable.label}</span>
-											<span class="ms-auto font-mono text-xs text-muted-foreground">{`{{${ variable.name }}}`}</span>
+											<span class="ms-auto font-mono text-xs text-muted-foreground">{`{{${variable.name}}}`}</span>
 										</DropdownMenu.Item>
 									{/each}
 								</DropdownMenu.Group>
@@ -260,9 +372,16 @@
 		<div class="rich-text rich-editor__content">{@html fallback}</div>
 	{/if}
 
-	{#if name}<input type="hidden" {name} value={JSON.stringify( value ?? EMPTY_RICH_TEXT )} />{/if}
+	{#if name}<input type="hidden" {name} value={JSON.stringify(value ?? EMPTY_RICH_TEXT)} />{/if}
 </div>
 
 {#if images}
-	<MediaPicker bind:open={picking} endpoint={mediaEndpoint} onpick={( row ) => { pending?.( row ); pending = undefined }} />
+	<MediaPicker
+		bind:open={picking}
+		endpoint={mediaEndpoint}
+		onpick={(row) => {
+			pending?.(row)
+			pending = undefined
+		}}
+	/>
 {/if}

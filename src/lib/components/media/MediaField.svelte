@@ -14,44 +14,49 @@
 	        field posts it with its form ( empty when removed ). Removing only unlinks: the
 	        file stays in the library. `contain` previews the whole image ( a logo ) instead
 	        of filling the square ( a photo ). */
-	let { value = $bindable( null ), name, label, endpoint = '/api/media', disabled = false, contain = false } : {
-		value ?    : string | null
-		name ?     : string
-		label      : string
-		endpoint ? : string
-		disabled ? : boolean
-		contain ?  : boolean
+	let {
+		value = $bindable(null),
+		name,
+		label,
+		endpoint = '/api/media',
+		disabled = false,
+		contain = false
+	}: {
+		value?: string | null
+		name?: string
+		label: string
+		endpoint?: string
+		disabled?: boolean
+		contain?: boolean
 	} = $props()
 
 	// The row last chosen here; otherwise the preview comes from the id alone.
 	let chosen = $state<MediaRow>()
-	let picking = $state( false )
-	let uploading = $state( false )
-	let missing = $state( false )
+	let picking = $state(false)
+	let uploading = $state(false)
+	let missing = $state(false)
 
-	const preview = $derived( value ? ( chosen?.id === value ? chosen.thumbUrl : mediaUrl( value, 'thumb' ) ) : null )
+	const preview = $derived(value ? (chosen?.id === value ? chosen.thumbUrl : mediaUrl(value, 'thumb')) : null)
 
-	function set( row : MediaRow | undefined ) {
+	function set(row: MediaRow | undefined) {
 		chosen = row
 		missing = false
 		value = row?.id ?? null
 	}
 
-	async function upload( event : Event & { currentTarget : HTMLInputElement } ) {
-		const [ file ] = event.currentTarget.files ?? []
+	async function upload(event: Event & { currentTarget: HTMLInputElement }) {
+		const [file] = event.currentTarget.files ?? []
 
 		event.currentTarget.value = ''
 
-		if ( !file )
-			return
+		if (!file) return
 
 		uploading = true
-		const [ row ] = await uploadMedia( [ file ], endpoint )
+		const [row] = await uploadMedia([file], endpoint)
 
 		uploading = false
 
-		if ( row )
-			set( row )
+		if (row) set(row)
 	}
 </script>
 
@@ -60,7 +65,7 @@
 	<div class="flex items-center gap-4">
 		<div class="flex size-20 shrink-0 items-center justify-center overflow-hidden rounded-lg border bg-muted text-muted-foreground">
 			{#if preview && !missing}
-				<img src={preview} alt="" class={contain ? 'size-full object-contain p-1.5' : 'size-full object-cover'} onerror={() => ( missing = true )} />
+				<img src={preview} alt="" class={contain ? 'size-full object-contain p-1.5' : 'size-full object-cover'} onerror={() => (missing = true)} />
 			{:else if missing}
 				<ImageOffIcon class="size-6" aria-hidden="true" />
 			{:else}
@@ -70,14 +75,20 @@
 		<div class="flex flex-col gap-2">
 			<div class="flex flex-wrap gap-2">
 				<!-- A label around a real file input: the native picker, keyboard included. -->
-				<label class={cn( buttonVariants( { variant: 'outline', size: 'sm' } ), 'cursor-pointer has-[:focus-visible]:ring-3 has-[:focus-visible]:ring-ring/50', ( disabled || uploading ) && 'pointer-events-none opacity-50' )}>
+				<label
+					class={cn(
+						buttonVariants({ variant: 'outline', size: 'sm' }),
+						'cursor-pointer has-[:focus-visible]:ring-3 has-[:focus-visible]:ring-ring/50',
+						(disabled || uploading) && 'pointer-events-none opacity-50'
+					)}
+				>
 					{#if uploading}<Spinner data-icon="inline-start" />{/if}
 					{value ? m.media_replace() : m.media_upload()}
 					<input type="file" accept={ACCEPT.image} class="sr-only" disabled={disabled || uploading} onchange={upload} />
 				</label>
-				<Button variant="outline" size="sm" {disabled} onclick={() => ( picking = true )}>{m.media_choose()}</Button>
+				<Button variant="outline" size="sm" {disabled} onclick={() => (picking = true)}>{m.media_choose()}</Button>
 				{#if value}
-					<Button variant="ghost" size="sm" {disabled} onclick={() => set( undefined )}>{m.media_remove()}</Button>
+					<Button variant="ghost" size="sm" {disabled} onclick={() => set(undefined)}>{m.media_remove()}</Button>
 				{/if}
 			</div>
 			<p class="text-xs text-muted-foreground" aria-live="polite">{missing ? m.media_missing() : value ? '' : m.media_none()}</p>

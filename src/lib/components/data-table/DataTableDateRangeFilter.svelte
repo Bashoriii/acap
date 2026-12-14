@@ -16,47 +16,45 @@
 	let {
 		table,
 		columnId
-	} : {
-		table    : Table<DataTableFeatures, TData>
-		columnId : string
+	}: {
+		table: Table<DataTableFeatures, TData>
+		columnId: string
 	} = $props()
 
 	// Looked up without getColumn(), which logs an error for a missing column.
-	const column = $derived( table.getAllFlatColumns().find( ( candidate ) => candidate.id === columnId ) )
-	const value = $derived( column?.getFilterValue() as string[] | undefined )
-	const active = $derived( value?.length === 2 )
+	const column = $derived(table.getAllFlatColumns().find((candidate) => candidate.id === columnId))
+	const value = $derived(column?.getFilterValue() as string[] | undefined)
+	const active = $derived(value?.length === 2)
 
 	// What the calendar shows, including a half-picked range ( start chosen, end not yet ).
-	let draft = $state<DateRange>( { start: undefined, end: undefined } )
+	let draft = $state<DateRange>({ start: undefined, end: undefined })
 
 	// The table owns the filter: when it's set elsewhere ( from the URL ), show that range;
 	// when it's cleared elsewhere ( the toolbar's Reset ), drop a completed draft so the
 	// calendar doesn't keep showing the old one. Reads `value`, writes `draft` untracked —
 	// it can't retrigger itself.
-	$effect( () => {
+	$effect(() => {
 		const range = value
 
-		untrack( () => {
-			if ( range?.length === 2 ) {
-				if ( draft.start?.toString() !== range[ 0 ] || draft.end?.toString() !== range[ 1 ] )
-					draft = { start: parseDate( range[ 0 ] ), end: parseDate( range[ 1 ] ) }
-			} else if ( draft.start && draft.end )
-				draft = { start: undefined, end: undefined }
-		} )
-	} )
+		untrack(() => {
+			if (range?.length === 2) {
+				if (draft.start?.toString() !== range[0] || draft.end?.toString() !== range[1]) draft = { start: parseDate(range[0]), end: parseDate(range[1]) }
+			} else if (draft.start && draft.end) draft = { start: undefined, end: undefined }
+		})
+	})
 
 	const short = { day: 'numeric', month: 'short' } as const
-	const label = $derived( active && draft.start && draft.end
-		? `${ date( draft.start.toDate( APP.timeZone ), short ) } – ${ date( draft.end.toDate( APP.timeZone ), short ) }`
-		: m.table_date() )
+	const label = $derived(
+		active && draft.start && draft.end ? `${date(draft.start.toDate(APP.timeZone), short)} – ${date(draft.end.toDate(APP.timeZone), short)}` : m.table_date()
+	)
 
-	function onRangeChange( range : DateRange ) : void {
-		column?.setFilterValue( range.start && range.end ? [ range.start.toString(), range.end.toString() ] : undefined )
+	function onRangeChange(range: DateRange): void {
+		column?.setFilterValue(range.start && range.end ? [range.start.toString(), range.end.toString()] : undefined)
 	}
 
-	function clear() : void {
+	function clear(): void {
 		draft = { start: undefined, end: undefined }
-		column?.setFilterValue( undefined )
+		column?.setFilterValue(undefined)
 	}
 </script>
 
@@ -64,7 +62,7 @@
 	<div class="flex items-center gap-1">
 		<Popover.Root>
 			<Popover.Trigger>
-				{#snippet child( { props } )}
+				{#snippet child({ props })}
 					<Button {...props} variant="outline" size="sm" class="h-8 border-dashed">
 						<CalendarPlusIcon />
 						{label}

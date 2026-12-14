@@ -7,18 +7,18 @@
 		name,
 		logo,
 		href = '/'
-	} : {
-		name    : string
+	}: {
+		name: string
 		// Image URL. Without one, initials fill the same square so the row keeps its shape.
-		logo ?  : string | null
-		href ?  : string
+		logo?: string | null
+		href?: string
 	} = $props()
 </script>
 
 <Sidebar.Menu>
 	<Sidebar.MenuItem>
 		<Sidebar.MenuButton size="lg">
-			{#snippet child( { props } )}
+			{#snippet child({ props })}
 				<!-- eslint-disable-next-line svelte/no-navigation-without-resolve -- caller-supplied full path -->
 				<a {href} {...props}>
 					<BrandMark {name} {logo} />

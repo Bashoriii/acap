@@ -23,44 +23,39 @@ const BAND_SPAN = 0.009
 const PLAIN_SCALE = 0.88
 
 // Title words without punctuation: "Members (Team)" → [ 'members', 'team' ].
-const wordsOf = ( title : string ) => title
-	.split( /\s+/ )
-	.map( ( word ) => word.replace( /[^\p{L}\p{N}]/gu, '' ) )
-	.filter( Boolean )
+const wordsOf = (title: string) =>
+	title
+		.split(/\s+/)
+		.map((word) => word.replace(/[^\p{L}\p{N}]/gu, ''))
+		.filter(Boolean)
 
 // Builds the filter for <Command.Root filter>. Items are keyed by href ( titles repeat ).
-export function navSearchFilter( entries : NavSearchEntry[] ) {
-	const titleOf = new Map( entries.map( ( entry ) => [ entry.href, entry.title.toLowerCase() ] ) )
-	const topLevel = new Set( entries.filter( ( entry ) => entry.topLevel ).map( ( entry ) => entry.href ) )
+export function navSearchFilter(entries: NavSearchEntry[]) {
+	const titleOf = new Map(entries.map((entry) => [entry.href, entry.title.toLowerCase()]))
+	const topLevel = new Set(entries.filter((entry) => entry.topLevel).map((entry) => entry.href))
 
-	return function navSearchScore( value : string, search : string, keywords ?: string[] ) : number {
+	return function navSearchScore(value: string, search: string, keywords?: string[]): number {
 		// `keywords` must be passed on, or every synonym is silently ignored.
-		const base = computeCommandScore( value, search, keywords )
+		const base = computeCommandScore(value, search, keywords)
 
-		if ( base <= MIN_SCORE )
-			return 0
+		if (base <= MIN_SCORE) return 0
 
 		const query = search.trim().toLowerCase()
-		const title = titleOf.get( value )
+		const title = titleOf.get(value)
 
-		if ( title === undefined || query === '' )
-			return base * PLAIN_SCALE
+		if (title === undefined || query === '') return base * PLAIN_SCALE
 
-		if ( title === query )
-			return EXACT_TITLE
+		if (title === query) return EXACT_TITLE
 
-		const words = wordsOf( title )
+		const words = wordsOf(title)
 
-		if ( topLevel.has( value ) && words.includes( query ) )
-			return TOP_LEVEL_WORD + base * BAND_SPAN
+		if (topLevel.has(value) && words.includes(query)) return TOP_LEVEL_WORD + base * BAND_SPAN
 
-		if ( words[ 0 ] === query )
-			return FIRST_WORD + base * BAND_SPAN
+		if (words[0] === query) return FIRST_WORD + base * BAND_SPAN
 
-		const acronym = words.map( ( word ) => word[ 0 ] ).join( '' )
+		const acronym = words.map((word) => word[0]).join('')
 
-		if ( acronym.length >= 2 && acronym === query )
-			return ACRONYM + base * BAND_SPAN
+		if (acronym.length >= 2 && acronym === query) return ACRONYM + base * BAND_SPAN
 
 		return base * PLAIN_SCALE
 	}

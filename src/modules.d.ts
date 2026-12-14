@@ -8,9 +8,9 @@ import type { ModuleId } from '#config/modules.js'
           __BUILT_MODULES__  → the whole map, and __CLIENT__ the client's name; read only by
                                #lib/modules. */
 declare global {
-	const MODULES : Readonly<Record<ModuleId, boolean>>
-	const __BUILT_MODULES__ : Readonly<Record<ModuleId, boolean>>
-	const __CLIENT__ : string
+	const MODULES: Readonly<Record<ModuleId, boolean>>
+	const __BUILT_MODULES__: Readonly<Record<ModuleId, boolean>>
+	const __CLIENT__: string
 }
 
 export {}

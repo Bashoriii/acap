@@ -5,7 +5,7 @@
 	import { m } from '#lib/paraglide/messages.js'
 	import type { UserRow } from '#lib/users.js'
 
-	let { user, you } : { user : UserRow, you : boolean } = $props()
+	let { user, you }: { user: UserRow; you: boolean } = $props()
 </script>
 
 <div class="flex items-center gap-3">
@@ -13,7 +13,7 @@
 		{#if user.image}
 			<Avatar.Image src={user.image} alt="" />
 		{/if}
-		<Avatar.Fallback class="text-xs font-medium">{initials( user.name )}</Avatar.Fallback>
+		<Avatar.Fallback class="text-xs font-medium">{initials(user.name)}</Avatar.Fallback>
 	</Avatar.Root>
 	<span class="truncate font-medium">{user.name}</span>
 	{#if you}

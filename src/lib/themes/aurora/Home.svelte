@@ -11,7 +11,7 @@
 	import Steps from './sections/Steps.svelte'
 	import Testimonials from './sections/Testimonials.svelte'
 
-	let { content } : { content : HomeContent } = $props()
+	let { content }: { content: HomeContent } = $props()
 </script>
 
 <!-- overflow-x-clip: the hero grid and glows bleed past the edges on purpose. -->

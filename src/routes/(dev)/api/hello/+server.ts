@@ -13,26 +13,25 @@ const PLANS = [
 ]
 
 export type HelloResponse = {
-	ok   : true
-	data : {
-		message  : string
-		locale   : string
-		servedAt : string
-		plans    : typeof PLANS
+	ok: true
+	data: {
+		message: string
+		locale: string
+		servedAt: string
+		plans: typeof PLANS
 	}
 }
 
-export const GET : RequestHandler = () => {
-	if ( !dev )
-		error( 404 )
+export const GET: RequestHandler = () => {
+	if (!dev) error(404)
 
-	return Response.json( {
-		ok  : true,
+	return Response.json({
+		ok: true,
 		data: {
-			message : m.api_greeting(),
-			locale  : getLocale(),
+			message: m.api_greeting(),
+			locale: getLocale(),
 			servedAt: new Date().toISOString(),
-			plans   : PLANS
+			plans: PLANS
 		}
-	} satisfies HelloResponse )
+	} satisfies HelloResponse)
 }

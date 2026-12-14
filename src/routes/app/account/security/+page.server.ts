@@ -12,31 +12,31 @@ import { mySignIns } from '#lib/server/sign-ins.js'
 import type { Actions, PageServerLoad } from './$types'
 
 // The password form, and this person's latest sign-ins ( the sign-in log module ).
-export const load : PageServerLoad = async( event ) => {
-	const { user } = await requireUser( event )
-	const signIns = MODULES.signins && await moduleActive( 'signins' ) ? await mySignIns( user.id ) : null
+export const load: PageServerLoad = async (event) => {
+	const { user } = await requireUser(event)
+	const signIns = MODULES.signins && (await moduleActive('signins')) ? await mySignIns(user.id) : null
 
-	return { form: await superValidate( valibot( passwordSchema ) ), signIns }
+	return { form: await superValidate(valibot(passwordSchema)), signIns }
 }
 
-export const actions : Actions = {
-	default: ( event ) => validateForm( event, passwordSchema, async( form ) => {
-		const { currentPassword, newPassword, revokeOtherSessions } = form.data
+export const actions: Actions = {
+	default: (event) =>
+		validateForm(event, passwordSchema, async (form) => {
+			const { currentPassword, newPassword, revokeOtherSessions } = form.data
 
-		// Passwords never travel back to the browser, whatever happens.
-		form.data = { ...form.data, currentPassword: '', newPassword: '', confirmPassword: '' }
+			// Passwords never travel back to the browser, whatever happens.
+			form.data = { ...form.data, currentPassword: '', newPassword: '', confirmPassword: '' }
 
-		try {
-			await auth().api.changePassword( { body: { currentPassword, newPassword, revokeOtherSessions }, headers: event.request.headers } )
-		} catch ( caught ) {
-			if ( isAuthError( caught, 'INVALID_PASSWORD' ) )
-				return setError( form, 'currentPassword', m.auth_wrong_password() )
+			try {
+				await auth().api.changePassword({ body: { currentPassword, newPassword, revokeOtherSessions }, headers: event.request.headers })
+			} catch (caught) {
+				if (isAuthError(caught, 'INVALID_PASSWORD')) return setError(form, 'currentPassword', m.auth_wrong_password())
 
-			return message( form, authErrorMessage( caught ), { status: 400 } )
-		}
+				return message(form, authErrorMessage(caught), { status: 400 })
+			}
 
-		await audit( event, { action: 'account.password' } )
+			await audit(event, { action: 'account.password' })
 
-		return message( form, m.app_password_changed() )
-	} )
+			return message(form, m.app_password_changed())
+		})
 }

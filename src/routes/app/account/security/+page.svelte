@@ -15,15 +15,14 @@
 	let { data } = $props()
 
 	// svelte-ignore state_referenced_locally
-	const form = superForm( data.form, {
-		validators: valibot( passwordSchema ),
-		onUpdated : ( { form: updated } ) => {
-			if ( updated.message )
-				( updated.valid ? toast.success : toast.error )( updated.message )
+	const form = superForm(data.form, {
+		validators: valibot(passwordSchema),
+		onUpdated: ({ form: updated }) => {
+			if (updated.message) (updated.valid ? toast.success : toast.error)(updated.message)
 		}
-	} )
+	})
 	const { form: values, errors, submitting, enhance } = form
-	const shown = ( messages ?: string[] ) => messages?.map( ( text ) => ( { message: text } ) )
+	const shown = (messages?: string[]) => messages?.map((text) => ({ message: text }))
 </script>
 
 <svelte:head>
@@ -42,19 +41,40 @@
 			<Field.Group>
 				<Field.Field data-invalid={$errors.currentPassword ? true : undefined}>
 					<Field.Label for="currentPassword">{m.app_current_password()}</Field.Label>
-					<Input id="currentPassword" name="currentPassword" type="password" autocomplete="current-password" bind:value={$values.currentPassword} aria-invalid={$errors.currentPassword ? true : undefined} />
-					<Field.Error errors={shown( $errors.currentPassword )} />
+					<Input
+						id="currentPassword"
+						name="currentPassword"
+						type="password"
+						autocomplete="current-password"
+						bind:value={$values.currentPassword}
+						aria-invalid={$errors.currentPassword ? true : undefined}
+					/>
+					<Field.Error errors={shown($errors.currentPassword)} />
 				</Field.Field>
 				<Field.Field data-invalid={$errors.newPassword ? true : undefined}>
 					<Field.Label for="newPassword">{m.app_new_password()}</Field.Label>
-					<Input id="newPassword" name="newPassword" type="password" autocomplete="new-password" bind:value={$values.newPassword} aria-invalid={$errors.newPassword ? true : undefined} />
+					<Input
+						id="newPassword"
+						name="newPassword"
+						type="password"
+						autocomplete="new-password"
+						bind:value={$values.newPassword}
+						aria-invalid={$errors.newPassword ? true : undefined}
+					/>
 					<Field.Description>{m.auth_password_hint()}</Field.Description>
-					<Field.Error errors={shown( $errors.newPassword )} />
+					<Field.Error errors={shown($errors.newPassword)} />
 				</Field.Field>
 				<Field.Field data-invalid={$errors.confirmPassword ? true : undefined}>
 					<Field.Label for="confirmPassword">{m.app_confirm_password()}</Field.Label>
-					<Input id="confirmPassword" name="confirmPassword" type="password" autocomplete="new-password" bind:value={$values.confirmPassword} aria-invalid={$errors.confirmPassword ? true : undefined} />
-					<Field.Error errors={shown( $errors.confirmPassword )} />
+					<Input
+						id="confirmPassword"
+						name="confirmPassword"
+						type="password"
+						autocomplete="new-password"
+						bind:value={$values.confirmPassword}
+						aria-invalid={$errors.confirmPassword ? true : undefined}
+					/>
+					<Field.Error errors={shown($errors.confirmPassword)} />
 				</Field.Field>
 				<Field.Field orientation="horizontal">
 					<Checkbox id="revokeOtherSessions" name="revokeOtherSessions" bind:checked={$values.revokeOtherSessions} />

@@ -6,6 +6,6 @@ import { full } from '../presets/full.ts'
         config/clients/<name>.ts and sets CLIENT=<name> ( for dev and for the build ):
 
           export default defineClient( { extends: core, modules: { media: true, mail: true, editor: true } } ) */
-export default defineClient( {
+export default defineClient({
 	extends: full
-} )
+})

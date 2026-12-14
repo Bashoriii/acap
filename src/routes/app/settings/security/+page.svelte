@@ -20,29 +20,28 @@
 	let { data } = $props()
 
 	// svelte-ignore state_referenced_locally
-	const form = superForm( data.form, {
-		validators: valibot( captchaSettingsSchema ),
-		resetForm : false,
-		onUpdated : ( { form: updated } ) => {
-			if ( updated.valid && updated.message )
-				toast.success( updated.message )
+	const form = superForm(data.form, {
+		validators: valibot(captchaSettingsSchema),
+		resetForm: false,
+		onUpdated: ({ form: updated }) => {
+			if (updated.valid && updated.message) toast.success(updated.message)
 		}
-	} )
+	})
 	const { form: values, errors, tainted, submitting, enhance } = form
-	const dirty = $derived( form.isTainted( $tainted ) )
-	const shown = ( messages ?: string[] ) => messages?.map( ( text ) => ( { message: text } ) )
+	const dirty = $derived(form.isTainted($tainted))
+	const shown = (messages?: string[]) => messages?.map((text) => ({ message: text }))
 
-	const about : Record<CaptchaProvider, () => string> = {
+	const about: Record<CaptchaProvider, () => string> = {
 		turnstile: m.captcha_about_turnstile,
 		recaptcha: m.captcha_about_recaptcha,
-		hcaptcha : m.captcha_about_hcaptcha
+		hcaptcha: m.captcha_about_hcaptcha
 	}
 
 	// The preview: the widget as the sign-in page draws it, and its answer checked with the
 	// saved keys.
 	let widget = $state<CaptchaWidget>()
-	let testing = $state( false )
-	let result = $state<{ ok : boolean, text : string }>()
+	let testing = $state(false)
+	let result = $state<{ ok: boolean; text: string }>()
 
 	async function test() {
 		testing = true
@@ -50,12 +49,15 @@
 
 		const body = new FormData()
 
-		body.set( 'token', await widget?.getToken() ?? '' )
+		body.set('token', (await widget?.getToken()) ?? '')
 
-		const response = await fetch( '?/test', { method: 'POST', body, headers: { 'x-sveltekit-action': 'true' } } )
-		const answer = deserialize( await response.text() )
+		const response = await fetch('?/test', { method: 'POST', body, headers: { 'x-sveltekit-action': 'true' } })
+		const answer = deserialize(await response.text())
 
-		result = answer.type === 'success' || answer.type === 'failure' ? ( answer.data as { test : { ok : boolean, text : string } } ).test : { ok: false, text: m.captcha_test_failed() }
+		result =
+			answer.type === 'success' || answer.type === 'failure'
+				? (answer.data as { test: { ok: boolean; text: string } }).test
+				: { ok: false, text: m.captcha_test_failed() }
 		widget?.reset()
 		testing = false
 	}
@@ -106,11 +108,11 @@
 
 			<fieldset class="grid gap-2 sm:grid-cols-3">
 				<legend class="mb-2 text-sm font-medium">{m.captcha_provider()}</legend>
-				{#each CAPTCHA_PROVIDER_IDS as provider ( provider )}
-					<label class={cn( 'flex flex-col gap-0.5 rounded-lg border px-3 py-2.5 has-checked:border-foreground has-checked:bg-muted/50', option )}>
+				{#each CAPTCHA_PROVIDER_IDS as provider (provider)}
+					<label class={cn('flex flex-col gap-0.5 rounded-lg border px-3 py-2.5 has-checked:border-foreground has-checked:bg-muted/50', option)}>
 						<input type="radio" name="provider" value={provider} bind:group={$values.provider} class="sr-only" />
-						<span class="text-sm font-medium">{CAPTCHA_PROVIDERS[ provider ].label}</span>
-						<span class="text-xs text-muted-foreground">{about[ provider ]()}</span>
+						<span class="text-sm font-medium">{CAPTCHA_PROVIDERS[provider].label}</span>
+						<span class="text-xs text-muted-foreground">{about[provider]()}</span>
 					</label>
 				{/each}
 			</fieldset>
@@ -119,24 +121,44 @@
 				<Field.Group class="grid gap-4 sm:grid-cols-2">
 					<Field.Field data-invalid={$errors.siteKey ? true : undefined}>
 						<Field.Label for="siteKey">{m.captcha_site_key()}</Field.Label>
-						<Input id="siteKey" name="siteKey" autocomplete="off" spellcheck="false" bind:value={$values.siteKey} aria-invalid={$errors.siteKey ? true : undefined} />
-						<Field.Error errors={shown( $errors.siteKey )} />
+						<Input
+							id="siteKey"
+							name="siteKey"
+							autocomplete="off"
+							spellcheck="false"
+							bind:value={$values.siteKey}
+							aria-invalid={$errors.siteKey ? true : undefined}
+						/>
+						<Field.Error errors={shown($errors.siteKey)} />
 					</Field.Field>
 					<Field.Field data-invalid={$errors.secret ? true : undefined}>
 						<Field.Label for="secret">{m.captcha_secret()}</Field.Label>
-						<Input id="secret" name="secret" type="password" autocomplete="new-password" placeholder={data.hasSecret ? m.captcha_secret_kept() : ''} bind:value={$values.secret} aria-invalid={$errors.secret ? true : undefined} />
-						<Field.Error errors={shown( $errors.secret )} />
+						<Input
+							id="secret"
+							name="secret"
+							type="password"
+							autocomplete="new-password"
+							placeholder={data.hasSecret ? m.captcha_secret_kept() : ''}
+							bind:value={$values.secret}
+							aria-invalid={$errors.secret ? true : undefined}
+						/>
+						<Field.Error errors={shown($errors.secret)} />
 					</Field.Field>
 				</Field.Group>
-				<a href={CAPTCHA_PROVIDERS[ $values.provider ].console} target="_blank" rel="noreferrer" class="inline-flex w-fit items-center gap-1.5 text-sm text-muted-foreground underline-offset-4 hover:text-foreground hover:underline">
-					{m.captcha_get_keys( { provider: CAPTCHA_PROVIDERS[ $values.provider ].label } )}<ExternalLinkIcon class="size-3.5" />
+				<a
+					href={CAPTCHA_PROVIDERS[$values.provider].console}
+					target="_blank"
+					rel="noreferrer"
+					class="inline-flex w-fit items-center gap-1.5 text-sm text-muted-foreground underline-offset-4 hover:text-foreground hover:underline"
+				>
+					{m.captcha_get_keys({ provider: CAPTCHA_PROVIDERS[$values.provider].label })}<ExternalLinkIcon class="size-3.5" />
 				</a>
 			</div>
 
 			<fieldset class="flex flex-col gap-2">
 				<legend class="mb-2 text-sm font-medium">{m.captcha_mode()}</legend>
-				{#each [ 'adaptive', 'always' ] as const as mode ( mode )}
-					<label class={cn( 'flex flex-col gap-0.5 rounded-lg border px-3 py-2.5 has-checked:border-foreground has-checked:bg-muted/50', option )}>
+				{#each ['adaptive', 'always'] as const as mode (mode)}
+					<label class={cn('flex flex-col gap-0.5 rounded-lg border px-3 py-2.5 has-checked:border-foreground has-checked:bg-muted/50', option)}>
 						<input type="radio" name="mode" value={mode} bind:group={$values.mode} class="sr-only" />
 						<span class="text-sm font-medium">{mode === 'adaptive' ? m.captcha_mode_adaptive() : m.captcha_mode_always()}</span>
 						<span class="text-xs text-muted-foreground">{mode === 'adaptive' ? m.captcha_mode_adaptive_desc() : m.captcha_mode_always_desc()}</span>
@@ -146,8 +168,16 @@
 			{#if $values.mode === 'adaptive'}
 				<Field.Field class="max-w-60" data-invalid={$errors.triggerAfter ? true : undefined}>
 					<Field.Label for="triggerAfter">{m.captcha_trigger()}</Field.Label>
-					<Input id="triggerAfter" name="triggerAfter" type="number" min="1" max="20" bind:value={$values.triggerAfter} aria-invalid={$errors.triggerAfter ? true : undefined} />
-					<Field.Error errors={shown( $errors.triggerAfter )} />
+					<Input
+						id="triggerAfter"
+						name="triggerAfter"
+						type="number"
+						min="1"
+						max="20"
+						bind:value={$values.triggerAfter}
+						aria-invalid={$errors.triggerAfter ? true : undefined}
+					/>
+					<Field.Error errors={shown($errors.triggerAfter)} />
 				</Field.Field>
 			{:else}
 				<input type="hidden" name="triggerAfter" value={$values.triggerAfter} />
@@ -162,7 +192,7 @@
 		</Card.Header>
 		<Card.Content class="flex flex-col items-start gap-4">
 			{#if $values.siteKey}
-				{#key `${ $values.provider }:${ $values.siteKey }`}
+				{#key `${$values.provider}:${$values.siteKey}`}
 					<CaptchaWidget bind:this={widget} provider={$values.provider} siteKey={$values.siteKey} action="test" />
 				{/key}
 				<div class="flex flex-wrap items-center gap-3">
@@ -170,7 +200,7 @@
 					{#if dirty}
 						<span class="text-xs text-muted-foreground">{m.captcha_test_save_first()}</span>
 					{:else if result}
-						<span class={cn( 'text-sm', !result.ok && 'text-destructive' )} role="status">{result.text}</span>
+						<span class={cn('text-sm', !result.ok && 'text-destructive')} role="status">{result.text}</span>
 					{/if}
 				</div>
 			{:else}

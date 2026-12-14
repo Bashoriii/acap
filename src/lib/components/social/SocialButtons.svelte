@@ -7,11 +7,15 @@
 	/* ―― » "Continue with …" under the sign-in and sign-up forms, one per provider this
 	        deployment offers. A plain form posting to /login/social, so it works without
 	        JavaScript; that endpoint sends the browser on to the provider. */
-	let { providers, redirectTo, action = '/login/social' } : {
-		providers     : SocialProvider[]
+	let {
+		providers,
+		redirectTo,
+		action = '/login/social'
+	}: {
+		providers: SocialProvider[]
 		// Where to land after signing in ( a path in this app ).
-		redirectTo ?  : string | null
-		action ?      : string
+		redirectTo?: string | null
+		action?: string
 	} = $props()
 </script>
 
@@ -22,10 +26,10 @@
 		</div>
 		<form method="POST" {action} class="flex flex-col gap-2">
 			{#if redirectTo}<input type="hidden" name="redirectTo" value={redirectTo} />{/if}
-			{#each providers as provider ( provider )}
+			{#each providers as provider (provider)}
 				<Button type="submit" name="provider" value={provider} variant="outline" class="w-full">
 					<SocialIcon {provider} />
-					{m.auth_continue_with( { provider: SOCIAL_LABELS[ provider ] } )}
+					{m.auth_continue_with({ provider: SOCIAL_LABELS[provider] })}
 				</Button>
 			{/each}
 		</form>

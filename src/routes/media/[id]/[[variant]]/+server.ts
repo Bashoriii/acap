@@ -10,29 +10,26 @@ import type { RequestHandler } from './$types'
         again takes up to that long to reach every cache. Private ones are never stored:
         access can end, and the computer may be shared. `sandbox` CSP: should a file ever
         be opened as a page, it can run nothing. */
-export const GET : RequestHandler = async( event ) => {
+export const GET: RequestHandler = async (event) => {
 	const variant = event.params.variant
 
-	if ( variant !== undefined && variant !== 'thumb' && variant !== 'medium' )
-		error( 404 )
+	if (variant !== undefined && variant !== 'thumb' && variant !== 'medium') error(404)
 
-	const media = /^[0-9a-f-]{36}$/.test( event.params.id ) ? await readMedia( event.params.id, variant ) : null
+	const media = /^[0-9a-f-]{36}$/.test(event.params.id) ? await readMedia(event.params.id, variant) : null
 
-	if ( !media )
-		error( 404 )
+	if (!media) error(404)
 
-	if ( !media.public )
-		await requireApiPermission( event, { media: [ 'list' ] } )
+	if (!media.public) await requireApiPermission(event, { media: ['list'] })
 
-	return new Response( media.body(), {
+	return new Response(media.body(), {
 		headers: {
-			'content-type'           : media.mime,
-			'content-length'         : String( media.size ),
-			'cache-control'          : media.public ? 'public, max-age=86400' : 'private, no-store',
-			'content-security-policy': 'default-src \'none\'; sandbox',
+			'content-type': media.mime,
+			'content-length': String(media.size),
+			'cache-control': media.public ? 'public, max-age=86400' : 'private, no-store',
+			'content-security-policy': "default-src 'none'; sandbox",
 			// Images show in place; documents always download, under the name they came with
 			// but the extension of what they are.
-			'content-disposition'    : `${ media.kind === 'image' ? 'inline' : 'attachment' }; filename*=UTF-8''${ encodeURIComponent( downloadName( media.name, media.mime ) ) }`
+			'content-disposition': `${media.kind === 'image' ? 'inline' : 'attachment'}; filename*=UTF-8''${encodeURIComponent(downloadName(media.name, media.mime))}`
 		}
-	} )
+	})
 }

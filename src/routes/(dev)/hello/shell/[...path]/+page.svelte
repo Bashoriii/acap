@@ -7,8 +7,8 @@
 	let { data } = $props()
 
 	const nav = demoNav()
-	const trail = $derived( navTrail( nav, page.url.pathname ) )
-	const title = $derived( trail.at( -1 )?.title ?? m.demo_shell_fallback() )
+	const trail = $derived(navTrail(nav, page.url.pathname))
+	const title = $derived(trail.at(-1)?.title ?? m.demo_shell_fallback())
 </script>
 
 <svelte:head>
@@ -30,7 +30,7 @@
 
 <!-- Placeholder blocks ( shadcn's sidebar demo layout ); tall enough to scroll. -->
 <div class="grid auto-rows-min gap-4 md:grid-cols-3">
-	{#each [ 1, 2, 3 ] as block ( block )}
+	{#each [1, 2, 3] as block (block)}
 		<div class="bg-muted/50 aspect-video rounded-xl"></div>
 	{/each}
 </div>

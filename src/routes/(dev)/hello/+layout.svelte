@@ -10,7 +10,7 @@
 
 	// One entry per playground page. Component names stay untranslated. A module's pages
 	// show only when this build ships it ( their routes are stubs otherwise ).
-	const all : { href : string, label : string, module ?: ModuleId }[] = [
+	const all: { href: string; label: string; module?: ModuleId }[] = [
 		{ href: '/hello', label: m.nav_overview() },
 		{ href: '/hello/save-bar', label: 'SaveBar' },
 		{ href: '/hello/data-table', label: 'DataTable' },
@@ -33,7 +33,7 @@
 		{ href: '/hello/seo', label: m.demo_seo_title(), module: 'site' },
 		{ href: '/hello/help', label: m.help_title(), module: 'help' }
 	]
-	const pages = all.filter( ( item ) => !item.module || isBuilt( item.module ) )
+	const pages = all.filter((item) => !item.module || isBuilt(item.module))
 </script>
 
 <!-- pb-32 keeps the last card clear of floating bars. -->
@@ -56,14 +56,9 @@
 		</div>
 
 		<nav class="flex flex-wrap gap-1" aria-label={m.hello_title()}>
-			{#each pages as item ( item.href )}
+			{#each pages as item (item.href)}
 				{@const current = page.url.pathname === item.href}
-				<Button
-					href={item.href}
-					size="sm"
-					variant={current ? 'secondary' : 'ghost'}
-					aria-current={current ? 'page' : undefined}
-				>
+				<Button href={item.href} size="sm" variant={current ? 'secondary' : 'ghost'} aria-current={current ? 'page' : undefined}>
 					{item.label}
 				</Button>
 			{/each}

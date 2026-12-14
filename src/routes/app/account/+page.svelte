@@ -16,30 +16,29 @@
 	let { data, form: action } = $props()
 
 	// svelte-ignore state_referenced_locally
-	const form = superForm( data.form, {
-		validators: valibot( profileSchema ),
-		resetForm : false,
+	const form = superForm(data.form, {
+		validators: valibot(profileSchema),
+		resetForm: false,
 		// The layout shows the name too: reload it after a save.
 		invalidateAll: true,
-		onUpdated  : ( { form: updated } ) => {
-			if ( updated.valid && updated.message )
-				toast.success( updated.message )
+		onUpdated: ({ form: updated }) => {
+			if (updated.valid && updated.message) toast.success(updated.message)
 		}
-	} )
+	})
 	const { form: values, errors, tainted, submitting, enhance } = form
-	const shown = ( messages ?: string[] ) => messages?.map( ( text ) => ( { message: text } ) )
+	const shown = (messages?: string[]) => messages?.map((text) => ({ message: text }))
 
 	// The sidebar shows the picture too: reload after a change.
-	async function uploadAvatar( picture : Blob ) {
+	async function uploadAvatar(picture: Blob) {
 		const body = new FormData()
 
-		body.set( 'file', picture, 'avatar.webp' )
-		await http.post( '/api/account/avatar', body )
+		body.set('file', picture, 'avatar.webp')
+		await http.post('/api/account/avatar', body)
 		await refreshAll()
 	}
 
 	async function removeAvatar() {
-		await http.delete( '/api/account/avatar' )
+		await http.delete('/api/account/avatar')
 		await refreshAll()
 	}
 </script>
@@ -73,7 +72,7 @@
 				<Field.Field data-invalid={$errors.name ? true : undefined}>
 					<Field.Label for="name">{m.auth_name()}</Field.Label>
 					<Input id="name" name="name" autocomplete="name" bind:value={$values.name} aria-invalid={$errors.name ? true : undefined} />
-					<Field.Error errors={shown( $errors.name )} />
+					<Field.Error errors={shown($errors.name)} />
 				</Field.Field>
 				<Field.Field>
 					<Field.Label for="email">{m.auth_email()}</Field.Label>
@@ -84,9 +83,9 @@
 		</Card.Content>
 	</Card.Root>
 
-	<SaveBar show={form.isTainted( $tainted )} saving={$submitting} saveType="submit" ondiscard={() => form.reset()} />
+	<SaveBar show={form.isTainted($tainted)} saving={$submitting} saveType="submit" ondiscard={() => form.reset()} />
 </form>
 
 {#if MODULES.social}
-	<ConnectedAccounts accounts={data.accounts} canDisconnect={data.canDisconnect} message={action?.social ?? ( data.linkError ? m.social_link_failed() : null )} />
+	<ConnectedAccounts accounts={data.accounts} canDisconnect={data.canDisconnect} message={action?.social ?? (data.linkError ? m.social_link_failed() : null)} />
 {/if}

@@ -16,88 +16,85 @@
 		delay = 80,
 		label = m.shell_loading(),
 		class: className
-	} : {
+	}: {
 		// Drive the bar manually. Omit to follow SvelteKit navigation.
-		active ? : boolean
+		active?: boolean
 		// Grace period before drawing, in ms. Keep it short: the timer fires late under
 		// a busy main thread, so a longer one silently skips the 200–300ms loads.
-		delay ?  : number
+		delay?: number
 		// Announced to screen readers while the bar is up.
-		label ?  : string
-		class ?  : string
+		label?: string
+		class?: string
 	} = $props()
 
 	// The creep never passes 92%: only the page arriving moves it to 100.
 	const CEILING = 92
 	const TICK = 240
 
-	const busy = $derived( active ?? ( navigating.to !== null && !shallow() ) )
+	const busy = $derived(active ?? (navigating.to !== null && !shallow()))
 
-	let visible = $state( false )
-	let closing = $state( false )
-	let value = $state( 0 )
+	let visible = $state(false)
+	let closing = $state(false)
+	let value = $state(0)
 
-	$effect( () => {
-		if ( busy ) {
+	$effect(() => {
+		if (busy) {
 			// Continue a still-fading bar instead of restarting it, unless it had landed.
-			const restart = untrack( () => !visible || closing || value >= CEILING )
+			const restart = untrack(() => !visible || closing || value >= CEILING)
 
 			closing = false
 
 			let started = false
 
-			const show = setTimeout( () => {
-				if ( restart )
-					value = 12
+			const show = setTimeout(() => {
+				if (restart) value = 12
 
 				started = true
 				visible = true
-			}, delay )
+			}, delay)
 
-			const tick = setInterval( () => {
-				if ( started )
-					value += ( CEILING - value ) * 0.16
-			}, TICK )
+			const tick = setInterval(() => {
+				if (started) value += (CEILING - value) * 0.16
+			}, TICK)
 
 			return () => {
-				clearTimeout( show )
-				clearInterval( tick )
+				clearTimeout(show)
+				clearInterval(tick)
 			}
 		}
 
 		// The navigation beat the grace period: nothing was drawn.
-		if ( untrack( () => !visible ) )
-			return
+		if (untrack(() => !visible)) return
 
 		// Land on 100%, fade, then unmount — timer-driven, not an outro, because outros
 		// don't tick in a hidden tab and the bar would never leave the DOM.
 		value = 100
 
-		const fadeAt = setTimeout( () => {
+		const fadeAt = setTimeout(() => {
 			closing = true
-		}, 180 )
+		}, 180)
 
-		const hide = setTimeout( () => {
+		const hide = setTimeout(() => {
 			visible = false
 			closing = false
 			value = 0
-		}, 400 )
+		}, 400)
 
 		return () => {
-			clearTimeout( fadeAt )
-			clearTimeout( hide )
+			clearTimeout(fadeAt)
+			clearTimeout(hide)
 		}
-	} )
+	})
 
 	// Reduced motion drops the easing, never the bar: the feedback still matters.
-	const eased = $derived( !prefersReducedMotion.current )
+	const eased = $derived(!prefersReducedMotion.current)
 
 	// The fill is a transform ( compositor-driven ) rather than a width, so it keeps
 	// moving through the main-thread work it is reporting on. The counter-translated
 	// child keeps any gradient pinned to the viewport while the clip uncovers it.
-	const offset = $derived( `translateX(${ value - 100 }%)` )
-	const cancel = $derived( `translateX(${ 100 - value }%)` )
-	const glide = $derived( eased ? `transition: transform ${ TICK }ms linear` : '' )
+	const offset = $derived(`translateX(${value - 100}%)`)
+	const cancel = $derived(`translateX(${100 - value}%)`)
+	const glide = $derived(eased ? `transition: transform ${TICK}ms linear` : '')
 </script>
 
 <!-- Mounted up front: an aria-live region inserted with its message can be missed. -->
@@ -109,12 +106,7 @@
 	<!-- Above everything ( it reports on the whole window ) and click-through. -->
 	<div
 		data-slot="nav-progress"
-		class={cn(
-			'pointer-events-none fixed inset-x-0 top-0 z-100 h-0.5',
-			eased && 'transition-opacity duration-200 ease-out',
-			closing && 'opacity-0',
-			className
-		)}
+		class={cn('pointer-events-none fixed inset-x-0 top-0 z-100 h-0.5', eased && 'transition-opacity duration-200 ease-out', closing && 'opacity-0', className)}
 		style="--nav-progress: {value / 100}"
 		aria-hidden="true"
 	>

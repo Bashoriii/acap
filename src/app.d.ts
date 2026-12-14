@@ -4,14 +4,14 @@ declare global {
 	namespace App {
 		// `errors`: per-field messages from a validation failure ( readJson ).
 		interface Error {
-			message  : string
-			errors ? : Record<string, string[]>
+			message: string
+			errors?: Record<string, string[]>
 		}
 		interface Locals {
 			// This request's tenant, looked up on first call ( see hooks.server.ts ).
-			tenant  : () => Promise<import( '#lib/server/db/index.js' ).TenantRef>
+			tenant: () => Promise<import('#lib/server/db/index.js').TenantRef>
 			// The signed-in session or null, looked up on first call. Prefer the guards.
-			session : () => Promise<import( '#lib/server/auth.js' ).Session | null>
+			session: () => Promise<import('#lib/server/auth.js').Session | null>
 		}
 		// interface PageData {}
 		// interface PageState {}

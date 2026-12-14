@@ -6,9 +6,9 @@
 	import type { Site } from '../contract'
 	import Mark from './Mark.svelte'
 
-	let { site } : { site : Site } = $props()
+	let { site }: { site: Site } = $props()
 
-	let scrollY = $state( 0 )
+	let scrollY = $state(0)
 	// A native modal <dialog>: focus stays inside, Escape closes it, and it inherits the
 	// theme's variables ( a portal to <body> would leave the .theme-aurora scope ).
 	let menu = $state<HTMLDialogElement>()
@@ -28,7 +28,7 @@
 	</a>
 
 	<nav class="hidden items-center gap-9 md:flex">
-		{#each site.nav as link ( link.href )}
+		{#each site.nav as link (link.href)}
 			<a href={link.href} class="text-[13px] tracking-[0.01em] text-muted-foreground transition-colors duration-200 hover:text-foreground">{link.label}</a>
 		{/each}
 	</nav>
@@ -41,7 +41,8 @@
 		<a
 			href={site.start.href}
 			class="hidden items-center rounded-full border border-white/14 bg-white/3 px-4.5 py-2.25 text-[13px] font-medium text-(--soft) transition-all duration-200 hover:border-(--teal)/40 hover:bg-(--teal)/10 hover:text-white md:flex"
-		>{site.start.label}</a>
+			>{site.start.label}</a
+		>
 		<button
 			type="button"
 			onclick={() => menu?.showModal()}
@@ -70,14 +71,18 @@
 		</button>
 	</div>
 	<nav class="flex flex-col">
-		{#each site.nav as link ( link.href )}
-			<a href={link.href} onclick={() => menu?.close()} class="border-b border-white/6 py-3.5 font-serif text-[34px] font-light text-foreground">{link.label}</a>
+		{#each site.nav as link (link.href)}
+			<a href={link.href} onclick={() => menu?.close()} class="border-b border-white/6 py-3.5 font-serif text-[34px] font-light text-foreground">{link.label}</a
+			>
 		{/each}
 	</nav>
 	<div class="mt-8 flex flex-col gap-3">
-		<a href={site.start.href} onclick={() => menu?.close()} class="rounded-full bg-foreground py-3.5 text-center font-medium text-(--ink)">{site.start.label}</a>
+		<a href={site.start.href} onclick={() => menu?.close()} class="rounded-full bg-foreground py-3.5 text-center font-medium text-(--ink)">{site.start.label}</a
+		>
 		{#if site.start.href !== site.signIn.href}
-			<a href={site.signIn.href} onclick={() => menu?.close()} class="rounded-full border border-white/14 py-3.5 text-center font-medium text-foreground">{site.signIn.label}</a>
+			<a href={site.signIn.href} onclick={() => menu?.close()} class="rounded-full border border-white/14 py-3.5 text-center font-medium text-foreground"
+				>{site.signIn.label}</a
+			>
 		{/if}
 		<div class="mt-4 self-center"><LocaleSwitcher size="sm" /></div>
 	</div>

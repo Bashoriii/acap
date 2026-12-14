@@ -4,7 +4,7 @@
 	import Eyebrow from '../Eyebrow.svelte'
 	import Lines from '../Lines.svelte'
 
-	let { steps } : { steps : HomeContent['steps'] } = $props()
+	let { steps }: { steps: HomeContent['steps'] } = $props()
 </script>
 
 <section id="how" class="relative scroll-mt-20 border-t border-white/5.5">
@@ -15,7 +15,11 @@
 				<Lines text={steps.title} />
 			</h2>
 			<p use:reveal={{ delay: 110 }} class="mt-5.5 max-w-105 text-[clamp(14px,1vw,15.5px)] leading-[1.74] text-muted-foreground">{steps.lead}</p>
-			<a use:reveal={{ delay: 150 }} href={steps.link.href} class="mt-7.5 inline-flex items-center gap-2.25 font-mono text-[13px] tracking-[0.04em] text-(--teal-soft) uppercase transition-all hover:gap-3.5">
+			<a
+				use:reveal={{ delay: 150 }}
+				href={steps.link.href}
+				class="mt-7.5 inline-flex items-center gap-2.25 font-mono text-[13px] tracking-[0.04em] text-(--teal-soft) uppercase transition-all hover:gap-3.5"
+			>
 				{steps.link.label} <span aria-hidden="true">→</span>
 			</a>
 		</div>
@@ -24,7 +28,7 @@
 		<div use:reveal={{ delay: 100 }} class="relative">
 			<div class="absolute top-2.5 bottom-2.5 left-2.75 w-px bg-linear-to-b from-(--teal)/55 to-(--teal)/5" aria-hidden="true"></div>
 			<ol>
-				{#each steps.items as step ( step.title )}
+				{#each steps.items as step (step.title)}
 					<li class="relative flex gap-5.5 pb-6.5 last:pb-0">
 						<div class="flex flex-[0_0_24px] justify-center pt-1.5" aria-hidden="true">
 							<div class="size-2.75 rounded-full bg-(--teal) shadow-[0_0_14px_rgba(86,231,209,0.85)]"></div>

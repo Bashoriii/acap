@@ -13,25 +13,29 @@
 
 	// Every theme side by side, without switching the client's theme and restarting. The list is also a
 	// type check: a theme that breaks the contract fails `bun run check` here.
-	const themes : ThemeModule[] = [ aurora, plain ]
+	const themes: ThemeModule[] = [aurora, plain]
 
-	let current = $state( themes[ 0 ].id )
-	let signUp = $state( false )
-	let logo = $state( false )
-	let details = $state( false )
+	let current = $state(themes[0].id)
+	let signUp = $state(false)
+	let logo = $state(false)
+	let details = $state(false)
 
 	// What a workspace sets in Settings → Public site: its own tagline, contact, links and pages.
-	const DEMO_SITE : PublicSite = {
+	const DEMO_SITE: PublicSite = {
 		tagline: 'Hand-built tools for small teams.',
-		email  : 'hello@example.com',
-		phone  : '+1 555 010 0100',
-		social : ( [ 'x', 'instagram', 'linkedin', 'github' ] as const ).map( ( network ) => ( { network, label: SOCIAL_NETWORKS[ network ], href: `https://example.com/${ network }` } ) ),
-		pages  : [ 'about', 'privacy', 'terms' ]
+		email: 'hello@example.com',
+		phone: '+1 555 010 0100',
+		social: (['x', 'instagram', 'linkedin', 'github'] as const).map((network) => ({
+			network,
+			label: SOCIAL_NETWORKS[network],
+			href: `https://example.com/${network}`
+		})),
+		pages: ['about', 'privacy', 'terms']
 	}
 
-	const theme = $derived( themes.find( ( item ) => item.id === current ) ?? themes[ 0 ] )
-	const site = $derived( siteChrome( { signUp, logo: logo ? DEMO_LOGO : null, site: details ? DEMO_SITE : null } ) )
-	const content = $derived( homeContent( { signUp } ) )
+	const theme = $derived(themes.find((item) => item.id === current) ?? themes[0])
+	const site = $derived(siteChrome({ signUp, logo: logo ? DEMO_LOGO : null, site: details ? DEMO_SITE : null }))
+	const content = $derived(homeContent({ signUp }))
 </script>
 
 <svelte:head>
@@ -47,10 +51,18 @@
 {/key}
 
 <!-- Outside the theme wrapper, so the controls keep the app's own look. -->
-<div class="fixed bottom-4 left-1/2 z-50 flex -translate-x-1/2 items-center gap-3 rounded-full border bg-background/95 p-1.5 pe-4 text-foreground shadow-lg backdrop-blur">
+<div
+	class="fixed bottom-4 left-1/2 z-50 flex -translate-x-1/2 items-center gap-3 rounded-full border bg-background/95 p-1.5 pe-4 text-foreground shadow-lg backdrop-blur"
+>
 	<Button href="/hello" variant="ghost" size="icon-sm" aria-label={m.hello_title()}><ArrowLeftIcon /></Button>
-	<ToggleGroup.Root type="single" size="sm" variant="outline" aria-label={m.demo_site_theme()} bind:value={() => current, ( value ) => value && ( current = value )}>
-		{#each themes as item ( item.id )}
+	<ToggleGroup.Root
+		type="single"
+		size="sm"
+		variant="outline"
+		aria-label={m.demo_site_theme()}
+		bind:value={() => current, (value) => value && (current = value)}
+	>
+		{#each themes as item (item.id)}
 			<ToggleGroup.Item value={item.id}>{item.id}</ToggleGroup.Item>
 		{/each}
 	</ToggleGroup.Root>

@@ -11,30 +11,36 @@
 	let { data } = $props()
 
 	// svelte-ignore state_referenced_locally
-	const source = new TableSource<UserRow>( { path: '/api/users', initial: data.users } )
+	const source = new TableSource<UserRow>({ path: '/api/users', initial: data.users })
 	const refresh = () => void source.refresh()
 
 	// svelte-ignore state_referenced_locally
-	const columns = userColumns( { me: data.me, onchange: refresh } )
+	const columns = userColumns({ me: data.me, onchange: refresh })
 	const filters = userFilters()
 	const search = userSearch()
 
-	const bulkActions : BulkAction<UserRow>[] = [ {
-		id     : 'delete',
-		label  : m.users_delete(),
-		icon   : TrashIcon,
-		variant: 'destructive',
-		confirm: { title: m.users_delete_many_title(), actionLabel: m.users_delete() },
-		run    : async( rows ) => {
-			// Your own row is skipped; the endpoint would refuse it anyway.
-			await runBulk( rows.filter( ( row ) => row.id !== data.me ), ( row ) => http.delete( `/api/users/${ row.id }` ), {
-				loading: m.users_working(),
-				success: ( count ) => m.users_deleted_many( { count } ),
-				error  : m.users_bulk_failed()
-			} )
-			refresh()
+	const bulkActions: BulkAction<UserRow>[] = [
+		{
+			id: 'delete',
+			label: m.users_delete(),
+			icon: TrashIcon,
+			variant: 'destructive',
+			confirm: { title: m.users_delete_many_title(), actionLabel: m.users_delete() },
+			run: async (rows) => {
+				// Your own row is skipped; the endpoint would refuse it anyway.
+				await runBulk(
+					rows.filter((row) => row.id !== data.me),
+					(row) => http.delete(`/api/users/${row.id}`),
+					{
+						loading: m.users_working(),
+						success: (count) => m.users_deleted_many({ count }),
+						error: m.users_bulk_failed()
+					}
+				)
+				refresh()
+			}
 		}
-	} ]
+	]
 </script>
 
 <svelte:head>
@@ -48,17 +54,7 @@
 		<HelpLink doc="invite-people" />
 	</div>
 
-	<DataTable
-		{source}
-		{columns}
-		{search}
-		{filters}
-		dateRange={{ columnId: 'createdAt' }}
-		enableSelection
-		{bulkActions}
-		exportTitle={m.app_nav_users()}
-		syncUrl
-	>
+	<DataTable {source} {columns} {search} {filters} dateRange={{ columnId: 'createdAt' }} enableSelection {bulkActions} exportTitle={m.app_nav_users()} syncUrl>
 		{#snippet toolbarActions()}
 			<AddUserDialog canInvite={data.canInvite} onadded={refresh} />
 		{/snippet}

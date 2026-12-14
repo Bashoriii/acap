@@ -14,41 +14,45 @@
 
 	// Pick one image from the library, or upload one and pick it ( billing-app's field
 	// needed a source; this gives it the whole library ).
-	let { open = $bindable( false ), endpoint = '/api/media', onpick } : {
-		open ?     : boolean
-		endpoint ? : string
-		onpick     : ( row : MediaRow ) => void
+	let {
+		open = $bindable(false),
+		endpoint = '/api/media',
+		onpick
+	}: {
+		open?: boolean
+		endpoint?: string
+		onpick: (row: MediaRow) => void
 	} = $props()
 
 	// svelte-ignore state_referenced_locally
-	const feed = new MediaFeed( { kind: 'image', endpoint, take: 24 } )
-	const search = debounce( 300, () => void feed.load() )
+	const feed = new MediaFeed({ kind: 'image', endpoint, take: 24 })
+	const search = debounce(300, () => void feed.load())
 
 	let chosen = $state<MediaRow>()
-	let uploading = $state( false )
+	let uploading = $state(false)
 
 	// Fresh on every open: the library may have changed since.
-	$effect( () => {
-		if ( open ) {
+	$effect(() => {
+		if (open) {
 			chosen = undefined
 			void feed.load()
 		}
 
 		return () => search.cancel()
-	} )
+	})
 
-	async function upload( files : File[] ) {
+	async function upload(files: File[]) {
 		uploading = true
-		const rows = await uploadMedia( files, endpoint )
+		const rows = await uploadMedia(files, endpoint)
 
 		uploading = false
-		feed.add( rows )
-		chosen = rows[ 0 ] ?? chosen
+		feed.add(rows)
+		chosen = rows[0] ?? chosen
 	}
 
 	function pick() {
-		if ( chosen ) {
-			onpick( chosen )
+		if (chosen) {
+			onpick(chosen)
 			open = false
 		}
 	}
@@ -71,10 +75,10 @@
 
 		<div class="min-h-40 flex-1 overflow-y-auto p-1">
 			{#if feed.rows.length}
-				<MediaGrid items={feed.rows} view="grid" selected={chosen?.id} onselect={( item ) => ( chosen = item )} />
+				<MediaGrid items={feed.rows} view="grid" selected={chosen?.id} onselect={(item) => (chosen = item)} />
 				{#if feed.more}
 					<div class="mt-3 flex justify-center">
-						<Button variant="outline" size="sm" disabled={feed.loading} onclick={() => feed.load( true )}>
+						<Button variant="outline" size="sm" disabled={feed.loading} onclick={() => feed.load(true)}>
 							{#if feed.loading}<Spinner data-icon="inline-start" />{/if}{m.media_more()}
 						</Button>
 					</div>
@@ -88,7 +92,7 @@
 
 		<Dialog.Footer>
 			<Dialog.Close>
-				{#snippet child( { props } )}<Button {...props} variant="outline">{m.table_cancel()}</Button>{/snippet}
+				{#snippet child({ props })}<Button {...props} variant="outline">{m.table_cancel()}</Button>{/snippet}
 			</Dialog.Close>
 			<Button disabled={!chosen} onclick={pick}>{m.media_pick()}</Button>
 		</Dialog.Footer>

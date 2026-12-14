@@ -3,9 +3,9 @@
 	import type { Customer } from '../../demo-data'
 	import { statusLabel } from './labels'
 
-	let { status } : { status : Customer['status'] } = $props()
+	let { status }: { status: Customer['status'] } = $props()
 
 	const variant = { active: 'default', trial: 'secondary', churned: 'outline' } as const
 </script>
 
-<Badge variant={variant[ status ]}>{statusLabel( status )}</Badge>
+<Badge variant={variant[status]}>{statusLabel(status)}</Badge>

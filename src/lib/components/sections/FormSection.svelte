@@ -4,11 +4,15 @@
 	/* ―― » One group of a long form ( billing-app's FormSection ): a record read as the few things
 	        it is ( who, where, what it may do ) instead of one undivided column of fields. A
 	        hairline above every group but the first; the heading is a caption, not a field label. */
-	let { title, hint, children } : {
-		title    : string
+	let {
+		title,
+		hint,
+		children
+	}: {
+		title: string
 		// One quiet sentence for the rule that governs the whole group.
-		hint ?   : string
-		children : Snippet
+		hint?: string
+		children: Snippet
 	} = $props()
 </script>
 

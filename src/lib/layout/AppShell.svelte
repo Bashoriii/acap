@@ -17,13 +17,13 @@
 		actions,
 		children,
 		...sidebar
-	} : ComponentProps<typeof AppSidebar> & {
-		open ?    : boolean
-		actions ? : Snippet
-		children  : Snippet
+	}: ComponentProps<typeof AppSidebar> & {
+		open?: boolean
+		actions?: Snippet
+		children: Snippet
 	} = $props()
 
-	const trail = $derived( navTrail( sidebar.nav, page.url.pathname ) )
+	const trail = $derived(navTrail(sidebar.nav, page.url.pathname))
 </script>
 
 <Sidebar.Provider {open}>
@@ -35,7 +35,7 @@
 			<Separator orientation="vertical" class="mx-0.5 data-vertical:h-4 data-vertical:self-center" />
 			<Breadcrumb.Root>
 				<Breadcrumb.List>
-					{#each trail as crumb, index ( index )}
+					{#each trail as crumb, index (index)}
 						{@const last = index === trail.length - 1}
 						{#if index > 0}
 							<Breadcrumb.Separator class="hidden md:block" />

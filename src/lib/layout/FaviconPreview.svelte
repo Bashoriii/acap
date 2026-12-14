@@ -4,7 +4,7 @@
 
 	// A browser tab with this icon and title, then the icon at the sizes browsers use — a
 	// favicon is judged at 16 px, not in an upload preview. Decorative: the field says it all.
-	let { icon, title } : { icon : string | null, title : string } = $props()
+	let { icon, title }: { icon: string | null; title: string } = $props()
 </script>
 
 <div class="flex flex-col gap-3" aria-hidden="true">
@@ -21,7 +21,7 @@
 	</div>
 	{#if icon}
 		<div class="flex items-end gap-4">
-			{#each [ 16, 32, 48 ] as size ( size )}
+			{#each [16, 32, 48] as size (size)}
 				<div class="flex flex-col items-center gap-1">
 					<img src={icon} alt="" width={size} height={size} class="object-contain" />
 					<span class="text-[11px] text-muted-foreground tabular-nums">{size}</span>

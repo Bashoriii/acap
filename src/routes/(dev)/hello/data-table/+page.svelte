@@ -19,69 +19,73 @@
 	const dateRange = { columnId: 'createdAt' }
 
 	// ── In memory: the whole array, filtered / sorted / paged in the browser.
-	let customers = $state( CUSTOMERS.slice() )
-	let segment = $state( 'all' )
+	let customers = $state(CUSTOMERS.slice())
+	let segment = $state('all')
 
-	const memoryColumns = customerColumns( { select: true } )
-	const segmentRows = $derived( segment === 'all' ? customers : customers.filter( ( customer ) => customer.status === segment ) )
-	const countOf = ( status : Customer['status'] ) => customers.filter( ( customer ) => customer.status === status ).length
-	const segments = $derived( [
+	const memoryColumns = customerColumns({ select: true })
+	const segmentRows = $derived(segment === 'all' ? customers : customers.filter((customer) => customer.status === segment))
+	const countOf = (status: Customer['status']) => customers.filter((customer) => customer.status === status).length
+	const segments = $derived([
 		{ value: 'all', label: m.demo_table_all(), count: customers.length },
-		{ value: 'trial', label: statusLabel( 'trial' ), count: countOf( 'trial' ) },
-		{ value: 'churned', label: statusLabel( 'churned' ), count: countOf( 'churned' ) }
-	] )
+		{ value: 'trial', label: statusLabel('trial'), count: countOf('trial') },
+		{ value: 'churned', label: statusLabel('churned'), count: countOf('churned') }
+	])
 
-	const bulkActions : BulkAction<Customer>[] = [
+	const bulkActions: BulkAction<Customer>[] = [
 		{
-			id   : 'activate',
+			id: 'activate',
 			label: m.demo_table_activate(),
-			icon : CircleCheckIcon,
-			run  : ( rows ) => runBulk( rows, ( row ) => {
-				customers = customers.map( ( customer ) => ( customer.id === row.id ? { ...customer, status: 'active' } : customer ) )
-			}, {
-				loading: m.demo_table_working(),
-				success: ( count ) => m.demo_table_activated( { count } ),
-				error  : m.demo_table_bulk_failed()
-			} )
+			icon: CircleCheckIcon,
+			run: (rows) =>
+				runBulk(
+					rows,
+					(row) => {
+						customers = customers.map((customer) => (customer.id === row.id ? { ...customer, status: 'active' } : customer))
+					},
+					{
+						loading: m.demo_table_working(),
+						success: (count) => m.demo_table_activated({ count }),
+						error: m.demo_table_bulk_failed()
+					}
+				)
 		},
 		{
-			id     : 'delete',
-			label  : m.demo_table_delete(),
-			icon   : TrashIcon,
+			id: 'delete',
+			label: m.demo_table_delete(),
+			icon: TrashIcon,
 			variant: 'destructive',
 			confirm: { title: m.demo_table_delete_title(), actionLabel: m.demo_table_delete() },
-			run    : ( rows ) => {
-				const ids = new Set( rows.map( ( row ) => row.id ) )
+			run: (rows) => {
+				const ids = new Set(rows.map((row) => row.id))
 
-				customers = customers.filter( ( customer ) => !ids.has( customer.id ) )
-				toast.success( m.demo_table_deleted( { count: rows.length } ) )
+				customers = customers.filter((customer) => !ids.has(customer.id))
+				toast.success(m.demo_table_deleted({ count: rows.length }))
 			}
 		}
 	]
 
 	// ── Server mode: one page at a time from the mock endpoint.
-	let slow = $state( false )
-	let failing = $state( false )
+	let slow = $state(false)
+	let failing = $state(false)
 
 	const serverColumns = customerColumns()
 
 	// The load's first page seeds the source once; later pages come from the endpoint.
 	// svelte-ignore state_referenced_locally
-	const source = new TableSource<Customer, { mrr : number }>( {
-		path   : '/api/hello/customers',
+	const source = new TableSource<Customer, { mrr: number }>({
+		path: '/api/hello/customers',
 		initial: data.customers,
 		// Demo knobs ride on each request through the injectable fetch.
-		fetch  : ( input, init ) => {
-			const url = new URL( String( input ), location.origin )
+		fetch: (input, init) => {
+			const url = new URL(String(input), location.origin)
 
-			url.searchParams.set( 'delay', slow ? '1500' : '400' )
+			url.searchParams.set('delay', slow ? '1500' : '400')
 
-			if ( failing )
-				url.searchParams.set( 'fail', '1' )
+			if (failing) url.searchParams.set('fail', '1')
 
-			return fetch( url, init )
+			return fetch(url, init)
 		}
-	} )
+	})
 </script>
 
 <svelte:head>
@@ -130,7 +134,7 @@
 				<Field.Label for="demo-failing">{m.demo_table_failing()}</Field.Label>
 			</Field.Field>
 			<p class="text-muted-foreground ms-auto text-sm">
-				{m.demo_table_mrr_total()} <span class="text-foreground font-medium tabular-nums">{money( source.stats?.mrr ?? 0 )}</span>
+				{m.demo_table_mrr_total()} <span class="text-foreground font-medium tabular-nums">{money(source.stats?.mrr ?? 0)}</span>
 			</p>
 		</div>
 
@@ -141,7 +145,7 @@
 			{filters}
 			{dateRange}
 			exportTitle={m.demo_table_server_title()}
-			exportFormats={[ 'csv' ]}
+			exportFormats={['csv']}
 			visibilityKey="demo-server"
 			syncUrl
 		/>
