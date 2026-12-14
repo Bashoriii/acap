@@ -23,12 +23,12 @@ vi.mock('./redis', () => ({
 
 		return { allowed: counts.get(key)! <= limit, retryAfterMs: 60_000 }
 	},
-	redisReady: () => true
+	redisReady: () => true,
 }))
 
 vi.mock('./captcha', () => ({
 	activeCaptcha: async () => captcha,
-	verifyCaptcha: async (_: unknown, token: string) => token === 'good'
+	verifyCaptcha: async (_: unknown, token: string) => token === 'good',
 }))
 
 describe('sign-in guard', () => {
@@ -49,7 +49,7 @@ describe('sign-in guard', () => {
 		const user = await t.prisma.user.create({ data: { tenantId: a.id, name: 'Ada', email: ada.email, emailVerified: true } })
 
 		await t.prisma.account.create({
-			data: { tenantId: a.id, userId: user.id, providerId: 'credential', accountId: user.id, password: await hashPassword(ada.password) }
+			data: { tenantId: a.id, userId: user.id, providerId: 'credential', accountId: user.id, password: await hashPassword(ada.password) },
 		})
 		await t.asApp()
 
@@ -71,7 +71,7 @@ describe('sign-in guard', () => {
 	const logged = async (take = 1) =>
 		(
 			await t.runWithTenant(a, () =>
-				t.db.signInEvent.findMany({ orderBy: { at: 'desc' }, take, select: { outcome: true, method: true, userId: true, ip: true, userAgent: true } })
+				t.db.signInEvent.findMany({ orderBy: { at: 'desc' }, take, select: { outcome: true, method: true, userId: true, ip: true, userAgent: true } }),
 			)
 		).map((row) => row.outcome)
 	const signIn = (password: string, token?: string) =>
@@ -90,7 +90,7 @@ describe('sign-in guard', () => {
 			method: 'password',
 			ip: '203.0.113.7',
 			userAgent: expect.stringContaining('Chrome'),
-			userId: expect.any(String)
+			userId: expect.any(String),
 		})
 		// The address keeps its count: a success on one account clears no other's guesses.
 		expect(counts.get(address)).toBe(1)

@@ -41,8 +41,8 @@ export async function audit(event: RequestEvent, entry: AuditEntry): Promise<voi
 				targetId: entry.target?.id ?? null,
 				target: entry.target?.label ?? null,
 				changes: changes as object | undefined,
-				ip: event.getClientAddress()
-			}
+				ip: event.getClientAddress(),
+			},
 		})
 	} catch (caught) {
 		log.error({ err: caught, scope: 'audit', action: entry.action }, "couldn't record an entry")
@@ -71,18 +71,18 @@ const LIST: ListSpec = {
 	search: ['actorName', 'target'],
 	facets: {
 		resource: (values) => ({ OR: values.map((resource) => ({ action: { startsWith: `${resource}.` } })) }),
-		action: (values) => ({ action: { in: values } })
+		action: (values) => ({ action: { in: values } }),
 	},
 	sort: ['at', 'actorName', 'action'],
 	defaultSort: { at: 'desc' },
-	date: 'at'
+	date: 'at',
 }
 
 export async function listAudit(query: PageQuery): Promise<Paged<AuditRow>> {
 	const args = listArgs(query, LIST)
 	const [rows, total] = await Promise.all([
 		db.auditLog.findMany({ ...args, select: { id: true, at: true, actorId: true, actorName: true, action: true, target: true, changes: true, ip: true } }),
-		db.auditLog.count({ where: args.where })
+		db.auditLog.count({ where: args.where }),
 	])
 
 	return { rows: rows.map((row) => ({ ...row, at: row.at.toISOString(), changes: row.changes as AuditChanges | null })), total }

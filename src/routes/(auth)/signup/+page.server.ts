@@ -32,7 +32,7 @@ export const load: PageServerLoad = async (event) => {
 		sent: event.url.searchParams.has('sent'),
 		captcha: await captchaWidget(),
 		social: enabledSocialProviders(),
-		legal: await legalPages()
+		legal: await legalPages(),
 	}
 }
 
@@ -71,5 +71,5 @@ export const actions: Actions = {
 			// Verifying first ( mail module ): no session yet. Otherwise they're signed in.
 			redirect(303, MODULES.mail ? '/signup?sent' : '/app')
 		})
-	}
+	},
 }

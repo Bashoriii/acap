@@ -24,7 +24,7 @@ export const POST = async ({ request }) => {
 	if (report)
 		log.warn(
 			{ scope: 'csp', directive: field('violated-directive'), blocked: field('blocked-uri'), page: field('document-uri') },
-			'content security policy blocked something'
+			'content security policy blocked something',
 		)
 
 	return new Response(null, { status: 204 })

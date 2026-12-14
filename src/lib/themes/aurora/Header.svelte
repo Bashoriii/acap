@@ -19,7 +19,7 @@
 <header
 	class={[
 		'sticky top-0 z-50 flex items-center justify-between border-b px-5 py-4 transition-all duration-300 sm:px-8 lg:px-18',
-		scrollY > 4 ? 'border-white/6 bg-(--ink)/70 backdrop-blur-xl' : 'border-transparent'
+		scrollY > 4 ? 'border-white/6 bg-(--ink)/70 backdrop-blur-xl' : 'border-transparent',
 	]}
 >
 	<a href="/" class="flex items-center gap-2.75 text-foreground">

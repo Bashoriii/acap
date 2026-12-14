@@ -12,7 +12,7 @@
 		resolveAppearance,
 		styleDescription,
 		styleLabel,
-		STYLES
+		STYLES,
 	} from '#lib/appearance.js'
 	import * as Card from '#lib/components/ui/card/index.js'
 	import * as Field from '#lib/components/ui/field/index.js'
@@ -33,7 +33,7 @@
 		resetForm: false,
 		onUpdated: ({ form: updated }) => {
 			if (updated.valid && updated.message) toast.success(updated.message)
-		}
+		},
 	})
 	const { form: values, errors, tainted, submitting, enhance } = form
 

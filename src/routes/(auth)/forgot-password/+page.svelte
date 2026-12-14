@@ -25,7 +25,7 @@
 		onSubmit: async ({ formData }) => {
 			if (widget) formData.set('captcha', (await widget.getToken()) ?? '')
 		},
-		onResult: () => widget?.reset()
+		onResult: () => widget?.reset(),
 	})
 	const { form: values, errors, message, submitting, enhance } = form
 	const shown = (messages?: string[]) => messages?.map((text) => ({ message: text }))

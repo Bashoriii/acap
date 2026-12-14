@@ -11,7 +11,7 @@ const query = (overrides: Partial<TableQuery> = {}): TableQuery => ({
 	searchBy: 'all',
 	filters: {},
 	immediate: true,
-	...overrides
+	...overrides,
 })
 
 const ok = (rows: Row[], total = rows.length) => new Response(JSON.stringify({ rows, total }), { status: 200 })
@@ -56,7 +56,7 @@ describe('TableSource', () => {
 			sort: 'name',
 			dir: 'desc',
 			'f.plan': 'pro',
-			status: 'unpaid'
+			status: 'unpaid',
 		})
 		expect(source.rows).toEqual([{ id: 'a' }])
 		expect(source.total).toBe(31)
@@ -110,7 +110,7 @@ describe('TableSource', () => {
 			path: '/api/x',
 			initial: { rows: [], total: 0 },
 			errorMessage: 'Could not load',
-			fetch: fetchMock(() => new Response('', { status: 500 }))
+			fetch: fetchMock(() => new Response('', { status: 500 })),
 		})
 
 		await silent.refresh()
@@ -121,7 +121,7 @@ describe('TableSource', () => {
 			initial: { rows: [], total: 0 },
 			fetch: fetchMock(() => {
 				throw new TypeError('Failed to fetch')
-			})
+			}),
 		})
 
 		await offline.refresh()

@@ -42,7 +42,7 @@
 		leaveConfirmLabel = m.savebar_leave_confirm(),
 		cancelLabel = m.savebar_cancel(),
 		children,
-		class: className
+		class: className,
 	}: {
 		// Dirty flag that reveals the bar. Omit for an always-on bar.
 		show?: boolean
@@ -151,7 +151,7 @@
 
 		pending = {
 			url: navigation.to.url,
-			delta: navigation.type === 'popstate' ? navigation.delta : undefined
+			delta: navigation.type === 'popstate' ? navigation.delta : undefined,
 		}
 		intent = 'leave'
 		confirmOpen = true
@@ -171,7 +171,7 @@
 	const dialog = $derived(
 		intent === 'discard'
 			? { title: discardTitle, description: discardDescription, action: discardConfirmLabel }
-			: { title: leaveTitle, description: leaveDescription, action: leaveConfirmLabel }
+			: { title: leaveTitle, description: leaveDescription, action: leaveConfirmLabel },
 	)
 </script>
 
@@ -185,7 +185,7 @@
 			class={cn(
 				'border-border bg-popover text-popover-foreground pointer-events-auto flex max-w-[calc(100vw-2rem)] items-center gap-2 rounded-full border p-2 shadow-lg',
 				message && isDirty && 'sm:pl-5',
-				className
+				className,
 			)}
 		>
 			<Tooltip.Provider delayDuration={150}>

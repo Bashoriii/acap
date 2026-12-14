@@ -32,15 +32,15 @@ export const RichImage = Image.extend({
 			width: {
 				default: null,
 				parseHTML: (element) => Number.parseInt(element.getAttribute('width') ?? '', 10) || null,
-				renderHTML: (attributes) => (attributes.width ? { width: attributes.width } : {})
+				renderHTML: (attributes) => (attributes.width ? { width: attributes.width } : {}),
 			},
 			align: {
 				default: 'center',
 				parseHTML: (element) => element.getAttribute('data-align') ?? 'center',
-				renderHTML: (attributes) => ({ 'data-align': attributes.align ?? 'center' })
-			}
+				renderHTML: (attributes) => ({ 'data-align': attributes.align ?? 'center' }),
+			},
 		}
-	}
+	},
 })
 
 // A template variable, {{name}}: one atom, so it can't be half-deleted or mistyped. What it
@@ -62,7 +62,7 @@ export const Variable = Node.create({
 
 	renderHTML({ node, HTMLAttributes }) {
 		return ['span', mergeAttributes(HTMLAttributes, { 'data-variable': node.attrs.name, class: 'rich-text__variable' }), `{{${node.attrs.name}}}`]
-	}
+	},
 })
 
 export const VARIABLE_NAME = /^[a-z][a-z0-9_]{0,63}$/
@@ -76,12 +76,12 @@ export const richTextExtensions: Extensions = [
 			defaultProtocol: 'https',
 			protocols: ['http', 'https', 'mailto'],
 			isAllowedUri: (url) => safeHref(url) || safeHref(`https://${url}`),
-			HTMLAttributes: { rel: 'noopener noreferrer nofollow', target: null }
-		}
+			HTMLAttributes: { rel: 'noopener noreferrer nofollow', target: null },
+		},
 	}),
 	TextAlign.configure({ types: ['heading', 'paragraph'] }),
 	RichImage,
-	Variable
+	Variable,
 ]
 
 // What a stored document is: TipTap's JSON.

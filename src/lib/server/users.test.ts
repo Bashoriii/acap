@@ -11,9 +11,9 @@ vi.mock('nodemailer', () => ({
 		createTransport: () => ({
 			sendMail: async () => {
 				if (smtp.fail) throw smtp.fail
-			}
-		})
-	}
+			},
+		}),
+	},
 }))
 
 // User administration on the tenant-scoped database ( PGlite, real migrations ), through
@@ -40,7 +40,7 @@ describe('users', () => {
 			cookie: headers
 				.getSetCookie()
 				.map((cookie) => cookie.split(';')[0])
-				.join('; ')
+				.join('; '),
 		})
 	}
 
@@ -69,7 +69,7 @@ describe('users', () => {
 			BETTER_AUTH_SECRET: 'test-secret-test-secret-test-secret-42',
 			BETTER_AUTH_URL: 'http://localhost:5173',
 			TENANCY: 'single',
-			AUTH_SIGNUP: 'true'
+			AUTH_SIGNUP: 'true',
 		})
 
 		t = await createTestDatabase()
@@ -132,7 +132,7 @@ describe('users', () => {
 
 	it('refuses changes to your own account', async () => {
 		await expect(inA(() => users.changeUser(auth, admin.headers, admin.id, admin.id, { action: 'set-role', role: 'member' }))).rejects.toMatchObject({
-			status: 400
+			status: 400,
 		})
 		await expect(inA(() => users.deleteUser(auth, admin.headers, admin.id, admin.id))).rejects.toMatchObject({ status: 400 })
 		expect((await userIn(admin.id))?.role).toBe('admin')
@@ -191,7 +191,7 @@ describe('users', () => {
 		smtp.fail = new Error('connection refused')
 
 		await expect(
-			inA(() => users.createUser(auth, admin.headers, { name: 'Lee', email: 'lee@example.test', password: '', role: 'member' }, 'Ada'))
+			inA(() => users.createUser(auth, admin.headers, { name: 'Lee', email: 'lee@example.test', password: '', role: 'member' }, 'Ada')),
 		).rejects.toThrow('connection refused')
 		expect((await inA(() => users.listUsers(query({ search: 'lee' })))).total).toBe(0)
 	})

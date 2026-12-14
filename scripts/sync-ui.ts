@@ -99,13 +99,13 @@ const PATCHES: Record<string, [string, string][]> = {
 	'tooltip/tooltip.svelte': [
 		[
 			'import { Tooltip as TooltipPrimitive } from "bits-ui";',
-			'import { Tooltip as TooltipPrimitive } from "bits-ui";\n\timport TooltipProvider from "./tooltip-provider.svelte";'
+			'import { Tooltip as TooltipPrimitive } from "bits-ui";\n\timport TooltipProvider from "./tooltip-provider.svelte";',
 		],
-		['<TooltipPrimitive.Root bind:open {...restProps} />', '<TooltipProvider>\n\t<TooltipPrimitive.Root bind:open {...restProps} />\n</TooltipProvider>']
+		['<TooltipPrimitive.Root bind:open {...restProps} />', '<TooltipProvider>\n\t<TooltipPrimitive.Root bind:open {...restProps} />\n</TooltipProvider>'],
 	],
 	'dialog/dialog-content.svelte': [['z-50 w-full -translate-x-1/2 -translate-y-1/2 outline-none', `z-50 ${DIALOG_SCROLL}`]],
 	'alert-dialog/alert-dialog-content.svelte': [['z-50 grid w-full -translate-x-1/2 -translate-y-1/2 outline-none', `z-50 grid ${DIALOG_SCROLL}`]],
-	'sidebar/context.svelte.ts': [['const SYMBOL_KEY = "scn-sidebar";', 'const SYMBOL_KEY = "sba-sidebar";']]
+	'sidebar/context.svelte.ts': [['const SYMBOL_KEY = "scn-sidebar";', 'const SYMBOL_KEY = "sba-sidebar";']],
 }
 
 // Menus in the default colour, as `shadcn-svelte add` resolves them: the translucent option's

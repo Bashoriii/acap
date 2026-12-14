@@ -18,7 +18,7 @@
 		image,
 		uploaded,
 		upload,
-		remove
+		remove,
 	}: {
 		name: string
 		image: string | null

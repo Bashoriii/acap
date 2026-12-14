@@ -14,6 +14,6 @@ export const load: PageServerLoad = async (event) => {
 		storage: await storageUsage(),
 		canUpload: hasPermission(user.role, { media: ['create'] }),
 		canDelete: hasPermission(user.role, { media: ['delete'] }),
-		canPublish: hasPermission(user.role, { media: ['publish'] })
+		canPublish: hasPermission(user.role, { media: ['publish'] }),
 	}
 }

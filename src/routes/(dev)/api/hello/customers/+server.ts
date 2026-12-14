@@ -67,13 +67,13 @@ export const GET: RequestHandler = async ({ url }) => {
 		const csv = [header.join(','), ...rows.map((row) => header.map((key) => csvCell(row[key])).join(','))].join('\n')
 
 		return new Response(`\ufeff${csv}`, {
-			headers: { 'content-type': 'text/csv; charset=utf-8', 'content-disposition': 'attachment; filename="customers.csv"' }
+			headers: { 'content-type': 'text/csv; charset=utf-8', 'content-disposition': 'attachment; filename="customers.csv"' },
 		})
 	}
 
 	return Response.json({
 		rows: rows.slice(query.skip, query.skip + query.take),
 		total: rows.length,
-		stats: { mrr: rows.reduce((sum, row) => sum + row.mrr, 0) }
+		stats: { mrr: rows.reduce((sum, row) => sum + row.mrr, 0) },
 	} satisfies Paged<Customer, Stats>)
 }

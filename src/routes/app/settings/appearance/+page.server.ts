@@ -38,5 +38,5 @@ export const actions: Actions = {
 
 			return message(form, m.appearance_saved())
 		})
-	}
+	},
 }

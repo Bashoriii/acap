@@ -25,7 +25,7 @@
 	let {
 		cards,
 		columns = 4,
-		unavailable = false
+		unavailable = false,
 	}: {
 		cards: StatCard[]
 		columns?: 2 | 3 | 4

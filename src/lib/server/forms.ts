@@ -32,7 +32,7 @@ const adapterFor = (schema: Schema) => valibot(schema) as unknown as ValidationA
 export async function validateForm<S extends Schema, R = { form: SuperValidated<Infer<S>> }>(
 	source: Request | RequestEvent,
 	schema: S,
-	onValid?: (form: SuperValidated<Infer<S>>) => R | Promise<R>
+	onValid?: (form: SuperValidated<Infer<S>>) => R | Promise<R>,
 ) {
 	const form = (await superValidate(source, adapterFor(schema))) as unknown as SuperValidated<Infer<S>>
 

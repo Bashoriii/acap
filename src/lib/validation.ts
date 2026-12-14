@@ -17,10 +17,10 @@ v.setGlobalMessage(() => m.validation_invalid())
 v.setSchemaMessage((issue) => (issue.input === undefined || issue.input === null ? m.validation_required() : m.validation_invalid()))
 v.setSpecificMessage(v.nonEmpty, () => m.validation_required())
 v.setSpecificMessage(v.minLength, (issue) =>
-	isText(issue.input) ? m.validation_min_length({ min: issue.requirement }) : m.validation_min_items({ min: issue.requirement })
+	isText(issue.input) ? m.validation_min_length({ min: issue.requirement }) : m.validation_min_items({ min: issue.requirement }),
 )
 v.setSpecificMessage(v.maxLength, (issue) =>
-	isText(issue.input) ? m.validation_max_length({ max: issue.requirement }) : m.validation_max_items({ max: issue.requirement })
+	isText(issue.input) ? m.validation_max_length({ max: issue.requirement }) : m.validation_max_items({ max: issue.requirement }),
 )
 v.setSpecificMessage(v.email, () => m.validation_email())
 v.setSpecificMessage(v.url, () => m.validation_url())
@@ -66,8 +66,8 @@ export const blankOr = <S extends v.GenericSchema>(schema: S) =>
 		v.union([
 			v.pipe(
 				v.literal(''),
-				v.transform(() => undefined)
+				v.transform(() => undefined),
 			),
-			schema
-		])
+			schema,
+		]),
 	)

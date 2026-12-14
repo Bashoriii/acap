@@ -13,7 +13,7 @@ describe('facetOptions', () => {
 	it('uses the value as label unless mapped', () => {
 		expect(facetOptions(['pro', 'free'], { pro: 'Pro plan' })).toEqual([
 			{ value: 'pro', label: 'Pro plan' },
-			{ value: 'free', label: 'free' }
+			{ value: 'free', label: 'free' },
 		])
 	})
 })
@@ -61,8 +61,8 @@ describe('runBulk', () => {
 					seen.push(item)
 					if (item === 1) throw new Error('sync')
 				},
-				copy
-			)
+				copy,
+			),
 		).resolves.toBeUndefined()
 
 		expect(seen).toEqual([1, 2, 3])

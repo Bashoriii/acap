@@ -16,7 +16,7 @@ const notOurs = [
 	'src/lib/server/db/generated/**',
 	'.claude/**',
 	'.skills/**',
-	'graphify-out/**'
+	'graphify-out/**',
 ]
 
 // The plugins come with the client ( see the bottom ); the rest is the same for every build.
@@ -26,7 +26,7 @@ const config: UserConfig = {
 	// Anchored to this checkout: a git worktree under .claude/worktrees/ is source to its own
 	// dev server.
 	server: {
-		watch: { ignored: ['.skills', '.claude', 'uploads'].map((dir) => `${process.cwd().replaceAll('\\', '/')}/${dir}/**`) }
+		watch: { ignored: ['.skills', '.claude', 'uploads'].map((dir) => `${process.cwd().replaceAll('\\', '/')}/${dir}/**`) },
 	},
 	optimizeDeps: {
 		// Plain-JS deps declared up front, so the first visit to a page that uses them
@@ -51,10 +51,10 @@ const config: UserConfig = {
 			'@tiptap/extensions',
 			'@tiptap/static-renderer/pm/html-string',
 			'svelte-tiptap',
-			'd3-scale'
+			'd3-scale',
 		],
 		// Per-icon deep imports: pre-bundling them re-optimizes on every new icon.
-		exclude: ['@lucide/svelte']
+		exclude: ['@lucide/svelte'],
 	},
 	test: {
 		/* ―― » Two projects, picked by file name:
@@ -71,8 +71,8 @@ const config: UserConfig = {
 					exclude: ['src/**/*.svelte.test.ts'],
 					setupFiles: ['./src/lib/test/setup.ts'],
 					// Quiet logs: a test that cares spies on `log` ( src/lib/server/log.ts ).
-					env: { LOG_LEVEL: 'silent' }
-				}
+					env: { LOG_LEVEL: 'silent' },
+				},
 			},
 			{
 				extends: true,
@@ -85,11 +85,11 @@ const config: UserConfig = {
 						// Desktop by default; a test can switch with page.viewport( w, h ).
 						viewport: { width: 1280, height: 800 },
 						provider: playwright(),
-						instances: [{ browser: 'chromium' }]
+						instances: [{ browser: 'chromium' }],
 					},
-					setupFiles: ['./vitest-setup-client.ts', './src/lib/test/setup.ts']
-				}
-			}
+					setupFiles: ['./vitest-setup-client.ts', './src/lib/test/setup.ts'],
+				},
+			},
 		],
 		coverage: {
 			provider: 'v8',
@@ -104,9 +104,9 @@ const config: UserConfig = {
 				// Vendored shadcn-svelte primitives: upstream's to test.
 				'src/lib/components/ui/**',
 				// The playground is a demo, not product code.
-				'src/routes/(dev)/**'
-			]
-		}
+				'src/routes/(dev)/**',
+			],
+		},
 	},
 	/* ―― » Oxfmt owns the style: `bun run lint:fix` writes it, `bun run lint` checks it. JS, TS
 	        and Svelte only, for now: Markdown, JSON, YAML, CSS and HTML stay as written. */
@@ -114,11 +114,10 @@ const config: UserConfig = {
 		useTabs: true,
 		singleQuote: true,
 		semi: false,
-		trailingComma: 'none',
 		arrowParens: 'always',
 		printWidth: 160,
 		svelte: {},
-		ignorePatterns: [...notOurs, '**/*.md', '**/*.json', '**/*.jsonc', '**/*.yml', '**/*.yaml', '**/*.css', '**/*.html', '**/*.toml']
+		ignorePatterns: [...notOurs, '**/*.md', '**/*.json', '**/*.jsonc', '**/*.yml', '**/*.yaml', '**/*.css', '**/*.html', '**/*.toml'],
 	},
 	/* ―― » Oxlint: ESLint's and typescript-eslint's recommended rules, ported, plus Oxlint's own
 	        correctness category. It reads a component's <script> only, so no rule sees markup:
@@ -215,7 +214,7 @@ const config: UserConfig = {
 			'typescript/prefer-as-const': 'error',
 			'typescript/prefer-namespace-keyword': 'error',
 			'typescript/triple-slash-reference': 'error',
-			'vite-plus/prefer-vite-plus-imports': 'error'
+			'vite-plus/prefer-vite-plus-imports': 'error',
 		},
 		overrides: [
 			{
@@ -241,30 +240,30 @@ const config: UserConfig = {
 					'no-with': 'off',
 					'prefer-const': 'error',
 					'prefer-rest-params': 'error',
-					'prefer-spread': 'error'
-				}
+					'prefer-spread': 'error',
+				},
 			},
 			{
 				// eslint-plugin-svelte's base config: a component's <script> isn't a plain module.
 				files: ['**/*.svelte'],
-				rules: { 'no-inner-declarations': 'off', 'no-self-assign': 'off' }
+				rules: { 'no-inner-declarations': 'off', 'no-self-assign': 'off' },
 			},
 			{
 				// A $bindable() prop's default is "assigned" and then assigned again: not useless.
 				files: ['**/*.svelte', '**/*.svelte.ts', '**/*.svelte.js'],
-				rules: { 'no-useless-assignment': 'off' }
+				rules: { 'no-useless-assignment': 'off' },
 			},
 			{
 				// Test doubles stringify what the code under test sent ( a URL, URLSearchParams ),
 				// which fetch's wide RequestInfo and BodyInit types can't show.
 				files: ['**/*.test.ts'],
-				rules: { 'typescript/no-base-to-string': 'off' }
-			}
+				rules: { 'typescript/no-base-to-string': 'off' },
+			},
 		],
 		// Type-aware rules, yes; the type check itself, no: svelte-check is the judge of types, and
 		// tsrs can't read a .svelte file, so it misreads every barrel that exports one.
-		options: { typeAware: true, typeCheck: false }
-	}
+		options: { typeAware: true, typeCheck: false },
+	},
 }
 
 export default defineConfig(async ({ mode, command }) => {
@@ -294,8 +293,8 @@ export default defineConfig(async ({ mode, command }) => {
 				// Cookie first ( set by the locale switcher ), then the configured default.
 				// Add 'preferredLanguage' before 'baseLocale' to honour the browser language —
 				// and in package.json's `i18n` script, which compiles the same for svelte-check.
-				strategy: ['cookie', 'baseLocale']
-			})
-		])
+				strategy: ['cookie', 'baseLocale'],
+			}),
+		]),
 	}
 })

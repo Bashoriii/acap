@@ -23,7 +23,7 @@ export {
 	mailVariables,
 	renderMail,
 	sampleMailValues,
-	type MailTemplateKey
+	type MailTemplateKey,
 } from './templates'
 
 /* ―― » Outgoing mail through the WORKSPACE's own SMTP server ( Settings → Mail ); there is no
@@ -61,7 +61,7 @@ export async function loadMailSettings(): Promise<MailSettingsView | null> {
 			username: setting.username ?? '',
 			fromName: setting.fromName,
 			fromEmail: setting.fromEmail,
-			hasPassword: !!setting.password
+			hasPassword: !!setting.password,
 		}
 	)
 }
@@ -72,7 +72,7 @@ export async function saveMailSettings(input: MailSettingsInput): Promise<void> 
 		...rest,
 		username: input.username || null,
 		// Blank keeps the stored password; no username means no login at all.
-		...(!input.username ? { password: null } : password ? { password: await symmetricEncrypt({ key: key(), data: password }) } : {})
+		...(!input.username ? { password: null } : password ? { password: await symmetricEncrypt({ key: key(), data: password }) } : {}),
 	}
 
 	await db.mailSetting.upsert({ where: { tenantId: (await currentTenant()).id }, create: data, update: data })
@@ -113,7 +113,7 @@ export async function saveMailTemplate(key: MailTemplateKey, input: MailTemplate
 		await tx.mailTemplate.upsert({
 			where: { tenantId_key_locale: { tenantId, key, locale } },
 			create: { key, locale, ...input },
-			update: input
+			update: input,
 		})
 	})
 
@@ -139,7 +139,7 @@ export async function customisedMailTemplates(): Promise<Set<string>> {
 export async function sendMail({
 	to,
 	template,
-	values = {}
+	values = {},
 }: {
 	to: MailRecipient
 	template: MailTemplateKey
@@ -150,12 +150,12 @@ export async function sendMail({
 	const [setting, content, tenant] = await Promise.all([
 		db.mailSetting.findFirst(),
 		MAIL_TEMPLATES[template].editable ? loadMailTemplate(template) : null,
-		currentTenant()
+		currentTenant(),
 	])
 	const mail = renderMail(template, {
 		content: content ?? defaultMailContent(template),
 		values: { name: to.name ?? '', workspace: tenant.name, ...values },
-		baseUrl: appUrl()
+		baseUrl: appUrl(),
 	})
 
 	if (dev) record({ workspace: tenant.name, to: to.email, ...mail, sent: !!setting })
@@ -171,7 +171,7 @@ export async function sendMail({
 	).sendMail({
 		from: { name: setting.fromName, address: setting.fromEmail },
 		to: { name: to.name ?? '', address: to.email },
-		...mail
+		...mail,
 	})
 }
 
@@ -190,7 +190,7 @@ async function transport(setting: MailSetting) {
 
 		connectionTimeout: 10_000,
 		greetingTimeout: 10_000,
-		socketTimeout: 20_000
+		socketTimeout: 20_000,
 	})
 }
 
@@ -208,7 +208,7 @@ function isPrivate(address: string): boolean {
 			['127.0.0.0', 8],
 			['169.254.0.0', 16],
 			['172.16.0.0', 12],
-			['192.168.0.0', 16]
+			['192.168.0.0', 16],
 		] as const)
 			privateRanges.addSubnet(net, prefix, 'ipv4')
 
@@ -216,7 +216,7 @@ function isPrivate(address: string): boolean {
 			['::', 128],
 			['::1', 128],
 			['fc00::', 7],
-			['fe80::', 10]
+			['fe80::', 10],
 		] as const)
 			privateRanges.addSubnet(net, prefix, 'ipv6')
 	}

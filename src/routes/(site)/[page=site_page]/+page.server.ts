@@ -30,6 +30,6 @@ export const load: PageServerLoad = async ({ params }) => {
 		title: SITE_PAGES[params.page](),
 		html,
 		// The description search results show: the page's opening words.
-		summary: html ? summaryOf(html) : undefined
+		summary: html ? summaryOf(html) : undefined,
 	}
 }

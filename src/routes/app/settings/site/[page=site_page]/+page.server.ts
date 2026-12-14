@@ -20,7 +20,7 @@ export const load: PageServerLoad = async (event) => {
 		key: event.params.page,
 		title: SITE_PAGES[event.params.page](),
 		written: !!body,
-		form: await superValidate({ body: body ?? EMPTY_RICH_TEXT }, valibot(sitePageSchema), { errors: false })
+		form: await superValidate({ body: body ?? EMPTY_RICH_TEXT }, valibot(sitePageSchema), { errors: false }),
 	}
 }
 
@@ -38,5 +38,5 @@ export const actions: Actions = {
 
 			return message(form, outcome === 'saved' ? m.site_page_saved() : m.site_page_removed())
 		})
-	}
+	},
 }

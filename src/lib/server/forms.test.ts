@@ -5,7 +5,7 @@ import { readJson, validateForm } from './forms'
 
 const schema = v.object({
 	name: v.pipe(v.string(), v.trim(), v.nonEmpty()),
-	email: v.pipe(v.string(), v.email())
+	email: v.pipe(v.string(), v.email()),
 })
 
 const jsonRequest = (body: string) => new Request('http://localhost/api/x', { method: 'POST', body, headers: { 'content-type': 'application/json' } })
@@ -23,7 +23,7 @@ describe('readJson', () => {
 		expect(thrown.body).toEqual({
 			status: 400,
 			message: 'Please fix the highlighted fields.',
-			errors: { name: ['Required'], email: ['Enter a valid email address'] }
+			errors: { name: ['Required'], email: ['Enter a valid email address'] },
 		})
 	})
 

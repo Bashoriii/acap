@@ -9,14 +9,14 @@ export const GET = async () => {
 	const database = await Promise.race([
 		prisma.$queryRaw`SELECT 1`.then(
 			() => true,
-			() => false
+			() => false,
 		),
-		new Promise<boolean>((resolve) => setTimeout(resolve, 2_000, false))
+		new Promise<boolean>((resolve) => setTimeout(resolve, 2_000, false)),
 	])
 	const redis = process.env.REDIS_URL ? (redisReady() ? 'up' : 'down') : 'off'
 
 	return Response.json(
 		{ status: database ? 'ok' : 'down', database: database ? 'up' : 'down', redis },
-		{ status: database ? 200 : 503, headers: { 'cache-control': 'no-store' } }
+		{ status: database ? 200 : 503, headers: { 'cache-control': 'no-store' } },
 	)
 }

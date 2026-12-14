@@ -7,5 +7,5 @@ export const statusLabel = (status: Customer['status']) =>
 	({
 		active: m.demo_table_status_active(),
 		trial: m.demo_table_status_trial(),
-		churned: m.demo_table_status_churned()
+		churned: m.demo_table_status_churned(),
 	})[status]

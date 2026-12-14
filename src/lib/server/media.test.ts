@@ -88,7 +88,7 @@ describe('inTurn', () => {
 							running--
 							done()
 						})
-					})
+					}),
 			)
 		const all = Promise.all([work(), work(), work(), work()])
 
@@ -119,10 +119,10 @@ describe('media storage', () => {
 			[
 				await sharp({ create: { width, height, channels: 3, background: '#a73' } })
 					.jpeg()
-					.toBuffer()
+					.toBuffer(),
 			],
 			'photo.jpg',
-			{ type: 'image/jpeg' }
+			{ type: 'image/jpeg' },
 		)
 
 	beforeAll(async () => {
@@ -155,7 +155,7 @@ describe('media storage', () => {
 			height: 600,
 			uploader: 'Ada',
 			url: `/media/${row.id}`,
-			thumbUrl: `/media/${row.id}/thumb`
+			thumbUrl: `/media/${row.id}/thumb`,
 		})
 
 		const month = row.createdAt.slice(0, 7).replace('-', path.sep)
@@ -181,7 +181,7 @@ describe('media storage', () => {
 		const row = await inA(() => media.saveMedia(new File(['%PDF-1.4\n%%EOF'], 'invoice.hta'), ada))
 		const { GET } = await import('../../routes/media/[id]/[[variant]]/+server')
 		const response = (await inA(async () =>
-			GET({ params: { id: row.id }, locals: { session: async () => ({ user: { role: 'member' }, session: {} }) } } as never)
+			GET({ params: { id: row.id }, locals: { session: async () => ({ user: { role: 'member' }, session: {} }) } } as never),
 		)) as Response
 
 		expect(response.headers.get('content-disposition')).toBe("attachment; filename*=UTF-8''invoice.pdf")
@@ -204,11 +204,11 @@ describe('media storage', () => {
 			inA(async () =>
 				GET({
 					params: { id: image.id },
-					locals: { session: async () => (role ? { user: { role }, session: {} } : null) }
-				} as never)
+					locals: { session: async () => (role ? { user: { role }, session: {} } : null) },
+				} as never),
 			).then(
 				(response) => response,
-				(caught) => caught as { status: number }
+				(caught) => caught as { status: number },
 			)
 
 		expect(image.public).toBe(false)

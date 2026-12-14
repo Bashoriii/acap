@@ -44,7 +44,7 @@
 	let {
 		provider,
 		siteKey,
-		action = 'submit'
+		action = 'submit',
 	}: {
 		provider: CaptchaProvider
 		siteKey: string
@@ -93,7 +93,7 @@
 				for (const done of waiting.splice(0)) done(value)
 			},
 			'expired-callback': () => (token = null),
-			'error-callback': () => (token = null)
+			'error-callback': () => (token = null),
 		})
 	}
 
@@ -109,7 +109,7 @@
 		if (provider === 'recaptcha') {
 			const ready = await load(provider, siteKey).then(
 				() => true,
-				() => false
+				() => false,
 			)
 			const api = globals().grecaptcha
 

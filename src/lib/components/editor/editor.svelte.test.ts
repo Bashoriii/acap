@@ -12,7 +12,7 @@ describe('RichEditor', () => {
 			label: 'Body',
 			name: 'body',
 			images: false,
-			value: { type: 'doc', content: [{ type: 'paragraph', content: [{ type: 'text', text: 'Hello' }] }] }
+			value: { type: 'doc', content: [{ type: 'paragraph', content: [{ type: 'text', text: 'Hello' }] }] },
 		})
 
 		await expect.element(page.getByRole('button', { name: 'Bold' })).toBeInTheDocument()
@@ -30,7 +30,7 @@ describe('RichEditor', () => {
 			label: 'Body',
 			name: 'body',
 			images: false,
-			variables: [{ name: 'customer_name', label: 'Customer name' }]
+			variables: [{ name: 'customer_name', label: 'Customer name' }],
 		})
 
 		await page.getByRole('textbox', { name: 'Body' }).click()
@@ -45,7 +45,7 @@ describe('RichEditor', () => {
 		await render(RichEditor, {
 			label: 'Body',
 			images: false,
-			value: { type: 'doc', content: [{ type: 'paragraph', content: [{ type: 'text', text: 'click' }] }] }
+			value: { type: 'doc', content: [{ type: 'paragraph', content: [{ type: 'text', text: 'click' }] }] },
 		})
 
 		await page.getByRole('textbox', { name: 'Body' }).click()

@@ -10,6 +10,6 @@ export default {
 	migrations: { path: path.join('prisma', 'migrations') },
 	datasource: {
 		// Fallback keeps `prisma generate` ( no DB needed ) working without a .env.
-		url: process.env.DATABASE_OWNER_URL ?? 'postgresql://postgres:postgres@127.0.0.1:5433/app'
-	}
+		url: process.env.DATABASE_OWNER_URL ?? 'postgresql://postgres:postgres@127.0.0.1:5433/app',
+	},
 } satisfies PrismaConfig

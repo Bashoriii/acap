@@ -10,7 +10,7 @@ vi.mock('svelte-sonner', () => ({ toast: { success: vi.fn(), error: vi.fn() } })
 const respond = (body: unknown, status = 200) =>
 	vi.stubGlobal(
 		'fetch',
-		vi.fn(async () => new Response(JSON.stringify(body), { status }))
+		vi.fn(async () => new Response(JSON.stringify(body), { status })),
 	)
 
 describe('mutate', () => {

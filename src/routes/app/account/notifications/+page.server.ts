@@ -23,9 +23,9 @@ export const actions: Actions = {
 
 		await setPreferences(
 			user.id,
-			Object.fromEntries(NOTIFICATION_TYPES.map((type) => [type, { enabled: form.has(type), email: email ? form.has(`${type}:email`) : undefined }]))
+			Object.fromEntries(NOTIFICATION_TYPES.map((type) => [type, { enabled: form.has(type), email: email ? form.has(`${type}:email`) : undefined }])),
 		)
 
 		return { saved: true }
-	}
+	},
 }

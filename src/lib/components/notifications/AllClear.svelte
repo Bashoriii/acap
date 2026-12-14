@@ -8,7 +8,7 @@
 	let {
 		title = m.notif_all_clear(),
 		subtitle = m.notif_all_clear_desc(),
-		compact = false
+		compact = false,
 	}: {
 		title?: string
 		subtitle?: string

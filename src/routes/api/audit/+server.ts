@@ -11,7 +11,7 @@ const columns = (): ExportColumn<AuditRow>[] => [
 	{ header: m.audit_who(), value: (row) => row.actorName },
 	{ header: m.audit_what(), value: auditSentence },
 	{ header: m.audit_changes(), value: (row) => auditChangeLines(row.changes).join('; ') },
-	{ header: m.audit_ip(), value: (row) => row.ip }
+	{ header: m.audit_ip(), value: (row) => row.ip },
 ]
 
 // The trail, a page at a time for the table, or all of it filtered as a file ( ?export= ).
@@ -30,9 +30,9 @@ export const GET: RequestHandler = async (event) => {
 		facets: {
 			resource: {
 				title: m.audit_area(),
-				options: Object.fromEntries((query.filters.resource ?? []).map((resource) => [resource, auditResourceLabel(resource)]))
-			}
-		}
+				options: Object.fromEntries((query.filters.resource ?? []).map((resource) => [resource, auditResourceLabel(resource)])),
+			},
+		},
 	})
 
 	return exportResponse(format, m.audit_title(), columns(), (await listAudit(exportAll(query))).rows, { filters })

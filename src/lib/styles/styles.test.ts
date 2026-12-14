@@ -49,7 +49,7 @@ describe('styles', () => {
 			'cn-pagination-previous-text',
 			'cn-rtl-flip',
 			'cn-tabs-list-variant-default',
-			'cn-tabs-list-variant-line'
+			'cn-tabs-list-variant-line',
 		])
 		const styled = new Set(sheets.flatMap((file) => read(`lib/styles/${file}`).match(/cn-[a-z0-9-]+/g) ?? []))
 		const used = new Set<string>()

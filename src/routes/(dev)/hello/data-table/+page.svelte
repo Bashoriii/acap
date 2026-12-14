@@ -28,7 +28,7 @@
 	const segments = $derived([
 		{ value: 'all', label: m.demo_table_all(), count: customers.length },
 		{ value: 'trial', label: statusLabel('trial'), count: countOf('trial') },
-		{ value: 'churned', label: statusLabel('churned'), count: countOf('churned') }
+		{ value: 'churned', label: statusLabel('churned'), count: countOf('churned') },
 	])
 
 	const bulkActions: BulkAction<Customer>[] = [
@@ -45,9 +45,9 @@
 					{
 						loading: m.demo_table_working(),
 						success: (count) => m.demo_table_activated({ count }),
-						error: m.demo_table_bulk_failed()
-					}
-				)
+						error: m.demo_table_bulk_failed(),
+					},
+				),
 		},
 		{
 			id: 'delete',
@@ -60,8 +60,8 @@
 
 				customers = customers.filter((customer) => !ids.has(customer.id))
 				toast.success(m.demo_table_deleted({ count: rows.length }))
-			}
-		}
+			},
+		},
 	]
 
 	// ── Server mode: one page at a time from the mock endpoint.
@@ -84,7 +84,7 @@
 			if (failing) url.searchParams.set('fail', '1')
 
 			return fetch(url, init)
-		}
+		},
 	})
 </script>
 

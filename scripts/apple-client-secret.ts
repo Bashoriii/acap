@@ -15,8 +15,8 @@ const { values } = parseArgs({
 		'key-id': { type: 'string' },
 		'client-id': { type: 'string' },
 		key: { type: 'string' },
-		days: { type: 'string', default: '180' }
-	}
+		days: { type: 'string', default: '180' },
+	},
 })
 const { team, 'key-id': keyId, 'client-id': clientId, key: keyFile } = values
 

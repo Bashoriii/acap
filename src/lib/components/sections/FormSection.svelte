@@ -7,7 +7,7 @@
 	let {
 		title,
 		hint,
-		children
+		children,
 	}: {
 		title: string
 		// One quiet sentence for the rule that governs the whole group.

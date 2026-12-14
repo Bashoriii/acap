@@ -32,5 +32,5 @@ export const moduleLabel = (id: ModuleId): string =>
 		help: m.module_help(),
 		audit: m.module_audit(),
 		signins: m.module_signins(),
-		mail: m.module_mail()
+		mail: m.module_mail(),
 	})[id]

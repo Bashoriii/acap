@@ -55,12 +55,12 @@ function emailPerTenant<C extends object>(client: C): C {
 								return users.update(
 									typeof email === 'string' && !('id' in rest) && !('tenantId_email' in rest)
 										? { ...args, where: { ...rest, tenantId_email: { tenantId: (await currentTenant()).id, email } } }
-										: args
+										: args,
 								)
 							}
-						: Reflect.get(model, method, modelReceiver)
+						: Reflect.get(model, method, modelReceiver),
 			})
-		}
+		},
 	})
 }
 
@@ -70,7 +70,7 @@ const authDb = new Proxy(emailPerTenant(db), {
 	get: (target, key, receiver) =>
 		key === '$transaction'
 			? (fn: Parameters<typeof tenantTransaction>[0]) => tenantTransaction((tx) => fn(emailPerTenant(tx)))
-			: Reflect.get(target, key, receiver)
+			: Reflect.get(target, key, receiver),
 }) as unknown as PrismaClient
 
 export const signUpEnabled = () => process.env.AUTH_SIGNUP === 'true'
@@ -101,7 +101,7 @@ async function auditCallback(entry: AuditEntry): Promise<void> {
 // used to flood someone's inbox. ( The token better-auth just stored counts as one. )
 async function sendResetEmail(user: { id: string; email: string; name: string }, token: string): Promise<void> {
 	const recent = await db.verification.count({
-		where: { value: user.id, identifier: { startsWith: 'reset-password:' }, createdAt: { gt: new Date(Date.now() - 60_000) } }
+		where: { value: user.id, identifier: { startsWith: 'reset-password:' }, createdAt: { gt: new Date(Date.now() - 60_000) } },
 	})
 
 	if (recent <= 1) await sendMail({ to: user, template: 'password.reset', values: { link: appUrl(`/reset-password?token=${token}`) } })
@@ -137,7 +137,7 @@ export function createAuth({ cookies = true }: { cookies?: boolean } = {}) {
 			// Opening the link proves the address as well as an email verification would.
 			onPasswordReset: async ({ user }) => {
 				if (!user.emailVerified) await db.user.update({ where: { id: user.id }, data: { emailVerified: true } })
-			}
+			},
 		},
 		// Google / Apple when their credentials are set ( src/lib/server/social.ts ). They may
 		// create accounts even with sign-up off; an account with the same email is linked.
@@ -156,10 +156,10 @@ export function createAuth({ cookies = true }: { cookies?: boolean } = {}) {
 						await auditCallback({
 							action: 'user.signup',
 							actor: { id: user.id, name: user.name },
-							target: { id: user.id, label: `${user.name} <${user.email}>` }
+							target: { id: user.id, label: `${user.name} <${user.email}>` },
 						})
-					}
-				}
+					},
+				},
 			},
 			session: {
 				create: {
@@ -177,10 +177,10 @@ export function createAuth({ cookies = true }: { cookies?: boolean } = {}) {
 							outcome: 'success',
 							method: provider,
 							ip: session.ipAddress,
-							userAgent: session.userAgent
+							userAgent: session.userAgent,
 						})
-					}
-				}
+					},
+				},
 			},
 			account: {
 				create: {
@@ -194,11 +194,11 @@ export function createAuth({ cookies = true }: { cookies?: boolean } = {}) {
 							await auditCallback({
 								action: 'account.link',
 								actor: user,
-								target: { label: SOCIAL_LABELS[account.providerId as SocialProvider] ?? account.providerId }
+								target: { label: SOCIAL_LABELS[account.providerId as SocialProvider] ?? account.providerId },
 							})
-					}
-				}
-			}
+					},
+				},
+			},
 		},
 		emailVerification: MODULES.mail
 			? {
@@ -208,8 +208,8 @@ export function createAuth({ cookies = true }: { cookies?: boolean } = {}) {
 					autoSignInAfterVerification: true,
 					sendVerificationEmail: ({ user, url }) =>
 						sendMail({ to: user, template: 'email.verify', values: { link: url } }).catch((caught) =>
-							log.error({ err: caught, scope: 'auth' }, 'verification email failed')
-						)
+							log.error({ err: caught, scope: 'auth' }, 'verification email failed'),
+						),
 				}
 			: undefined,
 		advanced: {
@@ -219,7 +219,7 @@ export function createAuth({ cookies = true }: { cookies?: boolean } = {}) {
 			// ADDRESS_HEADER / XFF_DEPTH behind a proxy ), put there by this server only
 			// ( hooks.server.ts, authHeaders ) — for the rate limiter, the sign-in throttle
 			// and each session's recorded address.
-			ipAddress: { ipAddressHeaders: [CLIENT_IP] }
+			ipAddress: { ipAddressHeaders: [CLIENT_IP] },
 		},
 		// Sign-in throttle and captcha ( src/lib/server/sign-in-guard.ts ). Hooks run for the
 		// form actions' auth.api calls as well as /api/auth/*.
@@ -234,15 +234,15 @@ export function createAuth({ cookies = true }: { cookies?: boolean } = {}) {
 				'/change-password': { window: 60, max: 5 },
 				// Each of these sends an email.
 				'/request-password-reset': { window: 60, max: 3 },
-				'/send-verification-email': { window: 60, max: 3 }
-			}
+				'/send-verification-email': { window: 60, max: 3 },
+			},
 		},
 		telemetry: { enabled: false },
 		plugins: [
 			adminPlugin({ ac, roles, defaultRole: DEFAULT_ROLE, allowImpersonatingAdmins: false }),
 			// Lets form actions sign in / out ( sets cookies on the SvelteKit event ). Last.
-			...(cookies ? [sveltekitCookies(getRequestEvent)] : [])
-		]
+			...(cookies ? [sveltekitCookies(getRequestEvent)] : []),
+		],
 	} satisfies BetterAuthOptions)
 }
 

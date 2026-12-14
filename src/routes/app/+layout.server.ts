@@ -25,6 +25,6 @@ export const load: LayoutServerLoad = async (event) => {
 		notifications,
 		user: { name: user.name, email: user.email, image: avatarUrl(user) ?? undefined, role: user.role ?? DEFAULT_ROLE },
 		tenant: { name: tenant.name },
-		sidebarOpen: event.cookies.get(SIDEBAR_COOKIE_NAME) !== 'false'
+		sidebarOpen: event.cookies.get(SIDEBAR_COOKIE_NAME) !== 'false',
 	}
 }

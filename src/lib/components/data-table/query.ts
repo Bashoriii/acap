@@ -66,7 +66,7 @@ export function toPageQuery(query: TableQuery, paged = true): PageQuery {
 		dir: query.sort ? (query.dir ?? 'asc') : undefined,
 		filters: query.filters,
 		startDate: query.startDate,
-		endDate: query.endDate
+		endDate: query.endDate,
 	}
 }
 
@@ -123,7 +123,7 @@ export function parsePageQuery(params: URLSearchParams, { maxTake = PAGE_SIZE_MA
 		dir: sort ? (params.get('dir') === 'desc' ? 'desc' : 'asc') : undefined,
 		filters,
 		startDate: day('startDate'),
-		endDate: day('endDate')
+		endDate: day('endDate'),
 	}
 }
 
@@ -187,6 +187,6 @@ export function fromUrlParams(params: ReadonlyURLSearchParams, { pageSize = PAGE
 		filters,
 		startDate: day('from'),
 		endDate: day('to'),
-		immediate: true
+		immediate: true,
 	}
 }

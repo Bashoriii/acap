@@ -14,7 +14,7 @@ describe('auth', () => {
 		Object.assign(process.env, {
 			BETTER_AUTH_SECRET: 'test-secret-test-secret-test-secret-42',
 			BETTER_AUTH_URL: 'http://localhost:5173',
-			TENANCY: 'single'
+			TENANCY: 'single',
 		})
 
 		t = await createTestDatabase()

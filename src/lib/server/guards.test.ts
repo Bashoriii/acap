@@ -7,13 +7,13 @@ import { requireApiPermission, requireApiUser, requirePermission, requireUser, s
 const eventWith = (role: string | null | undefined, signedIn = true) =>
 	({
 		url: new URL('http://localhost/app/settings?tab=team'),
-		locals: { session: async () => (signedIn ? ({ user: { role }, session: {} } as unknown as Session) : null) }
+		locals: { session: async () => (signedIn ? ({ user: { role }, session: {} } as unknown as Session) : null) },
 	}) as unknown as RequestEvent
 
 const outcome = (promise: Promise<unknown>) =>
 	promise.then(
 		() => 'allowed',
-		(caught) => (isRedirect(caught) ? `redirect ${caught.location}` : isHttpError(caught) ? caught.status : 'threw')
+		(caught) => (isRedirect(caught) ? `redirect ${caught.location}` : isHttpError(caught) ? caught.status : 'threw'),
 	)
 
 describe('hasPermission', () => {

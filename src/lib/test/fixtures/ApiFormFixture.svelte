@@ -7,7 +7,7 @@
 
 	const schema = v.object({
 		name: v.pipe(v.string(), v.trim(), v.nonEmpty()),
-		email: v.pipe(v.string(), v.email())
+		email: v.pipe(v.string(), v.email()),
 	})
 
 	// svelte-ignore state_referenced_locally

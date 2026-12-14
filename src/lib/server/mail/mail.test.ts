@@ -17,10 +17,10 @@ vi.mock('nodemailer', () => ({
 					if (smtp.fail) throw smtp.fail
 
 					smtp.sent.push(mail)
-				}
+				},
 			}
-		}
-	}
+		},
+	},
 }))
 
 describe('renderMail', () => {
@@ -40,7 +40,7 @@ describe('renderMail', () => {
 	it('escapes values in the HTML and keeps line breaks out of the subject', () => {
 		const mail = renderMail('notification', {
 			values: { ...values, title: 'Hi\r\nBcc: someone@evil.test', body: '<script>alert(1)</script>' },
-			baseUrl: 'https://acme.test'
+			baseUrl: 'https://acme.test',
 		})
 
 		expect(mail.subject).toBe('Hi Bcc: someone@evil.test')
@@ -58,11 +58,11 @@ describe('renderMail', () => {
 						type: 'paragraph',
 						content: [
 							{ type: 'text', text: 'Yo ' },
-							{ type: 'variable', attrs: { name: 'name' } }
-						]
-					}
-				]
-			}
+							{ type: 'variable', attrs: { name: 'name' } },
+						],
+					},
+				],
+			},
 		}
 		const mail = renderMail('password.reset', { content, values, baseUrl: 'https://acme.test' })
 
@@ -103,7 +103,7 @@ describe('connectableHost', () => {
 			process.env.TENANCY = 'shared'
 
 			await expect(connectableHost(host)).rejects.toThrow('private network')
-		}
+		},
 	)
 
 	it('connects to the checked public address in shared tenancy', async () => {
@@ -131,7 +131,7 @@ describe('mail', () => {
 		username: 'robot',
 		password: 'hunter2-hunter2',
 		fromName: 'Acme',
-		fromEmail: 'hello@acme.test'
+		fromEmail: 'hello@acme.test',
 	}
 
 	beforeAll(async () => {
@@ -200,10 +200,10 @@ describe('mail', () => {
 		await inA(() => mail.sendMail({ to: { email: 'ada@acme.test', name: 'Ada' }, template: 'mail.test' }))
 
 		expect(smtp.options).toMatchObject([
-			{ host: 'smtp.acme.test', port: 587, secure: false, requireTLS: true, auth: { user: 'robot', pass: 'hunter2-hunter2' } }
+			{ host: 'smtp.acme.test', port: 587, secure: false, requireTLS: true, auth: { user: 'robot', pass: 'hunter2-hunter2' } },
 		])
 		expect(smtp.sent).toMatchObject([
-			{ from: { name: 'Acme', address: 'hello@acme.test' }, to: { name: 'Ada', address: 'ada@acme.test' }, subject: 'Test email from Acme' }
+			{ from: { name: 'Acme', address: 'hello@acme.test' }, to: { name: 'Ada', address: 'ada@acme.test' }, subject: 'Test email from Acme' },
 		])
 		expect(outbox.listOutbox()).toMatchObject([{ sent: true }])
 	})
@@ -222,10 +222,10 @@ describe('mail', () => {
 					type: 'paragraph',
 					content: [
 						{ type: 'text', text: 'Custom words for ' },
-						{ type: 'variable', attrs: { name: 'name' } }
-					]
-				}
-			]
+						{ type: 'variable', attrs: { name: 'name' } },
+					],
+				},
+			],
 		}
 
 		await inA(() => mail.saveMailTemplate('password.reset', { subject: 'New password for {{workspace}}', body }))
@@ -246,9 +246,9 @@ describe('mail', () => {
 				type: 'doc' as const,
 				content: [
 					{ type: 'paragraph', content: [{ type: 'text', text: 'Look' }] },
-					{ type: 'image', attrs: { src } }
-				]
-			}
+					{ type: 'image', attrs: { src } },
+				],
+			},
 		})
 		const shared = (fn: typeof inA) =>
 			fn(() => t.db.media.findMany({ where: { public: true }, select: { id: true } })).then((rows) => rows.map((row) => row.id))

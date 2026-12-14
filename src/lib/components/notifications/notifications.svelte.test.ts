@@ -17,7 +17,7 @@ const item = (n: number, overrides: Partial<NotificationItem> = {}): Notificatio
 	href: '/app/users',
 	readAt: null,
 	createdAt: new Date().toISOString(),
-	...overrides
+	...overrides,
 })
 
 afterEach(() => vi.restoreAllMocks())
@@ -46,8 +46,8 @@ describe('NotificationBell', () => {
 		const fetch = vi.spyOn(globalThis, 'fetch').mockImplementation(
 			async (input) =>
 				new Response(String(input).includes('/read') ? '{"count":2}' : JSON.stringify({ items: [item(1), item(2)], unread: 2 }), {
-					headers: { 'content-type': 'application/json' }
-				})
+					headers: { 'content-type': 'application/json' },
+				}),
 		)
 		const store = new NotificationStore({ items: [item(1), item(2)], unread: 2 })
 

@@ -11,11 +11,11 @@
 			action: 'captcha.settings',
 			actorName: 'Ada Lovelace',
 			target: null,
-			changes: { enabled: [false, true], provider: ['turnstile', 'hcaptcha'], secret: null }
+			changes: { enabled: [false, true], provider: ['turnstile', 'hcaptcha'], secret: null },
 		},
 		{ action: 'media.publish', actorName: 'Grace Hopper', target: 'Harbour.jpg', changes: null },
 		{ action: 'user.signup', actorName: 'Alan Turing', target: 'Alan Turing <alan@example.test>', changes: null },
-		{ action: 'report.archive', actorName: 'Grace Hopper', target: 'Q3', changes: null }
+		{ action: 'report.archive', actorName: 'Grace Hopper', target: 'Q3', changes: null },
 	] as const
 </script>
 

@@ -17,7 +17,7 @@ const STEPS: [Intl.RelativeTimeFormatUnit, number][] = [
 	['second', 60],
 	['minute', 60],
 	['hour', 24],
-	['day', 7]
+	['day', 7],
 ]
 
 // "2 minutes ago", "yesterday" — in the reader's language; a date once it's over a week old.

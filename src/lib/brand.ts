@@ -14,7 +14,7 @@ const mediaId = v.nullable(v.pipe(v.string(), v.uuid()))
 
 export const brandSchema = v.object({
 	logo: mediaId,
-	favicon: mediaId
+	favicon: mediaId,
 })
 
 export type BrandSetting = v.InferOutput<typeof brandSchema>

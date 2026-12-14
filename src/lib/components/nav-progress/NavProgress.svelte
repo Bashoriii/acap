@@ -15,7 +15,7 @@
 		active,
 		delay = 80,
 		label = m.shell_loading(),
-		class: className
+		class: className,
 	}: {
 		// Drive the bar manually. Omit to follow SvelteKit navigation.
 		active?: boolean

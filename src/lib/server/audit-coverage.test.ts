@@ -19,7 +19,7 @@ const EXEMPT: Record<string, string> = {
 	'api/appearance/me/+server.ts#PUT': "a person's own display preference",
 	'api/notifications/read/+server.ts#POST': 'marking notifications read',
 	'app/settings/mail/+page.server.ts#test': 'sends a test email; changes nothing',
-	'app/settings/security/+page.server.ts#test': 'checks a captcha answer; changes nothing'
+	'app/settings/security/+page.server.ts#test': 'checks a captcha answer; changes nothing',
 }
 
 // What can change something: a mutating method, or a form action.
@@ -28,7 +28,7 @@ const all = routeHandlers().filter((handler) => handler.name !== 'load' && handl
 describe('audit coverage', () => {
 	it('finds the mutating handlers it is meant to watch', () => {
 		expect(all.map((handler) => handler.key)).toEqual(
-			expect.arrayContaining(['api/users/+server.ts#POST', 'api/users/[id]/+server.ts#DELETE', 'app/settings/appearance/+page.server.ts#default'])
+			expect.arrayContaining(['api/users/+server.ts#POST', 'api/users/[id]/+server.ts#DELETE', 'app/settings/appearance/+page.server.ts#default']),
 		)
 	})
 

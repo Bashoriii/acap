@@ -29,7 +29,7 @@ export const GET: RequestHandler = async (event) => {
 			'content-security-policy': "default-src 'none'; sandbox",
 			// Images show in place; documents always download, under the name they came with
 			// but the extension of what they are.
-			'content-disposition': `${media.kind === 'image' ? 'inline' : 'attachment'}; filename*=UTF-8''${encodeURIComponent(downloadName(media.name, media.mime))}`
-		}
+			'content-disposition': `${media.kind === 'image' ? 'inline' : 'attachment'}; filename*=UTF-8''${encodeURIComponent(downloadName(media.name, media.mime))}`,
+		},
 	})
 }

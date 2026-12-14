@@ -17,7 +17,7 @@
 	let {
 		open = $bindable(false),
 		endpoint = '/api/media',
-		onpick
+		onpick,
 	}: {
 		open?: boolean
 		endpoint?: string

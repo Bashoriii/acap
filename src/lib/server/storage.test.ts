@@ -16,7 +16,7 @@ describe('storage', () => {
 		for (const [slug, storageQuota] of [
 			['a', 1000n],
 			['b', null],
-			['c', 0n]
+			['c', 0n],
 		] as const) {
 			tenants[slug] = await t.prisma.tenant.create({ data: { slug, name: slug, storageQuota } })
 			await t.prisma.media.create({ data: { tenantId: tenants[slug].id, kind: 'document', name: 'x.pdf', mime: 'application/pdf', size: 600 } })
@@ -37,7 +37,7 @@ describe('storage', () => {
 			.runWithTenant(tenants[slug], () => storage.ensureRoom('big.pdf', bytes))
 			.then(
 				() => 'fits',
-				(caught) => caught.status
+				(caught) => caught.status,
 			)
 
 	it("counts each workspace's own files against its own limit, or the default, or none", async () => {

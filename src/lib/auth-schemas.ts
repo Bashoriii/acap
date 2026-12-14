@@ -13,7 +13,7 @@ const captcha = v.optional(v.string(), '')
 export const loginSchema = v.object({
 	email,
 	password: v.pipe(v.string(), v.nonEmpty()),
-	captcha
+	captcha,
 })
 
 export const signupSchema = v.object({ name, email, password: newPassword, captcha })
@@ -25,16 +25,16 @@ export const resetSchema = v.pipe(
 	v.object({
 		token: v.pipe(v.string(), v.nonEmpty()),
 		newPassword,
-		confirmPassword: v.string()
+		confirmPassword: v.string(),
 	}),
 	v.forward(
 		v.partialCheck(
 			[['newPassword'], ['confirmPassword']],
 			(input) => input.newPassword === input.confirmPassword,
-			() => m.auth_password_mismatch()
+			() => m.auth_password_mismatch(),
 		),
-		['confirmPassword']
-	)
+		['confirmPassword'],
+	),
 )
 
 export const profileSchema = v.object({ name })
@@ -44,14 +44,14 @@ export const passwordSchema = v.pipe(
 		currentPassword: v.pipe(v.string(), v.nonEmpty()),
 		newPassword,
 		confirmPassword: v.string(),
-		revokeOtherSessions: v.optional(v.boolean(), true)
+		revokeOtherSessions: v.optional(v.boolean(), true),
 	}),
 	v.forward(
 		v.partialCheck(
 			[['newPassword'], ['confirmPassword']],
 			(input) => input.newPassword === input.confirmPassword,
-			() => m.auth_password_mismatch()
+			() => m.auth_password_mismatch(),
 		),
-		['confirmPassword']
-	)
+		['confirmPassword'],
+	),
 )

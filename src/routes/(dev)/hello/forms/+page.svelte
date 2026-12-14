@@ -36,7 +36,7 @@
 		id: 'profile',
 		initial: { name: 'Ada Lovelace', email: 'ada@example.test', website: '', seats: 3, plan: 'pro', bio: '', newsletter: true },
 		submit: (values) => http.put(`/api/hello/profile${failing ? '?fail=1' : ''}`, values),
-		success: m.demo_forms_saved()
+		success: m.demo_forms_saved(),
 	})
 	const { form: values, errors, constraints, tainted, submitting, enhance } = profile
 

@@ -22,9 +22,9 @@ const handleLocale: Handle = ({ event, resolve }) =>
 		resolve(
 			{ ...event, request },
 			{
-				transformPageChunk: ({ html }) => html.replace('%paraglide.lang%', locale)
-			}
-		)
+				transformPageChunk: ({ html }) => html.replace('%paraglide.lang%', locale),
+			},
+		),
 	)
 
 // Paints <html> with the appearance classes from the cookie ( see #lib/server/appearance ).
@@ -32,7 +32,7 @@ const handleLocale: Handle = ({ event, resolve }) =>
 // is the one painted.
 const handleAppearance: Handle = ({ event, resolve }) =>
 	resolve(event, {
-		transformPageChunk: ({ html }) => html.replace('%app.appearance%', appearanceClassOf(event.cookies))
+		transformPageChunk: ({ html }) => html.replace('%app.appearance%', appearanceClassOf(event.cookies)),
 	})
 
 // A broken deployment says so before anyone visits ( src/lib/server/env.ts ); then the
@@ -97,7 +97,7 @@ const handleLog: Handle = ({ event, resolve }) => {
 const HEADERS = {
 	'x-content-type-options': 'nosniff',
 	'referrer-policy': 'strict-origin-when-cross-origin',
-	'permissions-policy': 'camera=(), microphone=(), geolocation=(), payment=()'
+	'permissions-policy': 'camera=(), microphone=(), geolocation=(), payment=()',
 }
 
 const handleHeaders: Handle = async ({ event, resolve }) => {

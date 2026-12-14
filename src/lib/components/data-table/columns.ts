@@ -53,7 +53,7 @@ export function rowNumberColumn<T extends RowData>(header = '#'): ColumnDef<Data
 			const position = table.getRowModel().rows.findIndex((candidate) => candidate.id === row.id)
 
 			return pageIndex * pageSize + position + 1
-		}
+		},
 	}
 }
 
@@ -68,13 +68,13 @@ export function selectColumn<T extends RowData>(): ColumnDef<DataTableFeatures, 
 				checked: table.getIsAllPageRowsSelected(),
 				indeterminate: table.getIsSomePageRowsSelected() && !table.getIsAllPageRowsSelected(),
 				onCheckedChange: (value: boolean) => table.toggleAllPageRowsSelected(value),
-				'aria-label': m.table_select_all()
+				'aria-label': m.table_select_all(),
 			}),
 		cell: ({ row }) =>
 			renderComponent(DataTableCheckbox, {
 				checked: row.getIsSelected(),
 				onCheckedChange: (value: boolean) => row.toggleSelected(value),
-				'aria-label': m.table_select_row()
-			})
+				'aria-label': m.table_select_row(),
+			}),
 	}
 }

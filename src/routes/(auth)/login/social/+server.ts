@@ -17,7 +17,7 @@ export const POST: RequestHandler = async (event) => {
 
 	const { url } = await auth().api.signInSocial({
 		body: { provider, callbackURL: safeRedirect(form.get('redirectTo') as string | null), errorCallbackURL: '/login?social' },
-		headers: authHeaders(event)
+		headers: authHeaders(event),
 	})
 
 	if (!url) error(500, 'No authorization URL')

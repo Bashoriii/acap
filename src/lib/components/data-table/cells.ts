@@ -12,8 +12,8 @@ export function textCell(className: string) {
 	return (value: string) =>
 		renderSnippet(
 			createRawSnippet<[{ value: string }]>((get) => ({
-				render: () => `<span class="${escapeHtml(className)}">${escapeHtml(get().value)}</span>`
+				render: () => `<span class="${escapeHtml(className)}">${escapeHtml(get().value)}</span>`,
 			})),
-			{ value }
+			{ value },
 		)
 }

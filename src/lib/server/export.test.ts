@@ -6,12 +6,12 @@ type Row = { name: string; amount: number; joined: Date }
 
 const rows: Row[] = [
 	{ name: 'Ada "the first" Lovelace, née Byron', amount: 1234.5, joined: new Date('2026-10-01T12:00:00Z') },
-	{ name: '=HYPERLINK("http://x")', amount: -3, joined: new Date('2026-10-02T12:00:00Z') }
+	{ name: '=HYPERLINK("http://x")', amount: -3, joined: new Date('2026-10-02T12:00:00Z') },
 ]
 const columns: ExportColumn<Row>[] = [
 	{ header: 'Name', value: (row) => row.name },
 	{ header: 'Amount', value: (row) => row.amount },
-	{ header: 'Joined', value: (row) => row.joined }
+	{ header: 'Joined', value: (row) => row.joined },
 ]
 
 describe('exportFormat / exportAll', () => {
@@ -38,7 +38,7 @@ describe('exportResponse', () => {
 			'Name,Amount,Joined',
 			'"Ada ""the first"" Lovelace, née Byron",1234.5,2026-10-01',
 			'"\'=HYPERLINK(""http://x"")",-3,2026-10-02',
-			''
+			'',
 		])
 	})
 
@@ -68,13 +68,13 @@ describe('describeQuery', () => {
 			searchBy: 'all',
 			filters: { role: ['admin', 'owner'], unknown: ['x'] },
 			startDate: '2026-10-01',
-			endDate: '2026-10-21'
+			endDate: '2026-10-21',
 		}
 
 		expect(describeQuery(query, { search: 'Search', date: 'Created', facets: { role: { title: 'Role', options: { admin: 'Admin' } } } })).toEqual([
 			'Search: ada',
 			'Role: Admin, owner',
-			'Created: 2026-10-01 – 2026-10-21'
+			'Created: 2026-10-01 – 2026-10-21',
 		])
 	})
 })

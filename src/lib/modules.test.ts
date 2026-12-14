@@ -29,7 +29,7 @@ describe('the registry', () => {
 		['/(dev)/hello/notifications', 'notifications'],
 		['/app/settings', undefined],
 		['/app/mediathek', undefined],
-		[null, undefined]
+		[null, undefined],
 	])('knows who owns %s', (routeId, owner) => {
 		expect(routeOwner(routeId)).toBe(owner)
 	})
@@ -51,7 +51,7 @@ describe('resolveClient', () => {
 
 	it("refuses an unknown module, a missing requirement and a theme that isn't there, all at once", () => {
 		expect(() => resolveClient('acme', { modules: { mail: true, chat: true } as unknown as Record<ModuleId, boolean>, theme: 'neon' }, THEMES)).toThrow(
-			/unknown module "chat".*mail needs editor/
+			/unknown module "chat".*mail needs editor/,
 		)
 		expect(() => resolveClient('acme', { modules: { site: true }, theme: 'neon' }, THEMES)).toThrow('theme "neon"')
 	})

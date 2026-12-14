@@ -29,7 +29,7 @@
 <ConnectedAccounts
 	accounts={[
 		{ provider: 'google', connected: true },
-		{ provider: 'apple', connected: false }
+		{ provider: 'apple', connected: false },
 	]}
 	canDisconnect
 	message={form?.said}

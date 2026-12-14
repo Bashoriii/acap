@@ -17,7 +17,7 @@ export function dismiss(node: Element, { duration = 260 }: { duration?: number }
 		mt: px('margin-top'),
 		mb: px('margin-bottom'),
 		bt: px('border-top-width'),
-		bb: px('border-bottom-width')
+		bb: px('border-bottom-width'),
 	}
 
 	return {
@@ -26,6 +26,6 @@ export function dismiss(node: Element, { duration = 260 }: { duration?: number }
 		css: (t, u) =>
 			`overflow: hidden; transform-origin: top; opacity: ${t}; transform: translateY(${u * -10}px) scale(${0.96 + t * 0.04});` +
 			`height: ${t * box.height}px; padding-top: ${t * box.pt}px; padding-bottom: ${t * box.pb}px; margin-top: ${t * box.mt}px; margin-bottom: ${t * box.mb}px;` +
-			`border-top-width: ${t * box.bt}px; border-bottom-width: ${t * box.bb}px;`
+			`border-top-width: ${t * box.bt}px; border-bottom-width: ${t * box.bb}px;`,
 	}
 }

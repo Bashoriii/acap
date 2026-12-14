@@ -24,7 +24,7 @@ export function envProblems(env: Record<string, string | undefined>, production:
 
 	for (const [id, secret] of [
 		['GOOGLE_CLIENT_ID', 'GOOGLE_CLIENT_SECRET'],
-		['APPLE_CLIENT_ID', 'APPLE_CLIENT_SECRET']
+		['APPLE_CLIENT_ID', 'APPLE_CLIENT_SECRET'],
 	])
 		need(!env[id] === !env[secret], `${id} / ${secret}: set both, or neither — one alone leaves the provider off`)
 

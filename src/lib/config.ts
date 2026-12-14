@@ -4,5 +4,5 @@ export const APP = {
 	name: 'App',
 	currency: 'USD',
 	// Fixed zone so server and browser render the same date ( no hydration mismatch ).
-	timeZone: 'UTC'
+	timeZone: 'UTC',
 } as const

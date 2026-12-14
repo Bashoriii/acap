@@ -20,7 +20,7 @@
 		parts,
 		active = [],
 		onselect,
-		unavailable = false
+		unavailable = false,
 	}: {
 		title: string
 		totalHint?: string
@@ -38,7 +38,7 @@
 	const percent = $derived(shares(parts.map((part) => part.value)))
 	// Which part each cell belongs to; null where there is nothing.
 	const cells = $derived(
-		unavailable || total === 0 ? Array.from({ length: CELLS }, () => null) : parts.flatMap((part, index) => Array.from({ length: percent[index] }, () => part))
+		unavailable || total === 0 ? Array.from({ length: CELLS }, () => null) : parts.flatMap((part, index) => Array.from({ length: percent[index] }, () => part)),
 	)
 
 	let hovered = $state<string | null>(null)
@@ -48,7 +48,7 @@
 	const summary = $derived(
 		unavailable
 			? m.dash_unavailable({ title })
-			: `${title} ${total}: ${parts.map((part, index) => `${part.label} ${part.value} ( ${percent[index]}% )`).join(', ')}`
+			: `${title} ${total}: ${parts.map((part, index) => `${part.label} ${part.value} ( ${percent[index]}% )`).join(', ')}`,
 	)
 </script>
 
@@ -81,7 +81,7 @@
 						type="button"
 						class="grid w-full grid-cols-[auto_minmax(0,1fr)_auto] items-center gap-x-2.5 rounded-[calc(var(--radius)*0.6)] px-2 py-1 text-start outline-none transition-[background-color,opacity] focus-visible:ring-2 focus-visible:ring-ring
 							{active.includes(part.key) ? 'bg-accent ring-1 ring-border' : onselect ? 'hover:bg-accent/50' : ''} {onselect ? 'cursor-pointer' : 'cursor-default'} {lit(
-							part.key
+							part.key,
 						)
 							? 'opacity-100'
 							: 'opacity-50'}"

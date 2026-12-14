@@ -68,7 +68,7 @@ export async function exportResponse<T>(
 	title: string,
 	columns: ExportColumn<T>[],
 	rows: T[],
-	{ filters = [] }: { filters?: string[] } = {}
+	{ filters = [] }: { filters?: string[] } = {},
 ): Promise<Response> {
 	const headers = columns.map((column) => column.header)
 
@@ -81,7 +81,7 @@ export async function exportResponse<T>(
 		const lines = [headers.map(csvCell), ...rows.map((row) => columns.map((column) => csvCell(column.value(row))))].map((cells) => cells.join(','))
 
 		return new Response(`${BOM}${lines.join('\r\n')}\r\n`, {
-			headers: { 'content-type': 'text/csv; charset=utf-8', 'content-disposition': disposition('csv') }
+			headers: { 'content-type': 'text/csv; charset=utf-8', 'content-disposition': disposition('csv') },
 		})
 	}
 
@@ -95,11 +95,11 @@ export async function exportResponse<T>(
 				: { value: shown(value), type: String }
 	const buffer = await writeExcelFile([
 		headers.map((header) => ({ value: header, fontWeight: 'bold' as const })),
-		...rows.map((row) => columns.map((column) => cell(column.value(row))))
+		...rows.map((row) => columns.map((column) => cell(column.value(row)))),
 	]).toBuffer()
 
 	return new Response(new Uint8Array(buffer), {
-		headers: { 'content-type': 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet', 'content-disposition': disposition('xlsx') }
+		headers: { 'content-type': 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet', 'content-disposition': disposition('xlsx') },
 	})
 }
 
@@ -108,7 +108,7 @@ export async function exportResponse<T>(
         values; an unknown column or value is left as it came. */
 export function describeQuery(
 	query: PageQuery,
-	labels: { search?: string; date?: string; facets?: Record<string, { title: string; options?: Record<string, string> }> }
+	labels: { search?: string; date?: string; facets?: Record<string, { title: string; options?: Record<string, string> }> },
 ): string[] {
 	const lines: string[] = []
 

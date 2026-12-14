@@ -124,7 +124,7 @@ const SELECT = {
 	height: true,
 	public: true,
 	createdAt: true,
-	uploader: { select: { name: true } }
+	uploader: { select: { name: true } },
 } as const
 
 type Selected = {
@@ -145,7 +145,7 @@ const toRow = (media: Selected): MediaRow => ({
 	createdAt: media.createdAt.toISOString(),
 	uploader: media.uploader?.name ?? null,
 	url: mediaUrl(media.id),
-	thumbUrl: media.kind === 'image' ? mediaUrl(media.id, 'thumb') : mediaUrl(media.id)
+	thumbUrl: media.kind === 'image' ? mediaUrl(media.id, 'thumb') : mediaUrl(media.id),
 })
 
 /* ―― » Store one upload. The row and the files go together: the row is written inside a
@@ -171,7 +171,7 @@ export async function saveMedia(file: File, uploaderId: string): Promise<MediaRo
 	const media = await tenantTransaction(async (tx) => {
 		const row = await tx.media.create({
 			data: { kind: sniffed.kind, name: cleanName(file.name), mime, size: stored.byteLength, width: image?.width, height: image?.height, uploaderId },
-			select: SELECT
+			select: SELECT,
 		})
 		const full = mediaPath(tenantId, row.id, row.createdAt, mime)
 
@@ -181,7 +181,7 @@ export async function saveMedia(file: File, uploaderId: string): Promise<MediaRo
 		if (image)
 			await Promise.all([
 				writeFile(mediaPath(tenantId, row.id, row.createdAt, mime, 'medium'), image.medium),
-				writeFile(mediaPath(tenantId, row.id, row.createdAt, mime, 'thumb'), image.thumb)
+				writeFile(mediaPath(tenantId, row.id, row.createdAt, mime, 'thumb'), image.thumb),
 			])
 
 		return row
@@ -195,7 +195,7 @@ const LIST: ListSpec = {
 	facets: { kind: (values) => ({ kind: { in: values } }) },
 	sort: ['createdAt', 'name', 'size'],
 	defaultSort: { createdAt: 'desc' },
-	date: 'createdAt'
+	date: 'createdAt',
 }
 
 export async function listMedia(query: PageQuery): Promise<Paged<MediaRow>> {
@@ -215,7 +215,7 @@ export async function readMedia(id: string, variant?: MediaVariant) {
 	const sizeOf = (file: string) =>
 		stat(file).then(
 			(info) => info.size,
-			() => null
+			() => null,
 		)
 	let file = mediaPath(media.tenantId, id, media.createdAt, media.mime, variant)
 	// A row whose file is gone ( a lost volume ) answers like a missing one, not a broken stream.

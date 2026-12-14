@@ -26,7 +26,7 @@
 		onSuccess: () => {
 			open = false
 			onadded()
-		}
+		},
 	})
 	const { form: values, errors, submitting, enhance } = form
 

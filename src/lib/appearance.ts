@@ -20,7 +20,7 @@ export const PALETTES = [
 	{ id: 'emerald', swatch: '#00bc7d', base: 'neutral', accent: 'emerald' },
 	{ id: 'violet', swatch: '#8e51ff', base: 'neutral', accent: 'violet' },
 	{ id: 'rose', swatch: '#ff2056', base: 'neutral', accent: 'rose' },
-	{ id: 'amber', swatch: '#fd9a00', base: 'stone', accent: 'amber' }
+	{ id: 'amber', swatch: '#fd9a00', base: 'stone', accent: 'amber' },
 ] as const
 
 // shadcn-svelte's eight styles. Each needs its sheet imported in app.css.
@@ -32,7 +32,7 @@ export const RADII = [
 	{ id: 'small', value: '0.45rem' },
 	{ id: 'default', value: '0.5rem' },
 	{ id: 'medium', value: '0.625rem' },
-	{ id: 'large', value: '0.875rem' }
+	{ id: 'large', value: '0.875rem' },
 ] as const
 
 export type PaletteId = (typeof PALETTES)[number]['id']
@@ -83,7 +83,7 @@ export function resolveAppearance(setting: Unchecked & { allowUserOverride?: boo
 	return {
 		palette: pick(isPalette, override.palette, setting.palette, DEFAULT_APPEARANCE.palette),
 		style,
-		radius: coupledRadius(style, pick(isRadius, override.radius, setting.radius, DEFAULT_APPEARANCE.radius))
+		radius: coupledRadius(style, pick(isRadius, override.radius, setting.radius, DEFAULT_APPEARANCE.radius)),
 	}
 }
 
@@ -120,13 +120,13 @@ export const appearanceSettingSchema = v.object({
 	palette: v.picklist(PALETTE_IDS),
 	style: v.picklist(STYLES),
 	radius: v.picklist(RADIUS_IDS),
-	allowUserOverride: v.boolean()
+	allowUserOverride: v.boolean(),
 })
 
 export const appearanceOverrideSchema = v.object({
 	palette: v.nullable(v.picklist(PALETTE_IDS)),
 	style: v.nullable(v.picklist(STYLES)),
-	radius: v.nullable(v.picklist(RADIUS_IDS))
+	radius: v.nullable(v.picklist(RADIUS_IDS)),
 })
 
 // Labels. Style names are proper nouns and stay untranslated.
@@ -139,7 +139,7 @@ export const paletteLabel = (id: PaletteId): string =>
 		emerald: m.appearance_palette_emerald(),
 		violet: m.appearance_palette_violet(),
 		rose: m.appearance_palette_rose(),
-		amber: m.appearance_palette_amber()
+		amber: m.appearance_palette_amber(),
 	})[id]
 
 export const styleLabel = (id: StyleId): string => id[0].toUpperCase() + id.slice(1)
@@ -153,7 +153,7 @@ export const styleDescription = (id: StyleId): string =>
 		mira: m.appearance_style_mira(),
 		luma: m.appearance_style_luma(),
 		sera: m.appearance_style_sera(),
-		rhea: m.appearance_style_rhea()
+		rhea: m.appearance_style_rhea(),
 	})[id]
 
 export const radiusLabel = (id: RadiusId): string =>
@@ -162,5 +162,5 @@ export const radiusLabel = (id: RadiusId): string =>
 		small: m.appearance_radius_small(),
 		default: m.appearance_radius_default(),
 		medium: m.appearance_radius_medium(),
-		large: m.appearance_radius_large()
+		large: m.appearance_radius_large(),
 	})[id]

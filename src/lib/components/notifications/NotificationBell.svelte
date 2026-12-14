@@ -22,7 +22,7 @@
 	let {
 		store = getNotifications(),
 		inbox = '/app/notifications',
-		preferences = '/app/account/notifications'
+		preferences = '/app/account/notifications',
 	}: {
 		store?: NotificationStore
 		inbox?: string

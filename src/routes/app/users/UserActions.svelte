@@ -42,9 +42,9 @@
 					title: m.users_ban_title({ name }),
 					description: m.users_ban_desc(),
 					action: m.users_ban(),
-					run: () => change({ action: 'ban' }, m.users_banned({ name }))
+					run: () => change({ action: 'ban' }, m.users_banned({ name })),
 				}
-			: { title: m.users_delete_title({ name }), description: m.users_delete_desc(), action: m.users_delete(), run: remove }
+			: { title: m.users_delete_title({ name }), description: m.users_delete_desc(), action: m.users_delete(), run: remove },
 	)
 </script>
 

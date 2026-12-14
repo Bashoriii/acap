@@ -16,14 +16,14 @@ export const statements = {
 	// The sign-in log: everyone's attempts ( each person sees their own regardless ).
 	signin: ['list'],
 	// The public site's pages, footer details and social links.
-	site: ['manage']
+	site: ['manage'],
 } as const
 
 export const ac = createAccessControl(statements)
 
 export const member = ac.newRole({
 	settings: ['read'],
-	media: ['list', 'create']
+	media: ['list', 'create'],
 })
 
 export const admin = ac.newRole({
@@ -32,7 +32,7 @@ export const admin = ac.newRole({
 	media: ['list', 'create', 'delete', 'publish'],
 	audit: ['list'],
 	signin: ['list'],
-	site: ['manage']
+	site: ['manage'],
 })
 
 export const roles = { admin, member } as const

@@ -12,8 +12,8 @@ describe('print page', () => {
 			fetch,
 			result: result.then(
 				(value) => value,
-				(caught) => caught as { status: number }
-			)
+				(caught) => caught as { status: number },
+			),
 		}
 	}
 

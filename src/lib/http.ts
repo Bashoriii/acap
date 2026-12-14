@@ -179,7 +179,7 @@ export function createHttp(defaults: HttpDefaults = {}): HttpClient {
 				kind: timedOut ? 'timeout' : 'network',
 				message: timedOut ? `Timed out after ${timeout}ms — ${method} ${url}` : `Network request failed — ${method} ${url}`,
 				url,
-				cause: error
+				cause: error,
 			})
 		}
 
@@ -189,7 +189,7 @@ export function createHttp(defaults: HttpDefaults = {}): HttpClient {
 				message: `HTTP ${response.status} ${response.statusText} — ${method} ${url}`,
 				url,
 				status: response.status,
-				data: await parseBody(response, 'json').catch(() => undefined)
+				data: await parseBody(response, 'json').catch(() => undefined),
 			})
 		}
 
@@ -202,7 +202,7 @@ export function createHttp(defaults: HttpDefaults = {}): HttpClient {
 		post: (path, body, options) => request('POST', path, { ...options, body }),
 		put: (path, body, options) => request('PUT', path, { ...options, body }),
 		patch: (path, body, options) => request('PATCH', path, { ...options, body }),
-		delete: (path, options) => request('DELETE', path, options)
+		delete: (path, options) => request('DELETE', path, options),
 	}
 }
 

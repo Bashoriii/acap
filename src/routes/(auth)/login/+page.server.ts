@@ -27,7 +27,7 @@ export const load: PageServerLoad = async (event) => {
 		socialError: event.url.searchParams.has('social') && event.url.searchParams.has('error'),
 		social: enabledSocialProviders(),
 		// Shown from the start in always-mode, or when this address already failed often.
-		captcha: await signInCaptcha(event)
+		captcha: await signInCaptcha(event),
 	}
 }
 
@@ -50,5 +50,5 @@ export const actions: Actions = {
 			}
 
 			redirect(303, safeRedirect(event.url.searchParams.get('redirectTo')))
-		})
+		}),
 }

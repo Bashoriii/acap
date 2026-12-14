@@ -32,7 +32,7 @@ export async function recordSignIn(attempt: SignInAttempt): Promise<void> {
 		const userId = attempt.userId ?? (email ? (await db.user.findFirst({ where: { email }, select: { id: true } }))?.id : null) ?? null
 
 		await db.signInEvent.create({
-			data: { email, userId, outcome: attempt.outcome, method: attempt.method, ip: attempt.ip ?? null, userAgent: attempt.userAgent?.slice(0, 400) ?? null }
+			data: { email, userId, outcome: attempt.outcome, method: attempt.method, ip: attempt.ip ?? null, userAgent: attempt.userAgent?.slice(0, 400) ?? null },
 		})
 	} catch (caught) {
 		log.error({ err: caught, scope: 'sign-ins' }, "couldn't record an attempt")
@@ -48,24 +48,24 @@ const SELECT = {
 	method: true,
 	ip: true,
 	userAgent: true,
-	user: { select: { name: true } }
+	user: { select: { name: true } },
 } as const
 
 const toRow = (row: { at: Date; user: { name: string } | null } & Omit<SignInRow, 'at' | 'name'>): SignInRow => ({
 	...row,
 	at: row.at.toISOString(),
-	name: row.user?.name ?? null
+	name: row.user?.name ?? null,
 })
 
 const LIST: ListSpec = {
 	search: ['email', 'ip'],
 	facets: {
 		outcome: (values) => ({ outcome: { in: values } }),
-		method: (values) => ({ method: { in: values } })
+		method: (values) => ({ method: { in: values } }),
 	},
 	sort: ['at', 'email', 'outcome'],
 	defaultSort: { at: 'desc' },
-	date: 'at'
+	date: 'at',
 }
 
 export async function listSignIns(query: PageQuery): Promise<Paged<SignInRow>> {
@@ -92,12 +92,12 @@ export async function signInStats(now = new Date()) {
 			days.map(async (day) => {
 				const [success, failed] = await Promise.all([
 					db.signInEvent.count({ where: { at: { gte: day.start, lt: day.end }, outcome: 'success' } }),
-					db.signInEvent.count({ where: { at: { gte: day.start, lt: day.end }, outcome: { not: 'success' } } })
+					db.signInEvent.count({ where: { at: { gte: day.start, lt: day.end }, outcome: { not: 'success' } } }),
 				])
 
 				return { day: day.key, success, failed }
-			})
-		)
+			}),
+		),
 	])
 
 	return { ok, refused, addresses: addresses.length, daily }

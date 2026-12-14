@@ -25,7 +25,7 @@ export async function loadCaptchaSettings(): Promise<CaptchaSettingsView> {
 		siteKey: row?.siteKey ?? '',
 		mode: row?.mode === 'always' ? 'always' : 'adaptive',
 		triggerAfter: row?.triggerAfter ?? 3,
-		hasSecret: !!row?.secret
+		hasSecret: !!row?.secret,
 	}
 }
 
@@ -35,7 +35,7 @@ export async function saveCaptchaSettings(input: CaptchaSettingsInput): Promise<
 	const stored = await db.captchaSetting.findFirst({ select: { provider: true } })
 	const data = {
 		...rest,
-		...(secret ? { secret: await symmetricEncrypt({ key: key(), data: secret }) } : stored && stored.provider !== input.provider ? { secret: null } : {})
+		...(secret ? { secret: await symmetricEncrypt({ key: key(), data: secret }) } : stored && stored.provider !== input.provider ? { secret: null } : {}),
 	}
 
 	await db.captchaSetting.upsert({ where: { tenantId: (await currentTenant()).id }, create: data, update: data })
@@ -58,7 +58,7 @@ export async function storedCaptcha(): Promise<(ActiveCaptcha & { enabled: boole
 			siteKey: row.siteKey,
 			secret,
 			mode: row.mode === 'always' ? 'always' : 'adaptive',
-			triggerAfter: row.triggerAfter
+			triggerAfter: row.triggerAfter,
 		}
 	} catch {
 		log.warn({ scope: 'captcha' }, 'the stored secret no longer decrypts ( BETTER_AUTH_SECRET changed? ): captcha is off until it is entered again')
@@ -80,7 +80,7 @@ export async function activeCaptcha(): Promise<ActiveCaptcha | null> {
 const VERIFY: Record<CaptchaProvider, string> = {
 	turnstile: 'https://challenges.cloudflare.com/turnstile/v0/siteverify',
 	recaptcha: 'https://www.google.com/recaptcha/api/siteverify',
-	hcaptcha: 'https://api.hcaptcha.com/siteverify'
+	hcaptcha: 'https://api.hcaptcha.com/siteverify',
 }
 
 // reCAPTCHA v3 scores a request 0..1 instead of passing or failing it.

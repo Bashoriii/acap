@@ -8,7 +8,7 @@ import { changesBetween } from './audit'
 describe('changesBetween', () => {
 	it("keeps only what changed, and never a secret's value", () => {
 		expect(
-			changesBetween({ role: 'member', name: 'Ada', password: 'x' }, { role: 'admin', name: 'Ada', password: 'hunter2' }, { secret: ['password'] })
+			changesBetween({ role: 'member', name: 'Ada', password: 'x' }, { role: 'admin', name: 'Ada', password: 'hunter2' }, { secret: ['password'] }),
 		).toEqual({ role: ['member', 'admin'], password: null })
 		expect(changesBetween(null, { secret: '' }, { secret: ['secret'] })).toEqual({})
 		expect(changesBetween({ tags: ['a'] }, { tags: ['a'] })).toEqual({})
@@ -26,7 +26,7 @@ describe('audit', () => {
 	const event = (user: { id: string; name: string } | null) =>
 		({
 			locals: { session: async () => (user ? { user, session: {} } : null) },
-			getClientAddress: () => '203.0.113.9'
+			getClientAddress: () => '203.0.113.9',
 		}) as unknown as RequestEvent
 	const all: PageQuery = { skip: 0, take: 50, search: '', searchBy: 'all', filters: {} }
 
@@ -55,7 +55,7 @@ describe('audit', () => {
 		expect(total).toBe(2)
 		expect(rows).toMatchObject([
 			{ actorName: 'Cy', action: 'user.signup', changes: null },
-			{ actorId: ada.id, actorName: 'Ada', action: 'user.role', target: 'Bob <bob@a.test>', changes: { role: ['member', 'admin'] }, ip: '203.0.113.9' }
+			{ actorId: ada.id, actorName: 'Ada', action: 'user.role', target: 'Bob <bob@a.test>', changes: { role: ['member', 'admin'] }, ip: '203.0.113.9' },
 		])
 		expect((await t.runWithTenant(b, () => service.listAudit(all))).total).toBe(0)
 	})
@@ -94,12 +94,12 @@ describe('audit', () => {
 						locals: {
 							session: async () => {
 								throw new Error('down')
-							}
-						}
+							},
+						},
 					} as never,
-					{ action: 'account.password' }
-				)
-			)
+					{ action: 'account.password' },
+				),
+			),
 		).resolves.toBeUndefined()
 		expect(error).toHaveBeenCalled()
 		error.mockRestore()

@@ -14,8 +14,8 @@
 		{
 			z: 112,
 			border: 'border-(--teal)/50 shadow-[0_0_40px_rgba(86,231,209,0.18)]',
-			background: 'linear-gradient(135deg,rgba(86,231,209,0.14),rgba(8,12,14,0.6))'
-		}
+			background: 'linear-gradient(135deg,rgba(86,231,209,0.14),rgba(8,12,14,0.6))',
+		},
 	]
 </script>
 

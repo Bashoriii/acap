@@ -23,7 +23,7 @@
 		exitsLabel = m.dash_exits(),
 		active = [],
 		onselect,
-		unavailable = false
+		unavailable = false,
 	}: {
 		title: string
 		stops: RailStop[]

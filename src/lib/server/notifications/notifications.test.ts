@@ -9,7 +9,7 @@ describe('renderNotification', () => {
 		expect(renderNotification('user.joined', { name: 'Ada', email: 'ada@example.test' })).toEqual({
 			title: 'Ada joined the workspace',
 			body: 'ada@example.test',
-			href: '/app/users'
+			href: '/app/users',
 		})
 		expect(renderNotification('role.changed', { role: 'admin', by: 'Grace' }).title).toBe("You're now Admin")
 	})
@@ -53,7 +53,7 @@ describe('notifications', () => {
 			['ada', a, 'admin'],
 			['alan', a, 'member,admin'],
 			['mia', a, 'member'],
-			['bea', b, 'admin']
+			['bea', b, 'admin'],
 		] as const)
 			users[name] = (await t.prisma.user.create({ data: { tenantId: tenant.id, name, email: `${name}@example.test`, role } })).id
 
@@ -82,12 +82,12 @@ describe('notifications', () => {
 		await inA(() => service.notify({ type: 'role.changed', params: { role: 'admin', by: 'Ada' }, to: { users: [users.mia, users.mia, users.alan, null] } }))
 
 		expect((await inA(() => service.listNotifications(users.mia))).items).toMatchObject([
-			{ type: 'role.changed', title: "You're now Admin", body: 'Changed by Ada', readAt: null }
+			{ type: 'role.changed', title: "You're now Admin", body: 'Changed by Ada', readAt: null },
 		])
 		expect((await inA(() => service.listNotifications(users.alan))).items.map((item) => item.type)).not.toContain('role.changed')
 		expect((await inA(() => service.listPreferences(users.alan))).map((preference) => [preference.type, preference.enabled])).toEqual([
 			['user.joined', true],
-			['role.changed', false]
+			['role.changed', false],
 		])
 	})
 
@@ -146,7 +146,7 @@ describe('notifications', () => {
 		expect((await inA(() => service.listNotifications(users.ada))).items.map((item) => item.title)).not.toContain('Zed joined the workspace')
 		expect((await inA(() => service.listPreferences(users.ada))).find((preference) => preference.type === 'user.joined')).toMatchObject({
 			enabled: false,
-			email: true
+			email: true,
 		})
 
 		// role.changed emails are on by default.
@@ -156,10 +156,10 @@ describe('notifications', () => {
 			() =>
 				expect(listOutbox()).toEqual(
 					expect.arrayContaining([
-						expect.objectContaining({ to: 'mia@example.test', subject: "You're now Admin", text: expect.stringContaining('Changed by Ada') })
-					])
+						expect.objectContaining({ to: 'mia@example.test', subject: "You're now Admin", text: expect.stringContaining('Changed by Ada') }),
+					]),
 				),
-			{ timeout: 5_000 }
+			{ timeout: 5_000 },
 		)
 	}, 20_000)
 })

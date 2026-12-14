@@ -12,7 +12,7 @@ async function refused(write: (t: TestDatabase) => Promise<unknown>) {
 
 		return await write(t).then(
 			() => null,
-			(caught) => caught
+			(caught) => caught,
 		)
 	} finally {
 		await t.close().catch(() => {})

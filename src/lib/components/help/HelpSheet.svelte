@@ -30,7 +30,7 @@
 			(found) => {
 				if (wanted === id) article = found
 			},
-			(caught) => (failed = errorMessage(caught))
+			(caught) => (failed = errorMessage(caught)),
 		)
 	})
 

@@ -9,7 +9,7 @@ describe('socialProviders', () => {
 		expect(socialProviders({ GOOGLE_CLIENT_ID: 'id' })).toEqual({})
 		expect(Object.keys(socialProviders({ GOOGLE_CLIENT_ID: 'id', GOOGLE_CLIENT_SECRET: 's', APPLE_CLIENT_ID: 'web', APPLE_CLIENT_SECRET: 'jwt' }))).toEqual([
 			'google',
-			'apple'
+			'apple',
 		])
 	})
 })
@@ -26,7 +26,7 @@ describe('social sign-in', () => {
 			BETTER_AUTH_URL: 'http://localhost:5173',
 			TENANCY: 'single',
 			GOOGLE_CLIENT_ID: 'google-client',
-			GOOGLE_CLIENT_SECRET: 'google-secret'
+			GOOGLE_CLIENT_SECRET: 'google-secret',
 		})
 
 		t = await createTestDatabase()

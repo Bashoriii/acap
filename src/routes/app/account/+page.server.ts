@@ -25,7 +25,7 @@ export const load: PageServerLoad = async (event) => {
 		// The picture showing is an upload ( the media module's ), which can be removed.
 		avatarUploaded: MODULES.media && !!user.avatarId,
 		// Back from a provider that refused, or whose account is someone else's here.
-		linkError: event.url.searchParams.has('link-error')
+		linkError: event.url.searchParams.has('link-error'),
 	}
 }
 
@@ -61,7 +61,7 @@ export const actions: Actions = {
 		const provider = await providerOf(event.request)
 		const { url } = await auth().api.linkSocialAccount({
 			body: { provider, callbackURL: '/app/account', errorCallbackURL: '/app/account?link-error' },
-			headers: event.request.headers
+			headers: event.request.headers,
 		})
 
 		redirect(303, url, { external: PROVIDER_ORIGINS })
@@ -85,5 +85,5 @@ export const actions: Actions = {
 		}
 
 		return { social: m.social_unlinked({ provider: SOCIAL_LABELS[provider] }) }
-	}
+	},
 }

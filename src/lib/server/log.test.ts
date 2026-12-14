@@ -9,7 +9,7 @@ function capture() {
 		write: (chunk, _, done) => {
 			lines.push(JSON.parse(String(chunk)))
 			done()
-		}
+		},
 	})
 
 	return { lines, logger: createLog(sink, 'trace') }

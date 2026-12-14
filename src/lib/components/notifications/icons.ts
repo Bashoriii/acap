@@ -6,7 +6,7 @@ import UserPlusIcon from '@lucide/svelte/icons/user-plus'
 // The glyph beside each catalog type ( presentation only; the catalog is server-side ).
 const ICONS: Record<string, Component> = {
 	'user.joined': UserPlusIcon,
-	'role.changed': ShieldIcon
+	'role.changed': ShieldIcon,
 }
 
 export const notificationIcon = (type: string): Component => ICONS[type] ?? BellIcon

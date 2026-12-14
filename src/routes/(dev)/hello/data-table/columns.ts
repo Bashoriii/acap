@@ -6,7 +6,7 @@ import {
 	selectColumn,
 	textCell,
 	type DataTableFeatures,
-	type FacetedFilterConfig
+	type FacetedFilterConfig,
 } from '#lib/components/data-table/index.js'
 import { date, money } from '#lib/format.js'
 import { m } from '#lib/paraglide/messages.js'
@@ -30,22 +30,22 @@ export const customerColumns = ({ select = false } = {}): ColumnDef<DataTableFea
 		accessorKey: 'status',
 		header: m.demo_table_status(),
 		filterFn: facetedFilter,
-		cell: ({ row }) => renderComponent(StatusBadge, { status: row.original.status })
+		cell: ({ row }) => renderComponent(StatusBadge, { status: row.original.status }),
 	},
 	{ accessorKey: 'mrr', header: m.demo_table_mrr(), cell: ({ row }) => money(row.original.mrr) },
 	{
 		accessorKey: 'createdAt',
 		header: m.demo_table_created(),
 		filterFn: dateRangeFilter,
-		cell: ({ row }) => date(row.original.createdAt, { dateStyle: 'medium' })
+		cell: ({ row }) => date(row.original.createdAt, { dateStyle: 'medium' }),
 	},
 	{
 		id: 'actions',
 		enableSorting: false,
 		enableHiding: false,
 		header: '',
-		cell: ({ row }) => renderComponent(RowActions, { customer: row.original })
-	}
+		cell: ({ row }) => renderComponent(RowActions, { customer: row.original }),
+	},
 ]
 
 export const customerFilters = (): FacetedFilterConfig[] => [
@@ -53,13 +53,13 @@ export const customerFilters = (): FacetedFilterConfig[] => [
 	{
 		columnId: 'status',
 		title: m.demo_table_status(),
-		options: (['active', 'trial', 'churned'] as const).map((value) => ({ value, label: statusLabel(value) }))
-	}
+		options: (['active', 'trial', 'churned'] as const).map((value) => ({ value, label: statusLabel(value) })),
+	},
 ]
 
 export const customerSearch = () => ({
 	columns: [
 		{ value: 'name', label: m.demo_table_name() },
-		{ value: 'email', label: m.demo_table_email() }
-	]
+		{ value: 'email', label: m.demo_table_email() },
+	],
 })

@@ -6,7 +6,7 @@ import { createTestDatabase, type TestDatabase } from '#lib/test/database.js'
 
 const doc = (text: string, src?: string): RichText => ({
 	type: 'doc',
-	content: [{ type: 'paragraph', content: [{ type: 'text', text }] }, ...(src ? [{ type: 'image', attrs: { src } }] : [])]
+	content: [{ type: 'paragraph', content: [{ type: 'text', text }] }, ...(src ? [{ type: 'image', attrs: { src } }] : [])],
 })
 
 const blank = { x: '', facebook: '', instagram: '', linkedin: '', youtube: '', whatsapp: '', github: '' }
@@ -55,7 +55,7 @@ describe('site', () => {
 		expect(await inA(() => site.loadSiteSetting())).toEqual(input)
 		expect(await inA(() => t.db.siteSetting.findFirst({ select: { phone: true, links: true } }))).toEqual({
 			phone: null,
-			links: { github: 'https://github.com/acme' }
+			links: { github: 'https://github.com/acme' },
 		})
 		expect(await inB(() => site.loadSiteSetting())).toEqual({ tagline: '', email: '', phone: '', links: blank })
 	})
@@ -100,7 +100,7 @@ describe('site', () => {
 			email: 'hi@acme.test',
 			phone: null,
 			social: [{ network: 'github', label: 'GitHub', href: 'https://github.com/acme' }],
-			pages: ['privacy']
+			pages: ['privacy'],
 		})
 		expect(await site.loadPublicSite()).toBeNull()
 	})

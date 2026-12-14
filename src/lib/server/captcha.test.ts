@@ -53,7 +53,7 @@ describe('captcha', () => {
 	it('asks the provider, and holds reCAPTCHA to a minimum score', async () => {
 		const fetch = vi.fn(
 			async (_url: string, init: RequestInit) =>
-				new Response(JSON.stringify(String(init.body).includes('recaptcha-token') ? { success: true, score: 0.3 } : { success: true }))
+				new Response(JSON.stringify(String(init.body).includes('recaptcha-token') ? { success: true, score: 0.3 } : { success: true })),
 		)
 
 		vi.stubGlobal('fetch', fetch)
@@ -74,7 +74,7 @@ describe('captcha', () => {
 			'fetch',
 			vi.fn(async () => {
 				throw new Error('offline')
-			})
+			}),
 		)
 
 		expect(await captcha.verifyCaptcha({ provider: 'turnstile', siteKey: 's', secret: 'x', mode: 'adaptive', triggerAfter: 3 }, 'token')).toBe(false)

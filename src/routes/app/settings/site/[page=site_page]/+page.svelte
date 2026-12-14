@@ -31,7 +31,7 @@
 				// "Written" follows what was saved.
 				await refreshAll()
 			}
-		}
+		},
 	})
 	const { form: values, errors, tainted, submitting, enhance } = form
 	const dirty = $derived(form.isTainted($tainted))

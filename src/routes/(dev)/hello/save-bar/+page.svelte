@@ -16,7 +16,7 @@
 	const settings = new Draft({
 		siteName: 'Acme',
 		email: 'support@acme.test',
-		notify: true
+		notify: true,
 	})
 
 	let mode = $state<Mode>('show')
@@ -45,7 +45,7 @@
 	const modes: { value: Mode; label: string }[] = [
 		{ value: 'show', label: m.demo_mode_show() },
 		{ value: 'dirty', label: m.demo_mode_dirty() },
-		{ value: 'always', label: m.demo_mode_always() }
+		{ value: 'always', label: m.demo_mode_always() },
 	]
 </script>
 

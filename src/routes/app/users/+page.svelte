@@ -34,12 +34,12 @@
 					{
 						loading: m.users_working(),
 						success: (count) => m.users_deleted_many({ count }),
-						error: m.users_bulk_failed()
-					}
+						error: m.users_bulk_failed(),
+					},
 				)
 				refresh()
-			}
-		}
+			},
+		},
 	]
 </script>
 

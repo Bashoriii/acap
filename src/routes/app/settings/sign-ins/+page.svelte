@@ -24,7 +24,7 @@
 			accessorKey: 'outcome',
 			header: m.signins_outcome(),
 			filterFn: facetedFilter,
-			cell: ({ row }) => renderComponent(OutcomeBadge, { outcome: row.original.outcome })
+			cell: ({ row }) => renderComponent(OutcomeBadge, { outcome: row.original.outcome }),
 		},
 		{ accessorKey: 'method', header: m.signins_method(), filterFn: facetedFilter, cell: ({ row }) => methodLabel(row.original.method) },
 		{ accessorKey: 'ip', header: m.audit_ip(), cell: ({ row }) => muted(row.original.ip ?? '—') },
@@ -33,8 +33,8 @@
 			header: m.signins_device(),
 			enableSorting: false,
 			accessorFn: (row) => row.userAgent,
-			cell: ({ row }) => muted(deviceLabel(row.original.userAgent))
-		}
+			cell: ({ row }) => muted(deviceLabel(row.original.userAgent)),
+		},
 	]
 
 	// Successes and refusals side by side, never stacked: a busy morning and a guessing attack
@@ -57,7 +57,7 @@
 	cards={[
 		{ label: m.signins_ok_24h(), value: data.stats.ok, icon: LogInIcon },
 		{ label: m.signins_refused_24h(), value: data.stats.refused, icon: ShieldAlertIcon, tone: data.stats.refused ? 'destructive' : 'default' },
-		{ label: m.signins_addresses_24h(), value: data.stats.addresses, icon: WifiIcon, hint: m.signins_addresses_hint() }
+		{ label: m.signins_addresses_24h(), value: data.stats.addresses, icon: WifiIcon, hint: m.signins_addresses_hint() },
 	]}
 />
 
@@ -66,7 +66,7 @@
 	description={m.signins_trend_desc()}
 	series={[
 		{ key: 'success', label: m.signins_success(), color: 'var(--chart-1)' },
-		{ key: 'failed', label: m.signins_refused_series(), color: 'var(--destructive)' }
+		{ key: 'failed', label: m.signins_refused_series(), color: 'var(--destructive)' },
 	]}
 	data={trend}
 	empty={m.signins_trend_empty()}
@@ -78,7 +78,7 @@
 	search={{ placeholder: m.signins_search() }}
 	filters={[
 		{ columnId: 'outcome', title: m.signins_outcome(), options: SIGN_IN_OUTCOMES.map((outcome) => ({ value: outcome, label: outcomeLabel(outcome) })) },
-		{ columnId: 'method', title: m.signins_method(), options: SIGN_IN_METHODS.map((method) => ({ value: method, label: methodLabel(method) })) }
+		{ columnId: 'method', title: m.signins_method(), options: SIGN_IN_METHODS.map((method) => ({ value: method, label: methodLabel(method) })) },
 	]}
 	dateRange={{ columnId: 'at' }}
 	exportTitle={m.signins_title()}

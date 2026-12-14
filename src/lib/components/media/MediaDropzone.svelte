@@ -13,7 +13,7 @@
 		disabled = false,
 		compact = false,
 		class: className,
-		onfiles
+		onfiles,
 	}: {
 		accept: string
 		multiple?: boolean
@@ -40,7 +40,7 @@
 		compact ? 'px-4 py-5' : 'px-6 py-10',
 		dragging ? 'border-primary bg-primary/5' : 'hover:bg-muted/50',
 		disabled && 'pointer-events-none opacity-50',
-		className
+		className,
 	)}
 	ondragenter={(event) => {
 		event.preventDefault()

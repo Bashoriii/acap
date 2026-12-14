@@ -17,7 +17,7 @@ const NEEDS: Record<UserChange['action'], Permission> = {
 	ban: { user: ['ban'] },
 	unban: { user: ['ban'] },
 	'revoke-sessions': { session: ['revoke'] },
-	'remove-avatar': { user: ['update'] }
+	'remove-avatar': { user: ['update'] },
 }
 
 const ACTION: Record<UserChange['action'], AuditAction> = {
@@ -25,7 +25,7 @@ const ACTION: Record<UserChange['action'], AuditAction> = {
 	ban: 'user.ban',
 	unban: 'user.unban',
 	'revoke-sessions': 'user.sessions',
-	'remove-avatar': 'user.avatar-remove'
+	'remove-avatar': 'user.avatar-remove',
 }
 
 // Who it was, for the trail: read before the change ( or the removal ) happens.
@@ -43,7 +43,7 @@ export const PATCH: RequestHandler = async (event) => {
 	await audit(event, {
 		action: ACTION[change.action],
 		target: { id: event.params.id, label: label(before, event.params.id) },
-		changes: change.action === 'set-role' ? { role: [before?.role ?? null, change.role] } : null
+		changes: change.action === 'set-role' ? { role: [before?.role ?? null, change.role] } : null,
 	})
 
 	if (change.action === 'set-role') await notify({ type: 'role.changed', params: { role: change.role, by: user.name }, to: { users: [event.params.id] } })

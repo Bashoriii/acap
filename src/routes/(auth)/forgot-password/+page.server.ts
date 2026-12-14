@@ -43,5 +43,5 @@ export const actions: Actions = {
 
 			return message(form, m.auth_forgot_sent())
 		})
-	}
+	},
 }

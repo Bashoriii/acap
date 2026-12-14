@@ -54,7 +54,7 @@ export function renderEmailHTML(doc: RichText, { baseUrl, values = {} }: EmailOp
 				blockquote: block('blockquote', 'margin:0 0 16px;padding:0 0 0 16px;border-left:3px solid #d1d5db;color:#4b5563;'),
 				codeBlock: block(
 					'pre',
-					'margin:0 0 16px;padding:12px;background:#f3f4f6;border-radius:6px;font-family:Menlo,Consolas,monospace;font-size:14px;white-space:pre-wrap;'
+					'margin:0 0 16px;padding:12px;background:#f3f4f6;border-radius:6px;font-family:Menlo,Consolas,monospace;font-size:14px;white-space:pre-wrap;',
 				),
 				horizontalRule: () => '<hr style="border:0;border-top:1px solid #e5e7eb;margin:24px 0;">',
 				hardBreak: () => '<br>',
@@ -64,7 +64,7 @@ export function renderEmailHTML(doc: RichText, { baseUrl, values = {} }: EmailOp
 
 					return `<img src="${escape(absolute(node.attrs.src))}" alt="${escape(node.attrs.alt ?? '')}"${width ? ` width="${width}"` : ''} style="display:block;max-width:100%;height:auto;margin:${margin};border:0;">`
 				},
-				variable: ({ node }) => escape(values[node.attrs.name] ?? `{{${node.attrs.name}}}`)
+				variable: ({ node }) => escape(values[node.attrs.name] ?? `{{${node.attrs.name}}}`),
 			},
 			markMapping: {
 				bold: ({ children }) => `<strong>${join(children)}</strong>`,
@@ -74,9 +74,9 @@ export function renderEmailHTML(doc: RichText, { baseUrl, values = {} }: EmailOp
 				code: ({ children }) =>
 					`<code style="background:#f3f4f6;padding:1px 4px;border-radius:4px;font-family:Menlo,Consolas,monospace;font-size:0.9em;">${join(children)}</code>`,
 				link: ({ mark, children }: { mark: Mark; children?: unknown }) =>
-					`<a href="${escape(absolute(mark.attrs.href))}" style="color:#2563eb;text-decoration:underline;">${join(children)}</a>`
-			}
-		}
+					`<a href="${escape(absolute(mark.attrs.href))}" style="color:#2563eb;text-decoration:underline;">${join(children)}</a>`,
+			},
+		},
 	})
 
 	return `<div style="font-family:-apple-system,'Segoe UI',Helvetica,Arial,sans-serif;font-size:16px;line-height:1.6;color:#1f2937;">${body}</div>`

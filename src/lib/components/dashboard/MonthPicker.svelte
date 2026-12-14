@@ -11,7 +11,7 @@
 	let {
 		month = $bindable(),
 		loading = false,
-		onchange
+		onchange,
 	}: {
 		month: MonthWindow
 		loading?: boolean

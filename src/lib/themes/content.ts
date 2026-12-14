@@ -27,7 +27,7 @@ export function siteChrome(options: Options): Site {
 		{ label: m.site_nav_features(), href: '#features' },
 		{ label: m.site_nav_how(), href: '#how' },
 		{ label: m.site_nav_pricing(), href: '#pricing' },
-		{ label: m.site_nav_faq(), href: '#faq' }
+		{ label: m.site_nav_faq(), href: '#faq' },
 	]
 
 	return {
@@ -39,15 +39,15 @@ export function siteChrome(options: Options): Site {
 		columns: [
 			{ title: m.site_footer_product(), links: [nav[0], nav[2], nav[3]] },
 			{ title: m.site_footer_account(), links: [{ label: m.site_sign_in(), href: '/login' }, ...(options.signUp ? [start(options)] : [])] },
-			...(pages.length ? [{ title: m.site_footer_company(), links: pages }] : [])
+			...(pages.length ? [{ title: m.site_footer_company(), links: pages }] : []),
 		],
 		tagline: site?.tagline ?? m.site_tagline(),
 		legal: m.site_legal({ year: new Date().getFullYear(), name: APP.name }),
 		social: site?.social ?? [],
 		contact: [
 			...(site?.email ? [{ label: site.email, href: `mailto:${site.email}` }] : []),
-			...(site?.phone ? [{ label: site.phone, href: `tel:${site.phone.replace(/[^\d+]/g, '')}` }] : [])
-		]
+			...(site?.phone ? [{ label: site.phone, href: `tel:${site.phone.replace(/[^\d+]/g, '')}` }] : []),
+		],
 	}
 }
 
@@ -64,12 +64,12 @@ export function homeContent(options: Options): HomeContent {
 			accent: m.site_hero_accent(),
 			lead: m.site_hero_lead(),
 			primary: cta,
-			secondary: { label: m.site_hero_secondary(), href: '#pricing' }
+			secondary: { label: m.site_hero_secondary(), href: '#pricing' },
 		},
 		logos: {
 			title: m.site_logos_title(),
 			// Placeholder customers ( sample company names ) — replace with real ones or drop.
-			names: ['Northwind', 'Contoso', 'Fabrikam', 'Tailspin', 'Wingtip', 'Litware']
+			names: ['Northwind', 'Contoso', 'Fabrikam', 'Tailspin', 'Wingtip', 'Litware'],
 		},
 		features: {
 			eyebrow: m.site_features_eyebrow(),
@@ -81,8 +81,8 @@ export function homeContent(options: Options): HomeContent {
 				{ icon: ChartNoAxesColumnIcon, title: m.site_feature_tables(), text: m.site_feature_tables_text() },
 				{ icon: LanguagesIcon, title: m.site_feature_languages(), text: m.site_feature_languages_text() },
 				{ icon: ZapIcon, title: m.site_feature_fast(), text: m.site_feature_fast_text() },
-				{ icon: PaletteIcon, title: m.site_feature_look(), text: m.site_feature_look_text() }
-			]
+				{ icon: PaletteIcon, title: m.site_feature_look(), text: m.site_feature_look_text() },
+			],
 		},
 		steps: {
 			eyebrow: m.site_steps_eyebrow(),
@@ -92,21 +92,21 @@ export function homeContent(options: Options): HomeContent {
 			items: [
 				{ tag: m.site_step_1_tag(), title: m.site_step_1(), text: m.site_step_1_text() },
 				{ tag: m.site_step_2_tag(), title: m.site_step_2(), text: m.site_step_2_text() },
-				{ tag: m.site_step_3_tag(), title: m.site_step_3(), text: m.site_step_3_text() }
-			]
+				{ tag: m.site_step_3_tag(), title: m.site_step_3(), text: m.site_step_3_text() },
+			],
 		},
 		stack: {
 			eyebrow: m.site_stack_eyebrow(),
 			title: m.site_stack_title(),
 			about: m.site_stack_about(),
 			text: m.site_stack_text(),
-			points: [m.site_stack_point_1(), m.site_stack_point_2(), m.site_stack_point_3()]
+			points: [m.site_stack_point_1(), m.site_stack_point_2(), m.site_stack_point_3()],
 		},
 		stats: [
 			{ value: 99.99, decimals: 2, suffix: '%', label: m.site_stat_uptime() },
 			{ value: 10, suffix: 'k+', label: m.site_stat_users() },
 			{ value: 40, suffix: '+', label: m.site_stat_countries() },
-			{ value: 24, suffix: '/7', label: m.site_stat_support() }
+			{ value: 24, suffix: '/7', label: m.site_stat_support() },
 		],
 		testimonials: {
 			eyebrow: m.site_testimonials_eyebrow(),
@@ -115,8 +115,8 @@ export function homeContent(options: Options): HomeContent {
 			items: [
 				{ quote: m.site_quote_1(), name: 'Maya Chen', role: m.site_quote_1_role(), featured: true },
 				{ quote: m.site_quote_2(), name: 'Daniel Okafor', role: m.site_quote_2_role() },
-				{ quote: m.site_quote_3(), name: 'Sari Wijaya', role: m.site_quote_3_role() }
-			]
+				{ quote: m.site_quote_3(), name: 'Sari Wijaya', role: m.site_quote_3_role() },
+			],
 		},
 		pricing: {
 			eyebrow: m.site_pricing_eyebrow(),
@@ -130,7 +130,7 @@ export function homeContent(options: Options): HomeContent {
 					price: price(0),
 					text: m.site_plan_starter_text(),
 					features: [m.site_plan_starter_1(), m.site_plan_starter_2(), m.site_plan_starter_3()],
-					cta: choose
+					cta: choose,
 				},
 				{
 					name: m.site_plan_team(),
@@ -138,16 +138,16 @@ export function homeContent(options: Options): HomeContent {
 					text: m.site_plan_team_text(),
 					features: [m.site_plan_team_1(), m.site_plan_team_2(), m.site_plan_team_3(), m.site_plan_team_4()],
 					cta: choose,
-					popular: true
+					popular: true,
 				},
 				{
 					name: m.site_plan_business(),
 					price: price(99),
 					text: m.site_plan_business_text(),
 					features: [m.site_plan_business_1(), m.site_plan_business_2(), m.site_plan_business_3(), m.site_plan_business_4()],
-					cta: choose
-				}
-			]
+					cta: choose,
+				},
+			],
 		},
 		faq: {
 			eyebrow: m.site_faq_eyebrow(),
@@ -157,8 +157,8 @@ export function homeContent(options: Options): HomeContent {
 				{ question: m.site_faq_2(), answer: m.site_faq_2_answer() },
 				{ question: m.site_faq_3(), answer: m.site_faq_3_answer() },
 				{ question: m.site_faq_4(), answer: m.site_faq_4_answer() },
-				{ question: m.site_faq_5(), answer: m.site_faq_5_answer() }
-			]
+				{ question: m.site_faq_5(), answer: m.site_faq_5_answer() },
+			],
 		},
 		cta: {
 			eyebrow: m.site_cta_eyebrow(),
@@ -168,7 +168,7 @@ export function homeContent(options: Options): HomeContent {
 			primary: cta,
 			// With sign-up off the primary already says "Sign in".
 			secondary: options.signUp ? { label: m.site_sign_in(), href: '/login' } : { label: m.site_hero_secondary(), href: '#pricing' },
-			note: m.site_cta_note()
-		}
+			note: m.site_cta_note(),
+		},
 	}
 }

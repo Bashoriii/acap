@@ -23,7 +23,7 @@ const columns = (): ExportColumn<UserRow>[] => [
 	{ header: m.users_email(), value: (row) => row.email },
 	{ header: m.users_role(), value: (row) => roleLabel(row.role) },
 	{ header: m.users_status(), value: status },
-	{ header: m.users_created(), value: (row) => new Date(row.createdAt) }
+	{ header: m.users_created(), value: (row) => new Date(row.createdAt) },
 ]
 
 // The Users table's data source ( TableSource ) and its Add user dialog; ?export= answers the
@@ -41,8 +41,8 @@ export const GET: RequestHandler = async (event) => {
 		date: m.users_created(),
 		facets: {
 			role: { title: m.users_role(), options: { admin: m.users_role_admin(), member: m.users_role_member() } },
-			status: { title: m.users_status(), options: { active: m.users_status_active(), invited: m.users_status_invited(), banned: m.users_status_banned() } }
-		}
+			status: { title: m.users_status(), options: { active: m.users_status_active(), invited: m.users_status_invited(), banned: m.users_status_banned() } },
+		},
 	})
 
 	return exportResponse(format, m.app_nav_users(), columns(), (await listUsers(exportAll(query))).rows, { filters })

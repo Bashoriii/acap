@@ -24,7 +24,7 @@
 		onSubmit: async ({ formData }) => {
 			if (widget) formData.set('captcha', (await widget.getToken()) ?? '')
 		},
-		onResult: () => widget?.reset()
+		onResult: () => widget?.reset(),
 	})
 	// After a failed attempt the action says whether the next one needs it.
 	const captcha = $derived((page.form as { captcha?: typeof data.captcha } | null)?.captcha ?? data.captcha)

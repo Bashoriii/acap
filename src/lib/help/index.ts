@@ -13,7 +13,7 @@ import { m } from '#lib/paraglide/messages.js'
 export const HELP_CATEGORIES = {
 	people: m.help_category_people,
 	settings: m.help_category_settings,
-	security: m.help_category_security
+	security: m.help_category_security,
 } as const
 
 export type HelpCategory = keyof typeof HELP_CATEGORIES
@@ -23,7 +23,7 @@ export type HelpEntry = { id: string; category: HelpCategory; module?: ModuleId 
 export const HELP_ARTICLES: readonly HelpEntry[] = [
 	{ id: 'invite-people', category: 'people', module: 'users' },
 	{ id: 'email-setup', category: 'settings', module: 'mail' },
-	{ id: 'sign-in-protection', category: 'security', module: 'captcha' }
+	{ id: 'sign-in-protection', category: 'security', module: 'captcha' },
 ]
 
 // Built, and on where we are ( `active`: the workspace's modules; omitted, the build's ).

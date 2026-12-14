@@ -10,7 +10,7 @@ import { m } from '#lib/paraglide/messages.js'
 export const SITE_PAGES = {
 	privacy: m.site_page_privacy,
 	terms: m.site_page_terms,
-	about: m.site_page_about
+	about: m.site_page_about,
 } as const satisfies Record<string, () => string>
 
 export type SitePageKey = keyof typeof SITE_PAGES
@@ -27,7 +27,7 @@ export const SOCIAL_NETWORKS = {
 	linkedin: 'LinkedIn',
 	youtube: 'YouTube',
 	whatsapp: 'WhatsApp',
-	github: 'GitHub'
+	github: 'GitHub',
 } as const
 
 export type SocialNetwork = keyof typeof SOCIAL_NETWORKS
@@ -53,7 +53,7 @@ const orBlank = (valid: (value: string) => boolean, message: () => string) => v.
 const https = (value: string) => URL.canParse(value) && new URL(value).protocol === 'https:'
 const link = v.pipe(
 	text(500),
-	orBlank(https, () => m.site_link_invalid())
+	orBlank(https, () => m.site_link_invalid()),
 )
 
 export const siteSettingsSchema = v.object({
@@ -62,20 +62,20 @@ export const siteSettingsSchema = v.object({
 		text(254),
 		orBlank(
 			(value) => v.EMAIL_REGEX.test(value),
-			() => m.validation_email()
-		)
+			() => m.validation_email(),
+		),
 	),
 	phone: v.pipe(
 		text(40),
 		orBlank(
 			(value) => /^\+?[\d\s().-]{4,}$/.test(value),
-			() => m.site_phone_invalid()
-		)
+			() => m.site_phone_invalid(),
+		),
 	),
 	links: v.object({ x: link, facebook: link, instagram: link, linkedin: link, youtube: link, whatsapp: link, github: link } satisfies Record<
 		SocialNetwork,
 		typeof link
-	>)
+	>),
 })
 
 export type SiteSettingsInput = v.InferOutput<typeof siteSettingsSchema>

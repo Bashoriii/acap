@@ -57,7 +57,7 @@ export async function runBulk<T>(rows: T[], perItem: (item: T) => unknown, copy:
 	toast.promise(task, {
 		loading: copy.loading,
 		success: ({ ok, fail }) => (fail > 0 && copy.partial ? copy.partial(ok, fail) : copy.success(ok)),
-		error: copy.error
+		error: copy.error,
 	})
 
 	await task.catch(() => undefined)

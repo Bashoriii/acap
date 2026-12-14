@@ -7,9 +7,9 @@ import type { Actions, PageServerLoad } from './$types'
 
 // The form-action half of the demo: works without JavaScript, enhanced when it's there.
 export const load: PageServerLoad = async () => ({
-	newsletter: await superValidate(valibot(newsletterSchema))
+	newsletter: await superValidate(valibot(newsletterSchema)),
 })
 
 export const actions: Actions = {
-	subscribe: (event) => validateForm(event, newsletterSchema, (form) => message(form, m.demo_forms_subscribed({ email: form.data.email })))
+	subscribe: (event) => validateForm(event, newsletterSchema, (form) => message(form, m.demo_forms_subscribed({ email: form.data.email }))),
 }

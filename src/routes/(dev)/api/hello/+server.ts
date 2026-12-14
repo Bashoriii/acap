@@ -9,7 +9,7 @@ import type { RequestHandler } from './$types'
 const PLANS = [
 	{ id: 'starter', name: 'Starter', price: 0 },
 	{ id: 'pro', name: 'Pro', price: 29 },
-	{ id: 'team', name: 'Team', price: 99 }
+	{ id: 'team', name: 'Team', price: 99 },
 ]
 
 export type HelloResponse = {
@@ -31,7 +31,7 @@ export const GET: RequestHandler = () => {
 			message: m.api_greeting(),
 			locale: getLocale(),
 			servedAt: new Date().toISOString(),
-			plans: PLANS
-		}
+			plans: PLANS,
+		},
 	} satisfies HelloResponse)
 }

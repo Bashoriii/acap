@@ -19,7 +19,7 @@ export const load: PageServerLoad = async (event) => {
 	return {
 		form: await superValidate({ ...settings, secret: '' }, valibot(captchaSettingsSchema), { errors: false }),
 		hasSecret,
-		throttle: redisReady()
+		throttle: redisReady(),
 	}
 }
 
@@ -60,5 +60,5 @@ export const actions: Actions = {
 		const ok = !!token && (await verifyCaptcha(captcha, token, event.getClientAddress()))
 
 		return ok ? { test: { ok, text: m.captcha_test_passed() } } : fail(400, { test: { ok, text: m.captcha_test_failed() } })
-	}
+	},
 }

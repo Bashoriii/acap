@@ -20,7 +20,7 @@
 		label,
 		endpoint = '/api/media',
 		disabled = false,
-		contain = false
+		contain = false,
 	}: {
 		value?: string | null
 		name?: string
@@ -79,7 +79,7 @@
 					class={cn(
 						buttonVariants({ variant: 'outline', size: 'sm' }),
 						'cursor-pointer has-[:focus-visible]:ring-3 has-[:focus-visible]:ring-ring/50',
-						(disabled || uploading) && 'pointer-events-none opacity-50'
+						(disabled || uploading) && 'pointer-events-none opacity-50',
 					)}
 				>
 					{#if uploading}<Spinner data-icon="inline-start" />{/if}

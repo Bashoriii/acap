@@ -21,10 +21,10 @@
 			enableSorting: false,
 			meta: { title: m.audit_what() },
 			accessorFn: (row) => row.action,
-			cell: ({ row }) => renderComponent(AuditEntry, { entry: row.original })
+			cell: ({ row }) => renderComponent(AuditEntry, { entry: row.original }),
 		},
 		{ id: 'resource', accessorFn: (row) => row.action.split('.')[0], filterFn: facetedFilter, enableHiding: false, header: '', cell: () => '' },
-		{ accessorKey: 'ip', header: m.audit_ip(), enableSorting: false, cell: ({ row }) => muted(row.original.ip ?? '') }
+		{ accessorKey: 'ip', header: m.audit_ip(), enableSorting: false, cell: ({ row }) => muted(row.original.ip ?? '') },
 	]
 </script>
 
@@ -43,7 +43,7 @@
 	initialColumnVisibility={{ resource: false }}
 	search={{ placeholder: m.audit_search() }}
 	filters={[
-		{ columnId: 'resource', title: m.audit_area(), options: AUDIT_RESOURCES.map((resource) => ({ value: resource, label: auditResourceLabel(resource) })) }
+		{ columnId: 'resource', title: m.audit_area(), options: AUDIT_RESOURCES.map((resource) => ({ value: resource, label: auditResourceLabel(resource) })) },
 	]}
 	dateRange={{ columnId: 'at' }}
 	exportTitle={m.audit_title()}

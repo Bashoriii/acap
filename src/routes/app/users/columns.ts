@@ -23,21 +23,21 @@ export const userColumns = ({ me, onchange }: Options): ColumnDef<DataTableFeatu
 		header: m.users_status(),
 		enableSorting: false,
 		filterFn: facetedFilter,
-		cell: ({ row }) => renderComponent(StatusBadge, { banned: row.original.banned, invited: row.original.invited })
+		cell: ({ row }) => renderComponent(StatusBadge, { banned: row.original.banned, invited: row.original.invited }),
 	},
 	{
 		accessorKey: 'createdAt',
 		header: m.users_created(),
 		filterFn: dateRangeFilter,
-		cell: ({ row }) => date(row.original.createdAt, { dateStyle: 'medium' })
+		cell: ({ row }) => date(row.original.createdAt, { dateStyle: 'medium' }),
 	},
 	{
 		id: 'actions',
 		enableSorting: false,
 		enableHiding: false,
 		header: '',
-		cell: ({ row }) => renderComponent(UserActions, { user: row.original, self: row.original.id === me, onchange })
-	}
+		cell: ({ row }) => renderComponent(UserActions, { user: row.original, self: row.original.id === me, onchange }),
+	},
 ]
 
 export const userFilters = (): FacetedFilterConfig[] => [
@@ -48,14 +48,14 @@ export const userFilters = (): FacetedFilterConfig[] => [
 		options: [
 			{ value: 'active', label: m.users_status_active() },
 			{ value: 'invited', label: m.users_status_invited() },
-			{ value: 'banned', label: m.users_status_banned() }
-		]
-	}
+			{ value: 'banned', label: m.users_status_banned() },
+		],
+	},
 ]
 
 export const userSearch = () => ({
 	columns: [
 		{ value: 'name', label: m.users_name() },
-		{ value: 'email', label: m.users_email() }
-	]
+		{ value: 'email', label: m.users_email() },
+	],
 })

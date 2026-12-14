@@ -25,7 +25,7 @@
 		resetForm: false,
 		onUpdated: ({ form: updated }) => {
 			if (updated.valid && updated.message) toast.success(updated.message)
-		}
+		},
 	})
 	const { form: values, errors, tainted, submitting, enhance } = form
 	const dirty = $derived(form.isTainted($tainted))
@@ -34,7 +34,7 @@
 	const about: Record<CaptchaProvider, () => string> = {
 		turnstile: m.captcha_about_turnstile,
 		recaptcha: m.captcha_about_recaptcha,
-		hcaptcha: m.captcha_about_hcaptcha
+		hcaptcha: m.captcha_about_hcaptcha,
 	}
 
 	// The preview: the widget as the sign-in page draws it, and its answer checked with the

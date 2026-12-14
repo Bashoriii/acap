@@ -35,7 +35,7 @@ describe('appearance', () => {
 		expect(await inA(() => appearance.loadAppearance(ada))).toEqual({
 			setting: DEFAULT_SETTING,
 			override: { palette: null, style: null, radius: null },
-			resolved: { palette: 'neutral', style: 'vega', radius: 'medium' }
+			resolved: { palette: 'neutral', style: 'vega', radius: 'medium' },
 		})
 	})
 

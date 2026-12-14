@@ -23,8 +23,8 @@ describe('sign-ins', () => {
 					method,
 					userId: email === 'ada@a.test' ? ada : null,
 					ip: `10.0.0.${hoursAgo}`,
-					at: new Date(Date.UTC(2026, 9, 21, 12) - hoursAgo * 3_600_000)
-				}
+					at: new Date(Date.UTC(2026, 9, 21, 12) - hoursAgo * 3_600_000),
+				},
 			})
 
 		await event('success', 1)

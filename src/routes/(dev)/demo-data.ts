@@ -32,7 +32,7 @@ const FIRST = [
 	'Sophie',
 	'Guido',
 	'Anita',
-	'Bjarne'
+	'Bjarne',
 ]
 const LAST = [
 	'Lovelace',
@@ -54,7 +54,7 @@ const LAST = [
 	'Wilson',
 	'van Rossum',
 	'Borg',
-	'Stroustrup'
+	'Stroustrup',
 ]
 const PLANS = ['free', 'pro', 'pro', 'team'] as const
 const STATUSES = ['active', 'active', 'active', 'trial', 'churned'] as const
@@ -76,7 +76,7 @@ export const CUSTOMERS: Customer[] = Array.from({ length: 137 }, (_, index) => {
 		status: STATUSES[(index * 3) % STATUSES.length],
 		mrr: PRICE[plan] * (1 + (index % 3)),
 		// Spread over the year at varied hours, so date filtering has edges to test.
-		createdAt: new Date(START + index * 61 * HOUR).toISOString()
+		createdAt: new Date(START + index * 61 * HOUR).toISOString(),
 	}
 })
 
@@ -87,7 +87,7 @@ const SHAPES = [
 	[1920, 1080],
 	[1000, 1000],
 	[900, 1400],
-	[2000, 900]
+	[2000, 900],
 ]
 const NAMES = ['Harbour', 'Lighthouse', 'Market', 'Orchard', 'Canyon', 'Glacier', 'Terrace', 'Delta', 'Summit', 'Lagoon', 'Prairie', 'Dunes']
 
@@ -106,7 +106,7 @@ export const mockMedia = (n: number, name = `${NAMES[n % NAMES.length]}.jpg`): M
 		uploader: 'Ada Lovelace',
 		public: n % 4 === 0,
 		url: `/api/hello/media/${n}`,
-		thumbUrl: `/api/hello/media/${n}`
+		thumbUrl: `/api/hello/media/${n}`,
 	}
 }
 
@@ -115,12 +115,12 @@ const freshNotifications = (): NotificationItem[] =>
 	[
 		{ type: 'role.changed', title: "You're now Admin", body: 'Changed by Grace Hopper', href: null, minutes: 2 },
 		{ type: 'user.joined', title: 'Linus Torvalds joined the workspace', body: 'linus@example.test', href: null, minutes: 45 },
-		{ type: 'user.joined', title: 'Margaret Hamilton joined the workspace', body: 'margaret@example.test', href: null, minutes: 60 * 26 }
+		{ type: 'user.joined', title: 'Margaret Hamilton joined the workspace', body: 'margaret@example.test', href: null, minutes: 60 * 26 },
 	].map(({ minutes, ...item }, index) => ({
 		...item,
 		id: `00000000-0000-7000-9000-00000000000${index}`,
 		readAt: null,
-		createdAt: new Date(Date.now() - minutes * 60_000).toISOString()
+		createdAt: new Date(Date.now() - minutes * 60_000).toISOString(),
 	}))
 
 export const mockNotifications = {
@@ -132,11 +132,11 @@ export const mockNotifications = {
 		let count = 0
 
 		this.items = this.items.map((item) =>
-			item.readAt || (ids?.length && !ids.includes(item.id)) ? item : (count++, { ...item, readAt: new Date().toISOString() })
+			item.readAt || (ids?.length && !ids.includes(item.id)) ? item : (count++, { ...item, readAt: new Date().toISOString() }),
 		)
 
 		return count
-	}
+	},
 }
 
 // A stand-in workspace logo: a square mark, transparent around it, as an uploaded one would be.

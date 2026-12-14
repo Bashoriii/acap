@@ -11,7 +11,7 @@ const base: TableQuery = {
 	filters: { status: ['active', 'trial'], plan: ['pro'] },
 	startDate: '2026-01-01',
 	endDate: '2026-01-31',
-	immediate: true
+	immediate: true,
 }
 
 describe('toPageQuery', () => {
@@ -49,7 +49,7 @@ describe('toSearchParams / parsePageQuery', () => {
 			dir: 'asc',
 			search: 'hi',
 			startDate: undefined,
-			filters: {}
+			filters: {},
 		})
 	})
 
@@ -63,7 +63,7 @@ describe('toSearchParams / parsePageQuery', () => {
 			dir: undefined,
 			filters: {},
 			startDate: undefined,
-			endDate: undefined
+			endDate: undefined,
 		})
 	})
 })
@@ -73,7 +73,7 @@ describe('toUrlParams / fromUrlParams', () => {
 		const params = toUrlParams(base)
 
 		expect(String(params)).toBe(
-			'page=3&size=20&sort=createdAt&dir=desc&q=ada+lovelace&in=name&from=2026-01-01&to=2026-01-31&status=active&status=trial&plan=pro'
+			'page=3&size=20&sort=createdAt&dir=desc&q=ada+lovelace&in=name&from=2026-01-01&to=2026-01-31&status=active&status=trial&plan=pro',
 		)
 		expect(fromUrlParams(params)).toEqual(base)
 	})
@@ -96,7 +96,7 @@ describe('toUrlParams / fromUrlParams', () => {
 			search: 'x',
 			startDate: undefined,
 			endDate: undefined,
-			filters: { role: [] }
+			filters: { role: [] },
 		})
 	})
 

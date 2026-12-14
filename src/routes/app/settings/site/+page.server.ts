@@ -11,7 +11,7 @@ import type { Actions, PageServerLoad } from './$types'
 // The trail reads one field per link, named for its network: "GitHub: — → https://…".
 const flat = ({ links, ...rest }: SiteSettingsInput) => ({
 	...rest,
-	...Object.fromEntries(SOCIAL_NETWORK_IDS.map((network) => [SOCIAL_NETWORKS[network], links[network]]))
+	...Object.fromEntries(SOCIAL_NETWORK_IDS.map((network) => [SOCIAL_NETWORKS[network], links[network]])),
 })
 
 // The footer's details, and the pages ( rich text, so only with the editor in the build ).
@@ -22,7 +22,7 @@ export const load: PageServerLoad = async (event) => {
 
 	return {
 		form: await superValidate(setting, valibot(siteSettingsSchema), { errors: false }),
-		pages: MODULES.editor ? SITE_PAGE_KEYS.map((key) => ({ key, title: SITE_PAGES[key](), written: !!written?.includes(key) })) : []
+		pages: MODULES.editor ? SITE_PAGE_KEYS.map((key) => ({ key, title: SITE_PAGES[key](), written: !!written?.includes(key) })) : [],
 	}
 }
 
@@ -38,5 +38,5 @@ export const actions: Actions = {
 
 			return message(form, m.site_settings_saved())
 		})
-	}
+	},
 }

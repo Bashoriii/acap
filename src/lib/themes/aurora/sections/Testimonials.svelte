@@ -22,7 +22,7 @@
 				use:reveal={{ delay: index * 90 }}
 				class={[
 					'flex flex-col rounded-[18px] border bg-linear-to-b p-8',
-					item.featured ? 'border-(--teal)/22 from-(--teal)/6 to-white/1' : 'border-white/8 from-white/[0.035] to-white/[0.008]'
+					item.featured ? 'border-(--teal)/22 from-(--teal)/6 to-white/1' : 'border-white/8 from-white/[0.035] to-white/[0.008]',
 				]}
 			>
 				<div class="h-6 font-serif text-[46px] leading-[0.6] text-(--teal)" aria-hidden="true">&ldquo;</div>

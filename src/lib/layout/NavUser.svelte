@@ -30,7 +30,7 @@
 	let {
 		user,
 		items = [],
-		onlogout
+		onlogout,
 	}: {
 		user: NavUserInfo
 		items?: NavUserItem[]

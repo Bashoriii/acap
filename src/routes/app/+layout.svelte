@@ -36,9 +36,9 @@
 							icon: ImagesIcon,
 							module: 'media',
 							permission: { media: ['list'] },
-							keywords: ['images', 'files', 'upload']
-						}
-					]
+							keywords: ['images', 'files', 'upload'],
+						},
+					],
 				},
 				{
 					label: m.app_nav_account(),
@@ -46,8 +46,8 @@
 						{ title: m.app_nav_profile(), href: '/app/account', icon: UserIcon },
 						{ title: m.app_nav_security(), href: '/app/account/security', icon: ShieldIcon, keywords: ['password'] },
 						{ title: m.app_nav_notifications(), href: '/app/account/notifications', icon: BellIcon, module: 'notifications', keywords: ['preferences'] },
-						{ title: m.help_title(), href: '/app/help', icon: LifeBuoyIcon, module: 'help', keywords: ['docs', 'guide', 'how to', 'support'] }
-					]
+						{ title: m.help_title(), href: '/app/help', icon: LifeBuoyIcon, module: 'help', keywords: ['docs', 'guide', 'how to', 'support'] },
+					],
 				},
 				{
 					label: m.app_nav_admin(),
@@ -59,7 +59,7 @@
 							icon: PaletteIcon,
 							module: 'appearance',
 							permission: { settings: ['update'] },
-							keywords: ['theme', 'colour']
+							keywords: ['theme', 'colour'],
 						},
 						{
 							title: m.mail_title(),
@@ -67,7 +67,7 @@
 							icon: MailIcon,
 							module: 'mail',
 							permission: { settings: ['update'] },
-							keywords: ['email', 'smtp', 'templates']
+							keywords: ['email', 'smtp', 'templates'],
 						},
 						{
 							title: m.audit_title(),
@@ -75,7 +75,7 @@
 							icon: ScrollTextIcon,
 							module: 'audit',
 							permission: { audit: ['list'] },
-							keywords: ['log', 'history', 'activity']
+							keywords: ['log', 'history', 'activity'],
 						},
 						{
 							title: m.signins_title(),
@@ -83,7 +83,7 @@
 							icon: LogInIcon,
 							module: 'signins',
 							permission: { signin: ['list'] },
-							keywords: ['login', 'log', 'failed', 'attempts']
+							keywords: ['login', 'log', 'failed', 'attempts'],
 						},
 						{
 							title: m.site_settings_title(),
@@ -91,7 +91,7 @@
 							icon: GlobeIcon,
 							module: 'site',
 							permission: { site: ['manage'] },
-							keywords: ['website', 'privacy', 'terms', 'about', 'footer', 'social']
+							keywords: ['website', 'privacy', 'terms', 'about', 'footer', 'social'],
 						},
 						{
 							title: m.captcha_nav(),
@@ -99,15 +99,15 @@
 							icon: ShieldCheckIcon,
 							module: 'captcha',
 							permission: { settings: ['update'] },
-							keywords: ['captcha', 'turnstile', 'recaptcha', 'hcaptcha', 'sign-in']
+							keywords: ['captcha', 'turnstile', 'recaptcha', 'hcaptcha', 'sign-in'],
 						},
-						{ title: m.app_nav_settings(), href: '/app/settings', icon: SettingsIcon, permission: { settings: ['update'] } }
-					]
-				}
+						{ title: m.app_nav_settings(), href: '/app/settings', icon: SettingsIcon, permission: { settings: ['update'] } },
+					],
+				},
 			] satisfies NavGroup[],
 			(permission) => hasPermission(data.user.role, permission),
-			data.modules
-		)
+			data.modules,
+		),
 	)
 
 	let logoutForm = $state<HTMLFormElement>()

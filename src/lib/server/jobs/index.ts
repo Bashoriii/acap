@@ -42,7 +42,7 @@ export function runJob(job: Job): Promise<boolean> {
 				await record(job.name, { startedAt, finishedAt: new Date(), ok: false, error: caught instanceof Error ? caught.message : String(caught) })
 				log.error({ err: caught }, 'failed')
 			}
-		})
+		}),
 	)
 }
 
@@ -78,7 +78,7 @@ export async function jobStatus(): Promise<JobStatus[]> {
 			next: new Cron(job.schedule, { timezone: APP.timeZone, paused: true }).nextRun()?.toISOString() ?? null,
 			last: row
 				? { startedAt: row.startedAt.toISOString(), finishedAt: row.finishedAt?.toISOString() ?? null, ok: row.ok, count: row.count, error: row.error }
-				: null
+				: null,
 		}
 	})
 }

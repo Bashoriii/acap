@@ -28,15 +28,15 @@
 						label: m.dash_people(),
 						value: people ? people.active + people.invited + people.banned : UNKNOWN,
 						icon: UsersIcon,
-						hint: people ? m.dash_people_hint({ admins: people.admins }) : undefined
-					}
+						hint: people ? m.dash_people_hint({ admins: people.admins }) : undefined,
+					},
 				]
 			: []),
 		{
 			label: m.dash_signups({ month: monthLabel(month, { month: 'long' }) }),
 			value: thisMonth ?? UNKNOWN,
 			icon: UserPlusIcon,
-			hint: lastMonth === undefined ? undefined : m.dash_signups_hint({ count: lastMonth })
+			hint: lastMonth === undefined ? undefined : m.dash_signups_hint({ count: lastMonth }),
 		},
 		...(media !== undefined
 			? [
@@ -44,11 +44,11 @@
 						label: m.dash_files(),
 						value: media ? media.images + media.documents : UNKNOWN,
 						icon: ImagesIcon,
-						hint: media ? m.dash_files_hint({ size: formatBytes(media.bytes) }) : undefined
-					}
+						hint: media ? m.dash_files_hint({ size: formatBytes(media.bytes) }) : undefined,
+					},
 				]
 			: []),
-		...(dashboard.unread !== undefined ? [{ label: m.dash_unread(), value: dashboard.unread ?? UNKNOWN, icon: BellIcon }] : [])
+		...(dashboard.unread !== undefined ? [{ label: m.dash_unread(), value: dashboard.unread ?? UNKNOWN, icon: BellIcon }] : []),
 	] satisfies StatCard[])
 
 	const trend = $derived((dashboard.signups ?? []).map((row) => ({ label: monthLabel(monthFromKey(row.month), { month: 'short' }), signups: row.count })))
@@ -77,7 +77,7 @@
 		title={m.dash_people()}
 		stops={[
 			{ key: 'invited', label: m.users_status_invited(), value: people?.invited ?? 0, color: 'var(--chart-3)' },
-			{ key: 'active', label: m.users_status_active(), value: people?.active ?? 0, color: 'var(--chart-1)' }
+			{ key: 'active', label: m.users_status_active(), value: people?.active ?? 0, color: 'var(--chart-1)' },
 		]}
 		exits={[{ key: 'banned', label: m.users_status_banned(), value: people?.banned ?? 0, color: 'var(--destructive)' }]}
 		onselect={toUsers}
@@ -100,7 +100,7 @@
 			totalHint={m.dash_roles_hint()}
 			parts={[
 				{ key: 'admin', label: m.users_role_admin(), value: people?.admins ?? 0, color: 'var(--chart-1)' },
-				{ key: 'member', label: m.users_role_member(), value: people?.members ?? 0, color: 'var(--chart-2)' }
+				{ key: 'member', label: m.users_role_member(), value: people?.members ?? 0, color: 'var(--chart-2)' },
 			]}
 			unavailable={people === null}
 		/>
@@ -113,7 +113,7 @@
 		totalHint={media ? m.dash_files_hint({ size: formatBytes(media.bytes) }) : undefined}
 		segments={[
 			{ key: 'image', label: m.media_images(), value: media?.images ?? 0, color: 'var(--chart-1)' },
-			{ key: 'document', label: m.media_documents(), value: media?.documents ?? 0, color: 'var(--chart-2)' }
+			{ key: 'document', label: m.media_documents(), value: media?.documents ?? 0, color: 'var(--chart-2)' },
 		]}
 		rate={{ label: m.media_images(), of: 'image' }}
 		unavailable={media === null}

@@ -22,7 +22,7 @@
 		series,
 		data,
 		kind = 'bar',
-		empty
+		empty,
 	}: {
 		title: string
 		description?: string
@@ -72,7 +72,7 @@
 						props={{
 							bars: { stroke: 'none', radius: 4, rounded: 'all', motion: { type: 'tween', duration: 500, easing: cubicInOut } },
 							highlight: { area: { fill: 'none' } },
-							xAxis: { tickOcclusion: { padding: 16 } }
+							xAxis: { tickOcclusion: { padding: 16 } },
 						}}
 					>
 						{#snippet tooltip()}<Chart.Tooltip indicator="dot" />{/snippet}

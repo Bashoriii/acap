@@ -18,7 +18,7 @@
 		placeholder,
 		disabled = false,
 		invalid = false,
-		class: className
+		class: className,
 	}: {
 		value?: number | null
 		currency?: string
@@ -52,7 +52,7 @@
 				const number = detail.unmasked === '' ? null : Number(detail.unmasked)
 
 				value = number === null || Number.isFinite(number) ? number : null
-			}
+			},
 		})
 
 		return () => input.destroy()

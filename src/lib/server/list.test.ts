@@ -9,7 +9,7 @@ const spec: ListSpec = {
 	facets: { role: (values) => ({ role: { in: values } }) },
 	sort: ['name', 'createdAt'],
 	defaultSort: { createdAt: 'desc' },
-	date: 'createdAt'
+	date: 'createdAt',
 }
 
 describe('listArgs', () => {
@@ -19,7 +19,7 @@ describe('listArgs', () => {
 
 	it('searches every allowed field, or the one searchBy names', () => {
 		expect(listArgs(query({ search: 'ada' }), spec).where).toEqual({
-			AND: [{ OR: [{ name: { contains: 'ada', mode: 'insensitive' } }, { email: { contains: 'ada', mode: 'insensitive' } }] }]
+			AND: [{ OR: [{ name: { contains: 'ada', mode: 'insensitive' } }, { email: { contains: 'ada', mode: 'insensitive' } }] }],
 		})
 		expect(listArgs(query({ search: 'ada', searchBy: 'email' }), spec).where).toEqual({ AND: [{ OR: [{ email: { contains: 'ada', mode: 'insensitive' } }] }] })
 		// A field outside the allow-list widens to all, never reaches Prisma.
@@ -41,10 +41,10 @@ describe('listArgs', () => {
 				{
 					createdAt: {
 						gte: new Date('2026-03-01T00:00:00Z'),
-						lt: new Date('2026-04-01T00:00:00Z')
-					}
-				}
-			]
+						lt: new Date('2026-04-01T00:00:00Z'),
+					},
+				},
+			],
 		})
 	})
 })

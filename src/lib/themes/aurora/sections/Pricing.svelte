@@ -25,7 +25,7 @@
 						'relative flex flex-col rounded-[20px] border bg-linear-to-b px-7.5 py-8.5',
 						plan.popular
 							? 'border-(--teal)/42 from-(--teal)/9 to-white/[0.012] shadow-[0_0_50px_rgba(86,231,209,0.1)]'
-							: 'border-white/8 from-white/[0.035] to-white/[0.008]'
+							: 'border-white/8 from-white/[0.035] to-white/[0.008]',
 					]}
 				>
 					{#if plan.popular}
@@ -56,7 +56,7 @@
 							'mt-7 rounded-full py-3.25 text-center text-[13.5px] transition-all duration-300',
 							plan.popular
 								? 'bg-foreground font-semibold text-(--ink) hover:-translate-y-0.5 hover:bg-white'
-								: 'border border-white/14 bg-white/3 font-medium text-(--soft) hover:border-white/24 hover:bg-white/8'
+								: 'border border-white/14 bg-white/3 font-medium text-(--soft) hover:border-white/24 hover:bg-white/8',
 						]}>{plan.cta.label}</a
 					>
 				</div>

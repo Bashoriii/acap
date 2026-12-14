@@ -18,7 +18,7 @@
 	let {
 		value,
 		unit = 'count',
-		class: className = ''
+		class: className = '',
 	}: {
 		value: number | string
 		unit?: FigureUnit
@@ -28,7 +28,7 @@
 	const FORMATS: Record<FigureUnit, Intl.NumberFormatOptions> = {
 		count: {},
 		money: { style: 'currency', currency: APP.currency, maximumFractionDigits: 0 },
-		percent: { maximumFractionDigits: 0 }
+		percent: { maximumFractionDigits: 0 },
 	}
 
 	const locale = getLocale()

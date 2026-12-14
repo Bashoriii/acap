@@ -10,7 +10,7 @@
 	let {
 		providers,
 		redirectTo,
-		action = '/login/social'
+		action = '/login/social',
 	}: {
 		providers: SocialProvider[]
 		// Where to land after signing in ( a path in this app ).

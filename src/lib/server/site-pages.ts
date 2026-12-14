@@ -46,7 +46,7 @@ export async function saveSitePage(key: SitePageKey, body: RichText): Promise<'s
 		await tx.sitePage.upsert({
 			where: { tenantId_key_locale: { tenantId, key, locale } },
 			create: { key, locale, body },
-			update: { body }
+			update: { body },
 		})
 	})
 

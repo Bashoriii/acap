@@ -13,7 +13,7 @@
 	let {
 		accounts,
 		canDisconnect,
-		message
+		message,
 	}: {
 		accounts: ConnectedAccount[]
 		canDisconnect: boolean

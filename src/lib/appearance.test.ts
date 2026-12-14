@@ -12,7 +12,7 @@ describe('resolveAppearance', () => {
 		expect(resolveAppearance({ ...setting, allowUserOverride: false }, { palette: 'rose', style: 'mira', radius: 'none' })).toEqual({
 			palette: 'blue',
 			style: 'nova',
-			radius: 'large'
+			radius: 'large',
 		})
 	})
 
@@ -27,7 +27,7 @@ describe('resolveAppearance', () => {
 		expect(resolveAppearance({ palette: 'plaid', style: 'nova', radius: 'huge' }, { palette: null, style: 'comic', radius: null })).toEqual({
 			palette: 'neutral',
 			style: 'nova',
-			radius: 'medium'
+			radius: 'medium',
 		})
 	})
 })

@@ -15,7 +15,7 @@
 		outcome,
 		method,
 		ip,
-		userAgent
+		userAgent,
 	})
 	const entries = [
 		row(
@@ -24,7 +24,7 @@
 			'success',
 			'password',
 			'203.0.113.7',
-			'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0 Safari/537.36'
+			'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0 Safari/537.36',
 		),
 		row(
 			'2',
@@ -32,10 +32,10 @@
 			'success',
 			'google',
 			'198.51.100.4',
-			'Mozilla/5.0 (iPhone; CPU iPhone OS 18_0 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/18.0 Mobile/15E148 Safari/604.1'
+			'Mozilla/5.0 (iPhone; CPU iPhone OS 18_0 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/18.0 Mobile/15E148 Safari/604.1',
 		),
 		row('3', 300, 'wrong-password', 'password', '192.0.2.66', 'Mozilla/5.0 (X11; Linux x86_64; rv:132.0) Gecko/20100101 Firefox/132.0'),
-		row('4', 301, 'locked', 'password', '192.0.2.66', 'Mozilla/5.0 (X11; Linux x86_64; rv:132.0) Gecko/20100101 Firefox/132.0')
+		row('4', 301, 'locked', 'password', '192.0.2.66', 'Mozilla/5.0 (X11; Linux x86_64; rv:132.0) Gecko/20100101 Firefox/132.0'),
 	]
 </script>
 

@@ -14,8 +14,8 @@ export const demoNav = (): NavGroup[] => [
 	{
 		items: [
 			{ title: m.demo_nav_dashboard(), href: BASE, icon: LayoutDashboardIcon, keywords: ['home'] },
-			{ title: m.demo_nav_inbox(), href: `${BASE}/inbox`, icon: InboxIcon, keywords: ['messages'] }
-		]
+			{ title: m.demo_nav_inbox(), href: `${BASE}/inbox`, icon: InboxIcon, keywords: ['messages'] },
+		],
 	},
 	{
 		label: m.demo_nav_workspace(),
@@ -25,26 +25,26 @@ export const demoNav = (): NavGroup[] => [
 				icon: FolderKanbanIcon,
 				items: [
 					{ title: m.demo_nav_all_projects(), href: `${BASE}/projects` },
-					{ title: m.demo_nav_archived(), href: `${BASE}/projects/archived` }
-				]
+					{ title: m.demo_nav_archived(), href: `${BASE}/projects/archived` },
+				],
 			},
 			{
 				title: m.demo_nav_customers(),
 				icon: UsersIcon,
 				items: [
 					{ title: m.demo_nav_customer_list(), href: `${BASE}/customers`, keywords: ['clients'] },
-					{ title: m.demo_nav_segments(), href: `${BASE}/customers/segments` }
-				]
+					{ title: m.demo_nav_segments(), href: `${BASE}/customers/segments` },
+				],
 			},
 			{
 				title: m.demo_nav_reports(),
 				icon: BarChart3Icon,
 				items: [
 					{ title: m.nav_overview(), href: `${BASE}/reports` },
-					{ title: m.demo_nav_revenue(), href: `${BASE}/reports/revenue`, keywords: ['income', 'sales'] }
-				]
-			}
-		]
+					{ title: m.demo_nav_revenue(), href: `${BASE}/reports/revenue`, keywords: ['income', 'sales'] },
+				],
+			},
+		],
 	},
 	{
 		label: m.demo_nav_settings(),
@@ -55,10 +55,10 @@ export const demoNav = (): NavGroup[] => [
 				icon: UsersIcon,
 				items: [
 					{ title: m.demo_nav_members(), href: `${BASE}/settings/team`, keywords: ['staff', 'people'] },
-					{ title: m.demo_nav_roles(), href: `${BASE}/settings/roles`, keywords: ['permissions'] }
-				]
+					{ title: m.demo_nav_roles(), href: `${BASE}/settings/roles`, keywords: ['permissions'] },
+				],
 			},
-			{ title: m.demo_nav_billing(), href: `${BASE}/settings/billing`, icon: SettingsIcon, keywords: ['invoice', 'payment'] }
-		]
-	}
+			{ title: m.demo_nav_billing(), href: `${BASE}/settings/billing`, icon: SettingsIcon, keywords: ['invoice', 'payment'] },
+		],
+	},
 ]

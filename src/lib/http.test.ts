@@ -83,7 +83,7 @@ describe('createHttp', () => {
 		const http = createHttp({
 			fetch: fetchMock(() => {
 				throw new TypeError('Failed to fetch')
-			})
+			}),
 		})
 
 		await expect(http.get('/api/x')).rejects.toMatchObject({ kind: 'network', status: 0, unreachable: true })
@@ -94,7 +94,7 @@ describe('createHttp', () => {
 			(_input: RequestInfo | URL, init?: RequestInit) =>
 				new Promise<Response>((_resolve, reject) => {
 					init?.signal?.addEventListener('abort', () => reject(init.signal!.reason))
-				})
+				}),
 		)
 		const http = createHttp({ fetch: hanging })
 

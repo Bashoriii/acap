@@ -38,7 +38,7 @@ try {
 		for (const row of rows) console.log(`${row.slug}: ${describe(row.modules_off ?? [])}`)
 	} else {
 		const {
-			rows: [tenant]
+			rows: [tenant],
 		} = await client.query<{ modules_off: string[] | null }>('SELECT modules_off FROM tenants WHERE slug = $1', [slug])
 
 		if (!tenant) throw new Error(`No tenant "${slug}".`)

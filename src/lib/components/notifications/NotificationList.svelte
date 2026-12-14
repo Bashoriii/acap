@@ -15,7 +15,7 @@
 		items,
 		compact = false,
 		onopen,
-		ondismiss
+		ondismiss,
 	}: {
 		items: NotificationItem[]
 		compact?: boolean
@@ -33,7 +33,7 @@
 				onclick={() => onopen(item)}
 				class={cn(
 					'flex min-w-0 flex-1 items-start gap-3 pr-12 text-start transition-colors outline-none group-focus-within:bg-muted/60 group-hover:bg-muted/60 focus-visible:ring-3 focus-visible:ring-ring/50 focus-visible:ring-inset',
-					compact ? 'py-2.5 pl-3' : 'py-3.5 pl-4'
+					compact ? 'py-2.5 pl-3' : 'py-3.5 pl-4',
 				)}
 			>
 				<span class={cn('mt-0.5 flex shrink-0 items-center justify-center rounded-full bg-muted', compact ? 'size-8' : 'size-9')}><Icon class="size-4" /></span>

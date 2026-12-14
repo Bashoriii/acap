@@ -17,7 +17,7 @@ import {
 	resetMailTemplate,
 	sampleMailValues,
 	saveMailTemplate,
-	type MailTemplateKey
+	type MailTemplateKey,
 } from '#lib/server/mail/index.js'
 import type { Actions, PageServerLoad } from './$types'
 
@@ -43,7 +43,7 @@ export const load: PageServerLoad = async (event) => {
 		customised: !!custom,
 		form: await superValidate(content, valibot(mailTemplateSchema)),
 		// The saved version with made-up values, as a recipient would see it.
-		preview: renderMail(key, { content, values: { ...sampleMailValues(), workspace: tenant.name }, baseUrl: event.url.origin })
+		preview: renderMail(key, { content, values: { ...sampleMailValues(), workspace: tenant.name }, baseUrl: event.url.origin }),
 	}
 }
 
@@ -71,5 +71,5 @@ export const actions: Actions = {
 		await audit(event, { action: 'mail.template-reset', target: { id: key, label: MAIL_TEMPLATES[key].label() } })
 
 		redirect(303, event.url.pathname)
-	}
+	},
 }

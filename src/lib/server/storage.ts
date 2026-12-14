@@ -17,13 +17,13 @@ export async function storageUsage(): Promise<StorageUsage> {
 	const { id } = await currentTenant()
 	const [sum, tenant] = await Promise.all([
 		db.media.aggregate({ _sum: { size: true } }),
-		prisma.tenant.findUnique({ where: { id }, select: { storageQuota: true } })
+		prisma.tenant.findUnique({ where: { id }, select: { storageQuota: true } }),
 	])
 	const own = tenant?.storageQuota
 
 	return {
 		used: sum._sum.size ?? 0,
-		quota: own === null || own === undefined ? parseBytes(process.env.STORAGE_QUOTA) : own === 0n ? null : Number(own)
+		quota: own === null || own === undefined ? parseBytes(process.env.STORAGE_QUOTA) : own === 0n ? null : Number(own),
 	}
 }
 

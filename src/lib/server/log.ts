@@ -30,9 +30,9 @@ export const createLog = (destination: DestinationStream | undefined = stream, l
 			timestamp: pino.stdTimeFunctions.isoTime,
 			redact: { paths: REDACT, censor: '[redacted]' },
 			// The level's name, not its number: what a reader ( and most collectors ) expect.
-			formatters: { level: (label) => ({ level: label }) }
+			formatters: { level: (label) => ({ level: label }) },
 		},
-		destination
+		destination,
 	)
 
 export const baseLog = createLog()
@@ -63,5 +63,5 @@ export const log = {
 	info: at('info'),
 	warn: at('warn'),
 	error: at('error'),
-	fatal: at('fatal')
+	fatal: at('fatal'),
 }

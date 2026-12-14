@@ -15,7 +15,7 @@
 
 	let {
 		table,
-		columnId
+		columnId,
 	}: {
 		table: Table<DataTableFeatures, TData>
 		columnId: string
@@ -45,7 +45,7 @@
 
 	const short = { day: 'numeric', month: 'short' } as const
 	const label = $derived(
-		active && draft.start && draft.end ? `${date(draft.start.toDate(APP.timeZone), short)} – ${date(draft.end.toDate(APP.timeZone), short)}` : m.table_date()
+		active && draft.start && draft.end ? `${date(draft.start.toDate(APP.timeZone), short)} – ${date(draft.end.toDate(APP.timeZone), short)}` : m.table_date(),
 	)
 
 	function onRangeChange(range: DateRange): void {

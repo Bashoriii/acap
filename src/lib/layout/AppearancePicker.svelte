@@ -14,7 +14,7 @@
 		styleLabel,
 		STYLES,
 		type AppearanceOverride,
-		type AppearanceSetting
+		type AppearanceSetting,
 	} from '#lib/appearance.js'
 	import { buttonVariants } from '#lib/components/ui/button/index.js'
 	import * as DropdownMenu from '#lib/components/ui/dropdown-menu/index.js'
@@ -31,7 +31,7 @@
 	let {
 		setting,
 		override,
-		onsave
+		onsave,
 	}: {
 		setting: AppearanceSetting
 		override: AppearanceOverride
@@ -90,7 +90,7 @@
 						title={paletteLabel(palette.id)}
 						class={cn(
 							'relative flex h-9 items-center justify-center rounded-md p-0 ring-offset-1 ring-offset-popover transition-[box-shadow,transform] duration-200',
-							selected && 'ring-2 ring-foreground motion-safe:scale-105'
+							selected && 'ring-2 ring-foreground motion-safe:scale-105',
 						)}
 					>
 						<span class="size-full rounded-md border border-black/10 dark:border-white/15" style="background: {palette.swatch}"></span>
@@ -144,7 +144,7 @@
 						<span
 							class={cn(
 								'size-5 border-2 border-e-transparent border-b-transparent transition-[border-radius] duration-200',
-								selected ? 'border-foreground' : 'border-muted-foreground/60'
+								selected ? 'border-foreground' : 'border-muted-foreground/60',
 							)}
 							style="border-start-start-radius: {radius.value}"
 						></span>

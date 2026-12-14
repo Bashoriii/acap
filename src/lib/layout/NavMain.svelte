@@ -17,7 +17,7 @@
 	// server renders it open ( no expand-on-hydrate jump ). Later navigations: the effect.
 	// svelte-ignore state_referenced_locally
 	let openState = $state<Record<string, boolean>>(
-		Object.fromEntries(group.items.filter((item) => holdsPath(item, page.url.pathname)).map((item) => [item.title, true]))
+		Object.fromEntries(group.items.filter((item) => holdsPath(item, page.url.pathname)).map((item) => [item.title, true])),
 	)
 
 	// Reopen the current page's section on EVERY navigation ( palette, links, Back ), not

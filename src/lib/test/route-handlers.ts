@@ -33,7 +33,7 @@ function handlersIn(file: string, source: string): { name: string; body: string 
 
 	return [
 		...(load < 0 ? [] : [{ name: 'load', body: section(load) }]),
-		...starts.map((match, index) => ({ name: match[1], body: block.slice(match.index, starts[index + 1]?.index) }))
+		...starts.map((match, index) => ({ name: match[1], body: block.slice(match.index, starts[index + 1]?.index) })),
 	]
 }
 
@@ -43,6 +43,6 @@ export const routeHandlers = (): RouteHandler[] =>
 		.flatMap((file) =>
 			handlersIn(file, readFileSync(file, 'utf8')).map((handler) => ({
 				...handler,
-				key: `${path.relative(ROUTES, file).replaceAll('\\', '/')}#${handler.name}`
-			}))
+				key: `${path.relative(ROUTES, file).replaceAll('\\', '/')}#${handler.name}`,
+			})),
 		)

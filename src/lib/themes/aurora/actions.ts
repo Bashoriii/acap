@@ -20,7 +20,7 @@ export function reveal(node: HTMLElement, { delay = 0 }: { delay?: number } = {}
 			node.style.transform = 'none'
 			observer.disconnect()
 		},
-		{ threshold: 0.12, rootMargin: '0px 0px -7% 0px' }
+		{ threshold: 0.12, rootMargin: '0px 0px -7% 0px' },
 	)
 
 	observer.observe(node)
@@ -58,7 +58,7 @@ export function countUp(node: HTMLElement, { to, decimals = 0, suffix = '' }: Co
 
 			frame = requestAnimationFrame(step)
 		},
-		{ threshold: 0.5 }
+		{ threshold: 0.5 },
 	)
 
 	observer.observe(node)
@@ -67,6 +67,6 @@ export function countUp(node: HTMLElement, { to, decimals = 0, suffix = '' }: Co
 		destroy() {
 			observer.disconnect()
 			cancelAnimationFrame(frame)
-		}
+		},
 	}
 }

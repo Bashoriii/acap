@@ -42,7 +42,7 @@ describe('fieldErrors', () => {
 
 		expect(result.success || fieldErrors(result.issues)).toEqual({
 			email: ['Enter a valid email address'],
-			'address.city': ['Required']
+			'address.city': ['Required'],
 		})
 		expect(root.success || fieldErrors(root.issues)).toEqual({ _errors: ['Invalid value'] })
 	})

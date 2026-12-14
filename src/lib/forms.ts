@@ -79,7 +79,7 @@ export function apiForm<S extends Schema>(schema: S, options: ApiFormOptions<S>)
 		onUpdated: ({ form: updated }) => {
 			if (outcome === 'saved') form.reset({ newState: updated.data })
 			else if (outcome === 'failed') form.tainted.set(taintedBefore as typeof form.tainted extends { set: (value: infer T) => void } ? T : never)
-		}
+		},
 	})
 
 	return form

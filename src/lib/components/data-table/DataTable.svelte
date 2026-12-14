@@ -14,7 +14,7 @@
 		type RowData,
 		type RowSelectionState,
 		type SortingState,
-		type Table as TableType
+		type Table as TableType,
 	} from '@tanstack/svelte-table'
 	import ArrowDownIcon from '@lucide/svelte/icons/arrow-down'
 	import ArrowUpIcon from '@lucide/svelte/icons/arrow-up'
@@ -82,7 +82,7 @@
 		onQuery,
 		rowCount,
 		loading,
-		syncUrl = false
+		syncUrl = false,
 	}: {
 		source?: TableSource<TData, TStats>
 		data?: TData[]
@@ -186,7 +186,7 @@
 			filters: facets,
 			startDate,
 			endDate,
-			immediate
+			immediate,
 		}
 	}
 
@@ -240,7 +240,7 @@
 			},
 			get globalFilter() {
 				return globalFilter
-			}
+			},
 		},
 		getRowId: (row, index) => (getRowId ?? defaultRowId)(row, index),
 		enableRowSelection: () => enableSelection,
@@ -294,7 +294,7 @@
 
 			searchValue = next?.value ?? ''
 			searchColumn = next?.column ?? 'all'
-		}
+		},
 	})
 
 	// Read by the parent through bind:instance.
@@ -325,7 +325,7 @@
 			...Object.entries(query.filters)
 				.filter(([id, values]) => facetIds.includes(id) && values.length)
 				.map(([id, value]) => ({ id, value })),
-			...(dateRange && query.startDate && query.endDate ? [{ id: dateRange.columnId, value: [query.startDate, query.endDate] }] : [])
+			...(dateRange && query.startDate && query.endDate ? [{ id: dateRange.columnId, value: [query.startDate, query.endDate] }] : []),
 		]
 	}
 

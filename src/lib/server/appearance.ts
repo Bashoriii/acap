@@ -13,7 +13,7 @@ import {
 	type Appearance,
 	type AppearanceOverride,
 	type AppearanceSetting,
-	type AppearanceState
+	type AppearanceState,
 } from '#lib/appearance.js'
 import { currentTenant, db } from '#lib/server/db/index.js'
 import { moduleActive } from '#lib/server/modules.js'
@@ -46,7 +46,7 @@ export async function loadAppearance(userId: string): Promise<AppearanceState> {
 
 	const [row, user] = await Promise.all([
 		db.appearanceSetting.findFirst({ select: { palette: true, style: true, radius: true, allowUserOverride: true } }),
-		db.user.findUnique({ where: { id: userId }, select: { appearancePalette: true, appearanceStyle: true, appearanceRadius: true } })
+		db.user.findUnique({ where: { id: userId }, select: { appearancePalette: true, appearanceStyle: true, appearanceRadius: true } }),
 	])
 	// Stored ids the catalog no longer has fall back to defaults. Kept as STORED, not
 	// resolved: the settings form shows the radius chosen, even where a style ignores it.
@@ -54,12 +54,12 @@ export async function loadAppearance(userId: string): Promise<AppearanceState> {
 		palette: isPalette(row?.palette) ? row.palette : DEFAULT_SETTING.palette,
 		style: isStyle(row?.style) ? row.style : DEFAULT_SETTING.style,
 		radius: isRadius(row?.radius) ? row.radius : DEFAULT_SETTING.radius,
-		allowUserOverride: row?.allowUserOverride ?? DEFAULT_SETTING.allowUserOverride
+		allowUserOverride: row?.allowUserOverride ?? DEFAULT_SETTING.allowUserOverride,
 	}
 	const override: AppearanceOverride = {
 		palette: isPalette(user?.appearancePalette) ? user.appearancePalette : null,
 		style: isStyle(user?.appearanceStyle) ? user.appearanceStyle : null,
-		radius: isRadius(user?.appearanceRadius) ? user.appearanceRadius : null
+		radius: isRadius(user?.appearanceRadius) ? user.appearanceRadius : null,
 	}
 
 	return { setting, override, resolved: resolveAppearance(setting, override) }
@@ -74,6 +74,6 @@ export async function saveWorkspaceAppearance(setting: AppearanceSetting): Promi
 export async function saveUserAppearance(userId: string, override: AppearanceOverride): Promise<void> {
 	await db.user.update({
 		where: { id: userId },
-		data: { appearancePalette: override.palette, appearanceStyle: override.style, appearanceRadius: override.radius }
+		data: { appearancePalette: override.palette, appearanceStyle: override.style, appearanceRadius: override.radius },
 	})
 }

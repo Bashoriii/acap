@@ -15,7 +15,7 @@
 		'@type': 'Organization',
 		name,
 		url: page.url.origin,
-		...(data.brand?.logo ? { logo: new URL(data.brand.logo, page.url.origin).href } : {})
+		...(data.brand?.logo ? { logo: new URL(data.brand.logo, page.url.origin).href } : {}),
 	})
 </script>
 

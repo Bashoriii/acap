@@ -65,7 +65,7 @@ export class TableSource<T, S = undefined> {
 			search: '',
 			searchBy: 'all',
 			filters: {},
-			immediate: true
+			immediate: true,
 		}
 		this.#debounced = debounce(DEBOUNCE_MS, (query: TableQuery) => void this.#load(query))
 	}

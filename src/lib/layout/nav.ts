@@ -63,7 +63,7 @@ export function filterNav(groups: NavGroup[], allowed: (permission: Permission) 
 			items: group.items
 				.filter(keep)
 				.map((item) => (item.items ? { ...item, items: item.items.filter(keep) } : item))
-				.filter((item) => !item.items || item.items.length > 0)
+				.filter((item) => !item.items || item.items.length > 0),
 		}))
 		.filter((group) => group.items.length > 0)
 }
@@ -81,7 +81,7 @@ function entryOf(item: NavItem & { href: string }, icon: Component | undefined, 
 		icon,
 		topLevel,
 		// Title included: the palette keys items by href, so the title must be a keyword to be searched.
-		keywords: [...new Set([item.title, ...(item.keywords ?? []), ...segmentsOf(item.href)])]
+		keywords: [...new Set([item.title, ...(item.keywords ?? []), ...segmentsOf(item.href)])],
 	}
 }
 
@@ -99,13 +99,13 @@ export function navSearchGroups(groups: NavGroup[], fallbackHeading: string): Na
 	for (const group of groups) {
 		add(
 			group.label ?? fallbackHeading,
-			group.items.filter(hasHref).map((item) => entryOf(item, item.icon, true))
+			group.items.filter(hasHref).map((item) => entryOf(item, item.icon, true)),
 		)
 
 		for (const item of group.items)
 			add(
 				item.title,
-				(item.items ?? []).filter(hasHref).map((sub) => entryOf(sub, item.icon, false))
+				(item.items ?? []).filter(hasHref).map((sub) => entryOf(sub, item.icon, false)),
 			)
 	}
 

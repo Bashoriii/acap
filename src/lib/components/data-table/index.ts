@@ -12,7 +12,7 @@ export {
 	PAGE_SIZE_MAX,
 	type Paged,
 	type PageQuery,
-	type TableQuery
+	type TableQuery,
 } from './query'
 export { calendarDay, dateRangeFilter, facetedFilter, facetOptions, rowNumberColumn, selectColumn } from './columns'
 export { runBulk, type BulkAction, type BulkConfirm, type BulkMenuItem, type RunBulkCopy } from './bulk'

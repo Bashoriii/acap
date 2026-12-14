@@ -20,10 +20,10 @@ describe('avatars', () => {
 			[
 				await sharp({ create: { width: 512, height: 512, channels: 3, background: colour } })
 					.webp()
-					.toBuffer()
+					.toBuffer(),
 			],
 			'avatar.webp',
-			{ type: 'image/webp' }
+			{ type: 'image/webp' },
 		)
 	const inA = <T>(fn: () => Promise<T>) => t.runWithTenant(a, fn)
 	const row = () => inA(() => t.db.user.findUniqueOrThrow({ where: { id: ada }, select: { avatarId: true, image: true } }))

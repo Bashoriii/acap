@@ -29,8 +29,8 @@ describe('resolveTenant', () => {
 			data: [
 				{ slug: 'default', name: 'Default' },
 				{ slug: 'acme', name: 'Acme', domain: 'acme-custom.test' },
-				{ slug: 'gone', name: 'Gone', status: 'suspended' }
-			]
+				{ slug: 'gone', name: 'Gone', status: 'suspended' },
+			],
 		})
 		await t.asApp()
 		tenant = await import('./tenant')
@@ -49,7 +49,7 @@ describe('resolveTenant', () => {
 	const statusOf = (promise: Promise<unknown>) =>
 		promise.then(
 			() => 200,
-			(caught) => (isHttpError(caught) ? caught.status : -1)
+			(caught) => (isHttpError(caught) ? caught.status : -1),
 		)
 
 	it('single: always the configured tenant, whatever the host', async () => {

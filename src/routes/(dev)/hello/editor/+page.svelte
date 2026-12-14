@@ -15,7 +15,7 @@
 	const variables: EditorVariable[] = [
 		{ name: 'customer_name', label: m.demo_editor_var_name() },
 		{ name: 'invoice_total', label: m.demo_editor_var_total() },
-		{ name: 'invoice_link', label: m.demo_editor_var_link() }
+		{ name: 'invoice_link', label: m.demo_editor_var_link() },
 	]
 
 	let content = $state<RichTextDoc | null>({
@@ -29,8 +29,8 @@
 					{ type: 'variable', attrs: { name: 'customer_name' } },
 					{ type: 'text', text: ', thanks for your order. The total is ' },
 					{ type: 'variable', attrs: { name: 'invoice_total' } },
-					{ type: 'text', text: '.' }
-				]
+					{ type: 'text', text: '.' },
+				],
 			},
 			{
 				type: 'bulletList',
@@ -42,10 +42,10 @@
 								type: 'paragraph',
 								content: [
 									{ type: 'text', marks: [{ type: 'bold' }], text: 'Pay' },
-									{ type: 'text', text: ' within 14 days' }
-								]
-							}
-						]
+									{ type: 'text', text: ' within 14 days' },
+								],
+							},
+						],
 					},
 					{
 						type: 'listItem',
@@ -54,20 +54,20 @@
 								type: 'paragraph',
 								content: [
 									{ type: 'text', text: 'Questions? ' },
-									{ type: 'text', marks: [{ type: 'link', attrs: { href: 'mailto:help@example.test' } }], text: 'Write to us' }
-								]
-							}
-						]
-					}
-				]
+									{ type: 'text', marks: [{ type: 'link', attrs: { href: 'mailto:help@example.test' } }], text: 'Write to us' },
+								],
+							},
+						],
+					},
+				],
 			},
 			{ type: 'image', attrs: { src: '/api/hello/media/3', alt: 'Orchard', width: 320, align: 'center' } },
 			{
 				type: 'paragraph',
 				attrs: { textAlign: 'center' },
-				content: [{ type: 'text', marks: [{ type: 'italic' }], text: 'Select the image to resize or align it.' }]
-			}
-		]
+				content: [{ type: 'text', marks: [{ type: 'italic' }], text: 'Select the image to resize or align it.' }],
+			},
+		],
 	})
 
 	let saved = $state<{ content: RichTextDoc; html: string; email: string }>()
@@ -94,8 +94,8 @@
 			await http.post('/api/hello/editor', {
 				content: {
 					type: 'doc',
-					content: [{ type: 'paragraph', content: [{ type: 'text', text: 'click', marks: [{ type: 'link', attrs: { href: 'javascript:alert(1)' } }] }] }]
-				}
+					content: [{ type: 'paragraph', content: [{ type: 'text', text: 'click', marks: [{ type: 'link', attrs: { href: 'javascript:alert(1)' } }] }] }],
+				},
 			})
 		} catch (caught) {
 			refusal = JSON.stringify(isHttpError(caught) ? caught.data : String(caught), null, 2)

@@ -34,7 +34,7 @@ export const AUDIT_ACTIONS = {
 	'account.link': m.audit_account_link,
 	'account.unlink': m.audit_account_unlink,
 	'account.avatar': m.audit_account_avatar,
-	'account.avatar-remove': m.audit_account_avatar_remove
+	'account.avatar-remove': m.audit_account_avatar_remove,
 } as const satisfies Record<string, Words>
 
 export type AuditAction = keyof typeof AUDIT_ACTIONS
@@ -67,7 +67,7 @@ export const auditResourceLabel = (resource: string): string =>
 			mail: m.audit_resource_mail(),
 			captcha: m.audit_resource_captcha(),
 			site: m.audit_resource_site(),
-			account: m.audit_resource_account()
+			account: m.audit_resource_account(),
 		} as Record<string, string>
 	)[resource] ?? resource
 
@@ -99,7 +99,7 @@ export const auditFieldLabel = (field: string): string =>
 			public: m.media_field_visibility(),
 			tagline: m.site_tagline_label(),
 			email: m.auth_email(),
-			phone: m.site_phone()
+			phone: m.site_phone(),
 		} as Record<string, string>
 	)[field] ?? field
 
@@ -114,5 +114,5 @@ const shown = (value: unknown) => {
 // "Role: member → admin", "Secret key: changed".
 export const auditChangeLines = (changes: AuditChanges | null): string[] =>
 	Object.entries(changes ?? {}).map(
-		([field, change]) => `${auditFieldLabel(field)}: ${change ? `${shown(change[0])} → ${shown(change[1])}` : m.audit_changed()}`
+		([field, change]) => `${auditFieldLabel(field)}: ${change ? `${shown(change[0])} → ${shown(change[1])}` : m.audit_changed()}`,
 	)

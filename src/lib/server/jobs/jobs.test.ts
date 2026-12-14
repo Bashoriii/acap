@@ -23,10 +23,10 @@ describe('jobs', () => {
 
 			tenants.push(tenant)
 			await t.prisma.signInEvent.createMany({
-				data: [100, 91, 89, 1].map((days) => ({ tenantId: tenant.id, at: ago(days), email: user.email, outcome: 'success', method: 'password' }))
+				data: [100, 91, 89, 1].map((days) => ({ tenantId: tenant.id, at: ago(days), email: user.email, outcome: 'success', method: 'password' })),
 			})
 			await t.prisma.session.createMany({
-				data: [-1, 1].map((days, index) => ({ tenantId: tenant.id, userId: user.id, token: `${slug}-${index}`, expiresAt: ago(days) }))
+				data: [-1, 1].map((days, index) => ({ tenantId: tenant.id, userId: user.id, token: `${slug}-${index}`, expiresAt: ago(days) })),
 			})
 			await t.prisma.verification.create({ data: { tenantId: tenant.id, identifier: 'reset-password:x', value: user.id, expiresAt: ago(1) } })
 		}

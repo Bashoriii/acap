@@ -32,15 +32,15 @@ export const NOTIFICATIONS = {
 		description: () => m.notif_user_joined_desc(),
 		schema: v.object({ name: v.string(), email: v.string() }),
 		render: (p) => ({ title: m.notif_user_joined_title({ name: p.name }), body: p.email, href: '/app/users' }),
-		email: false
+		email: false,
 	}),
 	'role.changed': define({
 		label: () => m.notif_role_changed_label(),
 		description: () => m.notif_role_changed_desc(),
 		schema: v.object({ role: v.string(), by: v.string() }),
 		render: (p) => ({ title: m.notif_role_changed_title({ role: roleLabel(p.role) }), body: m.notif_role_changed_body({ name: p.by }), href: null }),
-		email: true
-	})
+		email: true,
+	}),
 } as const
 
 export type NotificationType = keyof typeof NOTIFICATIONS

@@ -11,5 +11,5 @@ export const actions: Actions = {
 	default: async (event) => {
 		await auth().api.signOut({ headers: event.request.headers })
 		redirect(303, '/login')
-	}
+	},
 }

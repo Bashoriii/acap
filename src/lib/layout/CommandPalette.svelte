@@ -8,7 +8,7 @@
 
 	let {
 		open = $bindable(false),
-		groups
+		groups,
 	}: {
 		open?: boolean
 		groups: NavSearchGroup[]

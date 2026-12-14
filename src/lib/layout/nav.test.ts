@@ -12,12 +12,12 @@ const nav: NavGroup[] = [
 				title: 'Team',
 				items: [
 					{ title: 'Team members', href: '/team/members', keywords: ['staff'] },
-					{ title: 'Roles', href: '/team/roles' }
-				]
-			}
-		]
+					{ title: 'Roles', href: '/team/roles' },
+				],
+			},
+		],
 	},
-	{ items: [{ title: 'Help', href: '/help' }] }
+	{ items: [{ title: 'Help', href: '/help' }] },
 ]
 
 describe('navTrail', () => {
@@ -77,11 +77,11 @@ describe('filterNav', () => {
 					title: 'Team',
 					items: [
 						{ title: 'Roles', href: '/roles', permission: { settings: ['update'] } },
-						{ title: 'Members', href: '/members' }
-					]
-				}
-			]
-		}
+						{ title: 'Members', href: '/members' },
+					],
+				},
+			],
+		},
 	]
 
 	it('drops items the user lacks, then empty parents and groups', () => {

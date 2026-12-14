@@ -53,7 +53,7 @@ describe('row-level security', () => {
 				expect(table, `${table.name}: run SELECT app_enable_tenant_rls( '${table.name}' ) in its migration`).toMatchObject({
 					rls: true,
 					forced: true,
-					policy: true
+					policy: true,
 				})
 			else if (CONTROL_PLANE.includes(table.name))
 				expect(table, `${table.name} must be read-only for the app`).toMatchObject({ readable: true, writable: false })
@@ -90,7 +90,7 @@ describe('row-level security', () => {
 		expect(count).toBe(0n)
 
 		await expect(
-			t.runWithTenant(a, () => t.tenantTransaction((tx) => tx.user.create({ data: { name: 'Mallory', email: 'm@b.test', tenantId: b.id } })))
+			t.runWithTenant(a, () => t.tenantTransaction((tx) => tx.user.create({ data: { name: 'Mallory', email: 'm@b.test', tenantId: b.id } }))),
 		).rejects.toThrow(/row-level security/i)
 	})
 

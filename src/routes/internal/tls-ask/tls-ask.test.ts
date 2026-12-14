@@ -19,10 +19,10 @@ describe('deploy endpoints', () => {
 
 		ask = (domain) =>
 			(tlsAsk.GET as (event: unknown) => Promise<Response>)({
-				url: new URL(`http://app/internal/tls-ask${domain === undefined ? '' : `?domain=${domain}`}`)
+				url: new URL(`http://app/internal/tls-ask${domain === undefined ? '' : `?domain=${domain}`}`),
 			}).then(
 				(response) => response.status,
-				(caught: { status: number }) => caught.status
+				(caught: { status: number }) => caught.status,
 			)
 		health = async () => {
 			const response = await (healthCheck.GET as () => Promise<Response>)()

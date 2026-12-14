@@ -22,13 +22,13 @@ const USERS: ListSpec = {
 					? { banned: true }
 					: value === 'invited'
 						? { accounts: { none: {} } }
-						: { OR: [{ banned: false }, { banned: null }], accounts: { some: {} } }
-			)
-		})
+						: { OR: [{ banned: false }, { banned: null }], accounts: { some: {} } },
+			),
+		}),
 	},
 	sort: ['name', 'email', 'role', 'createdAt'],
 	defaultSort: { createdAt: 'desc' },
-	date: 'createdAt'
+	date: 'createdAt',
 }
 
 export async function listUsers(query: PageQuery): Promise<Paged<UserRow>> {
@@ -45,10 +45,10 @@ export async function listUsers(query: PageQuery): Promise<Paged<UserRow>> {
 				role: true,
 				banned: true,
 				createdAt: true,
-				_count: { select: { accounts: true } }
-			}
+				_count: { select: { accounts: true } },
+			},
 		}),
-		db.user.count({ where: args.where })
+		db.user.count({ where: args.where }),
 	])
 
 	return {
@@ -59,9 +59,9 @@ export async function listUsers(query: PageQuery): Promise<Paged<UserRow>> {
 			role: row.role ?? 'member',
 			banned: row.banned ?? false,
 			invited: !_count.accounts,
-			createdAt: row.createdAt.toISOString()
+			createdAt: row.createdAt.toISOString(),
 		})),
-		total
+		total,
 	}
 }
 
@@ -114,7 +114,7 @@ export async function createUser(auth: Auth, headers: Headers, input: NewUser, i
 		const token = randomBytes(24).toString('base64url')
 
 		await db.verification.create({
-			data: { identifier: `reset-password:${token}`, value: user.id, expiresAt: new Date(Date.now() + INVITE_DAYS * 86_400_000) }
+			data: { identifier: `reset-password:${token}`, value: user.id, expiresAt: new Date(Date.now() + INVITE_DAYS * 86_400_000) },
 		})
 		await sendMail({ to: user, template: 'user.invite', values: { inviter, link: appUrl(`/reset-password?token=${token}`) } })
 	} catch (caught) {

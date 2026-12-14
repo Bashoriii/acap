@@ -16,17 +16,17 @@ export const profileSchema = v.object({
 		v.trim(),
 		v.check(
 			(value) => value === '' || URL.canParse(value),
-			() => m.validation_url()
-		)
+			() => m.validation_url(),
+		),
 	),
 	seats: v.pipe(v.number(), v.integer(), v.minValue(1), v.maxValue(500)),
 	plan: v.picklist(PLANS),
 	bio: v.pipe(v.string(), v.maxLength(160)),
-	newsletter: v.boolean()
+	newsletter: v.boolean(),
 })
 
 export type Profile = v.InferOutput<typeof profileSchema>
 
 export const newsletterSchema = v.object({
-	email: v.pipe(v.string(), v.trim(), v.nonEmpty(), v.email())
+	email: v.pipe(v.string(), v.trim(), v.nonEmpty(), v.email()),
 })

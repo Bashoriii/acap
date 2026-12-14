@@ -16,7 +16,7 @@
 		nodeFill: 'rgba(86, 231, 209, 0.9)',
 		comet: [86, 231, 209],
 		cometHead: [224, 252, 247],
-		orbit: [86, 231, 209]
+		orbit: [86, 231, 209],
 	}
 
 	type Point = { x: number; y: number; z: number }
@@ -61,7 +61,7 @@
 				z: Math.sin(golden * i) * ring,
 				isNode: Math.random() < 0.16,
 				size: 0.7 + Math.random() * 0.6,
-				twinkle: Math.random() * Math.PI * 2
+				twinkle: Math.random() * Math.PI * 2,
 			}
 		})
 
@@ -70,7 +70,7 @@
 		const orbits = [
 			{ incl: 0.25, node: 0.4, speed: 0.0011, scale: 1.06, alpha: 0.38 },
 			{ incl: 1.05, node: 2.1, speed: -0.0009, scale: 1.16, alpha: 0.36 },
-			{ incl: 0.65, node: 4.2, speed: 0.0008, scale: 1.26, alpha: 0.34 }
+			{ incl: 0.65, node: 4.2, speed: 0.0008, scale: 1.26, alpha: 0.34 },
 		]
 		let spin = 0
 		let comets: Comet[] = []
@@ -84,7 +84,7 @@
 			return {
 				sx: cx + x * radius * scale,
 				sy: cy + (p.y * Math.cos(TILT) - z * Math.sin(TILT)) * radius * scale,
-				z: p.y * Math.sin(TILT) + z * Math.cos(TILT)
+				z: p.y * Math.sin(TILT) + z * Math.cos(TILT),
 			}
 		}
 
@@ -100,7 +100,7 @@
 				end: { x: mid.x + dir.x * half, y: mid.y + dir.y * half },
 				progress: 0,
 				speed: 0.00035 + Math.random() * 0.00035,
-				trail: 0.18 + Math.random() * 0.08
+				trail: 0.18 + Math.random() * 0.08,
 			})
 		}
 

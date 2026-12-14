@@ -45,12 +45,12 @@
 
 	// Six months of signups, two series: the chart reads --chart-1 and --chart-2.
 	const months = Array.from({ length: 6 }, (_, index) =>
-		new Intl.DateTimeFormat(getLocale(), { month: 'short', timeZone: APP.timeZone }).format(new Date(Date.UTC(2026, index, 15)))
+		new Intl.DateTimeFormat(getLocale(), { month: 'short', timeZone: APP.timeZone }).format(new Date(Date.UTC(2026, index, 15))),
 	)
 	const signups = [186, 305, 237, 73, 209, 214].map((web, index) => ({ month: months[index], web, mobile: [80, 200, 120, 190, 130, 140][index] }))
 	const chartConfig = {
 		web: { label: m.demo_ui_chart_web(), color: 'var(--chart-1)' },
-		mobile: { label: m.demo_ui_chart_mobile(), color: 'var(--chart-2)' }
+		mobile: { label: m.demo_ui_chart_mobile(), color: 'var(--chart-2)' },
 	} satisfies Chart.ChartConfig
 </script>
 
@@ -84,7 +84,7 @@
 				seriesLayout="group"
 				series={[
 					{ key: 'web', label: chartConfig.web.label, color: chartConfig.web.color },
-					{ key: 'mobile', label: chartConfig.mobile.label, color: chartConfig.mobile.color }
+					{ key: 'mobile', label: chartConfig.mobile.label, color: chartConfig.mobile.color },
 				]}
 			/>
 		</Chart.Container>

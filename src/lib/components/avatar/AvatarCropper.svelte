@@ -12,7 +12,7 @@
 	let {
 		src,
 		size = 512,
-		frame = 288
+		frame = 288,
 	}: {
 		// An object URL or any URL the page may draw ( the CSP's img-src ).
 		src: string
@@ -73,7 +73,7 @@
 			ArrowDown: () => place(left, top - step),
 			'+': () => zoomTo(zoom + 0.1),
 			'=': () => zoomTo(zoom + 0.1),
-			'-': () => zoomTo(zoom - 0.1)
+			'-': () => zoomTo(zoom - 0.1),
 		}
 
 		if (moves[event.key]) {
@@ -91,7 +91,7 @@
 		canvas.getContext('2d')!.drawImage(image!, -left / scale, -top / scale, side, side, 0, 0, size, size)
 
 		return new Promise((resolve, reject) =>
-			canvas.toBlob((blob) => (blob ? resolve(blob) : reject(new Error('The picture could not be drawn.'))), 'image/webp', 0.9)
+			canvas.toBlob((blob) => (blob ? resolve(blob) : reject(new Error('The picture could not be drawn.'))), 'image/webp', 0.9),
 		)
 	}
 </script>

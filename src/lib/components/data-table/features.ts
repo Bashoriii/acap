@@ -12,7 +12,7 @@ import {
 	sortFn_alphanumeric,
 	sortFn_datetime,
 	sortFn_text,
-	tableFeatures
+	tableFeatures,
 } from '@tanstack/svelte-table'
 
 /* ―― » What every <DataTable> can do: TanStack registers features explicitly, and what isn't
@@ -30,7 +30,7 @@ export const features = tableFeatures({
 	paginatedRowModel: createPaginatedRowModel(),
 	sortedRowModel: createSortedRowModel(),
 	sortFns: { datetime: sortFn_datetime, alphanumeric: sortFn_alphanumeric, text: sortFn_text },
-	columnMeta: metaHelper<{ title?: string }>()
+	columnMeta: metaHelper<{ title?: string }>(),
 })
 
 export type DataTableFeatures = typeof features

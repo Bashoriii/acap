@@ -21,7 +21,7 @@ const row = (n: number, kind: MediaRow['kind'] = 'image'): MediaRow => ({
 	uploader: 'Ada Lovelace',
 	public: false,
 	url: PIXEL,
-	thumbUrl: PIXEL
+	thumbUrl: PIXEL,
 })
 
 async function canvasFile(width: number, height: number, type: string, name: string) {

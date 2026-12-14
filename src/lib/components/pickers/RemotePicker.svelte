@@ -41,7 +41,7 @@
 		emptyLabel = m.picker_empty(),
 		clearLabel,
 		disabled = false,
-		onchange
+		onchange,
 	}: {
 		// A paged list endpoint, e.g. '/api/users'.
 		path: string

@@ -11,14 +11,14 @@ export type MediaKind = 'image' | 'document'
 // claims, so these are hints that keep people from picking a file that will be refused.
 export const ACCEPT: Record<MediaKind, string> = {
 	image: 'image/png,image/jpeg,image/webp,image/gif,image/avif',
-	document: 'application/pdf'
+	document: 'application/pdf',
 }
 
 // Caps on one upload, checked by the server. adapter-node's BODY_SIZE_LIMIT ( see
 // .env.example ) must stay above the larger one, or it refuses first with a bare 413.
 export const MAX_BYTES: Record<MediaKind, number> = {
 	image: 10 * 1024 * 1024,
-	document: 10 * 1024 * 1024
+	document: 10 * 1024 * 1024,
 }
 
 // The longest side an image is stored at, its medium copy's ( an image in a page or an email ) and its thumbnail's.

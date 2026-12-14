@@ -30,7 +30,7 @@ export const outcomeLabel = (outcome: string): string =>
 			captcha: m.signins_captcha(),
 			unverified: m.signins_unverified(),
 			banned: m.signins_banned(),
-			refused: m.signins_refused()
+			refused: m.signins_refused(),
 		} as Record<string, string>
 	)[outcome] ?? outcome
 

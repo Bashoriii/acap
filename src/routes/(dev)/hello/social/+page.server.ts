@@ -12,5 +12,5 @@ const echo =
 export const actions: Actions = {
 	social: echo('sign in with'),
 	link: echo('connect'),
-	unlink: echo('disconnect')
+	unlink: echo('disconnect'),
 }

@@ -17,7 +17,7 @@
 		variant = 'secondary',
 		type = 'button',
 		element = $bindable(null),
-		class: className
+		class: className,
 	}: {
 		label: string
 		icon?: Component

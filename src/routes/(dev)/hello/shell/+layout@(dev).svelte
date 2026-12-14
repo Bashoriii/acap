@@ -17,7 +17,7 @@
 	user={{ name: 'Ada Lovelace', email: 'ada@acme.test' }}
 	userMenu={[
 		{ label: m.demo_nav_profile(), icon: UserIcon, href: `${BASE}/profile` },
-		{ label: m.demo_nav_playground(), icon: FlaskConicalIcon, href: '/hello' }
+		{ label: m.demo_nav_playground(), icon: FlaskConicalIcon, href: '/hello' },
 	]}
 	onlogout={() => toast(m.demo_shell_logged_out())}
 >

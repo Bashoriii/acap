@@ -35,7 +35,7 @@ export const userChangeSchema = v.variant('action', [
 	v.object({ action: v.literal('unban') }),
 	v.object({ action: v.literal('revoke-sessions') }),
 	// An uploaded avatar that shouldn't be there ( the media module's ).
-	v.object({ action: v.literal('remove-avatar') })
+	v.object({ action: v.literal('remove-avatar') }),
 ])
 
 export type UserChange = v.InferOutput<typeof userChangeSchema>

@@ -21,7 +21,7 @@ export function monthWindow(year: number, month: number): MonthWindow {
 	return {
 		key: `${start.getUTCFullYear()}-${String(start.getUTCMonth() + 1).padStart(2, '0')}`,
 		start,
-		end: new Date(Date.UTC(start.getUTCFullYear(), start.getUTCMonth() + 1, 1))
+		end: new Date(Date.UTC(start.getUTCFullYear(), start.getUTCMonth() + 1, 1)),
 	}
 }
 

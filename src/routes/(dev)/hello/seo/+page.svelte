@@ -15,11 +15,11 @@
 	onMount(() => {
 		tags = [
 			...document.head.querySelectorAll(
-				'link[rel=canonical], meta[name=description], meta[property^="og:"], meta[name^="twitter:"], script[type="application/ld+json"]'
-			)
+				'link[rel=canonical], meta[name=description], meta[property^="og:"], meta[name^="twitter:"], script[type="application/ld+json"]',
+			),
 		].map((tag) => [
 			tag.getAttribute('property') ?? tag.getAttribute('name') ?? (tag.tagName === 'LINK' ? 'canonical' : 'json-ld'),
-			tag.getAttribute('content') ?? tag.getAttribute('href') ?? tag.textContent ?? ''
+			tag.getAttribute('content') ?? tag.getAttribute('href') ?? tag.textContent ?? '',
 		])
 	})
 </script>

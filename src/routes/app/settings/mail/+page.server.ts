@@ -27,8 +27,8 @@ export const load: PageServerLoad = async (event) => {
 			key,
 			label: MAIL_TEMPLATES[key].label(),
 			description: MAIL_TEMPLATES[key].description(),
-			customised: customised.has(key)
-		}))
+			customised: customised.has(key),
+		})),
 	}
 }
 
@@ -58,5 +58,5 @@ export const actions: Actions = {
 		}
 
 		return { test: m.mail_test_sent({ email: user.email }) }
-	}
+	},
 }

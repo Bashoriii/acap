@@ -39,7 +39,7 @@ export class MediaFeed {
 			take: this.#take,
 			search: this.search,
 			searchBy: 'all',
-			filters: { kind: [this.kind] }
+			filters: { kind: [this.kind] },
 		})
 
 		this.loading = true

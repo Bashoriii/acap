@@ -89,5 +89,5 @@ export const richTextSchema = v.pipe(
 		}
 
 		return doc
-	})
+	}),
 )

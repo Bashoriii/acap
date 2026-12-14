@@ -12,7 +12,7 @@ const columns = (): ExportColumn<SignInRow>[] => [
 	{ header: m.signins_outcome(), value: (row) => outcomeLabel(row.outcome) },
 	{ header: m.signins_method(), value: (row) => methodLabel(row.method) },
 	{ header: m.audit_ip(), value: (row) => row.ip },
-	{ header: m.signins_device(), value: (row) => deviceLabel(row.userAgent) }
+	{ header: m.signins_device(), value: (row) => deviceLabel(row.userAgent) },
 ]
 
 // The sign-in log, a page at a time for the table or all of it filtered as a file.
@@ -29,8 +29,8 @@ export const GET: RequestHandler = async (event) => {
 		date: m.audit_when(),
 		facets: {
 			outcome: { title: m.signins_outcome(), options: Object.fromEntries(SIGN_IN_OUTCOMES.map((outcome) => [outcome, outcomeLabel(outcome)])) },
-			method: { title: m.signins_method(), options: Object.fromEntries(SIGN_IN_METHODS.map((method) => [method, methodLabel(method)])) }
-		}
+			method: { title: m.signins_method(), options: Object.fromEntries(SIGN_IN_METHODS.map((method) => [method, methodLabel(method)])) },
+		},
 	})
 
 	return exportResponse(format, m.signins_title(), columns(), (await listSignIns(exportAll(query))).rows, { filters })

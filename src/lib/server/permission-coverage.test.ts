@@ -30,7 +30,7 @@ const PUBLIC: Record<string, string> = {
 	'robots.txt/+server.ts#GET': 'for crawlers',
 	'csp/+server.ts#POST': 'browsers report policy violations without a session',
 	'health/+server.ts#GET': 'up or down, nothing more',
-	'internal/tls-ask/+server.ts#GET': 'Caddy, on the internal network; the Caddyfile keeps it from the public'
+	'internal/tls-ask/+server.ts#GET': 'Caddy, on the internal network; the Caddyfile keeps it from the public',
 }
 
 // Every handler that asks for a permission, and the one it asks for.
@@ -66,7 +66,7 @@ const GUARDED: Record<string, string> = {
 	'app/settings/site/[page=site_page]/+page.server.ts#default': "{ site: ['manage'] }",
 	'app/users/+page.server.ts#load': "{ user: ['list'] }",
 	// A public file needs no session; a private one needs the media library.
-	'media/[id]/[[variant]]/+server.ts#GET': "{ media: ['list'] }"
+	'media/[id]/[[variant]]/+server.ts#GET': "{ media: ['list'] }",
 }
 
 const GUARD = /require(?:Api)?(User|Permission)\(\s*event\s*(?:,\s*([^)]*?))?\s*\)/g
@@ -80,14 +80,14 @@ const handlers = routeHandlers().map((handler) => {
 		permission: guards
 			.filter((match) => match[1] === 'Permission')
 			.map((match) => match[2].replace(/\s+/g, ' '))
-			.join(' + ')
+			.join(' + '),
 	}
 })
 
 describe('permission coverage', () => {
 	it('finds the handlers it is meant to watch', () => {
 		expect(handlers.map((handler) => handler.key)).toEqual(
-			expect.arrayContaining(['api/users/+server.ts#POST', 'app/settings/site/+page.server.ts#default', '(auth)/login/+page.server.ts#default'])
+			expect.arrayContaining(['api/users/+server.ts#POST', 'app/settings/site/+page.server.ts#default', '(auth)/login/+page.server.ts#default']),
 		)
 	})
 

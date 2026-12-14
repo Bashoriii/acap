@@ -16,7 +16,7 @@
 	let {
 		table,
 		actions = [],
-		onsettled
+		onsettled,
 	}: {
 		table: Table<DataTableFeatures, TData>
 		actions?: BulkAction<TData>[]

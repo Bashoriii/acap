@@ -22,7 +22,7 @@ function read(id: string, locale: string): Article | null {
 		id,
 		title: first.replace(/^#\s*/, ''),
 		summary: lead && 'text' in lead ? lead.text.replace(/\[([^\]]*)\]\([^)]*\)/g, '$1').replace(/[*_`]/g, '') : '',
-		markdown
+		markdown,
 	}
 }
 

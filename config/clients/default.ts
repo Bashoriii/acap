@@ -7,5 +7,5 @@ import { full } from '../presets/full.ts'
 
           export default defineClient( { extends: core, modules: { media: true, mail: true, editor: true } } ) */
 export default defineClient({
-	extends: full
+	extends: full,
 })

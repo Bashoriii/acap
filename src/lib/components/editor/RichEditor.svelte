@@ -78,7 +78,7 @@
 		variables = [],
 		mediaEndpoint = '/api/media',
 		invalid = false,
-		class: className
+		class: className,
 	}: {
 		value?: RichText | null
 		name?: string
@@ -116,13 +116,13 @@
 				RichImage.extend({ addStorage: () => ({ pick: images ? pick : null }), addNodeView: () => SvelteNodeViewRenderer(ImageView) }),
 				Variable.extend({ addStorage: () => ({ labels }), addNodeView: () => SvelteNodeViewRenderer(VariableView) }),
 				Typography,
-				Placeholder.configure({ placeholder })
+				Placeholder.configure({ placeholder }),
 			],
 			content: value ?? EMPTY_RICH_TEXT,
 			editorProps: { attributes: { class: 'rich-text rich-editor__content', 'aria-label': label, 'aria-multiline': 'true', role: 'textbox' } },
 			onUpdate: ({ editor: instance }) => {
 				value = instance.getJSON() as RichText
-			}
+			},
 		})
 
 		return () => get(editor!).destroy()
@@ -160,22 +160,22 @@
 				label: m.editor_heading({ level: 1 }),
 				icon: Heading1Icon,
 				active: (e: Editor) => e.isActive('heading', { level: 1 }),
-				run: run((c) => c.toggleHeading({ level: 1 }))
+				run: run((c) => c.toggleHeading({ level: 1 })),
 			},
 			{
 				id: 'h2',
 				label: m.editor_heading({ level: 2 }),
 				icon: Heading2Icon,
 				active: (e: Editor) => e.isActive('heading', { level: 2 }),
-				run: run((c) => c.toggleHeading({ level: 2 }))
+				run: run((c) => c.toggleHeading({ level: 2 })),
 			},
 			{
 				id: 'h3',
 				label: m.editor_heading({ level: 3 }),
 				icon: Heading3Icon,
 				active: (e: Editor) => e.isActive('heading', { level: 3 }),
-				run: run((c) => c.toggleHeading({ level: 3 }))
-			}
+				run: run((c) => c.toggleHeading({ level: 3 })),
+			},
 		],
 		[
 			{ id: 'bold', label: m.editor_bold(), icon: BoldIcon, active: (e: Editor) => e.isActive('bold'), run: run((c) => c.toggleBold()) },
@@ -185,10 +185,10 @@
 				label: m.editor_underline(),
 				icon: UnderlineIcon,
 				active: (e: Editor) => e.isActive('underline'),
-				run: run((c) => c.toggleUnderline())
+				run: run((c) => c.toggleUnderline()),
 			},
 			{ id: 'strike', label: m.editor_strike(), icon: StrikethroughIcon, active: (e: Editor) => e.isActive('strike'), run: run((c) => c.toggleStrike()) },
-			{ id: 'code', label: m.editor_code(), icon: CodeIcon, active: (e: Editor) => e.isActive('code'), run: run((c) => c.toggleCode()) }
+			{ id: 'code', label: m.editor_code(), icon: CodeIcon, active: (e: Editor) => e.isActive('code'), run: run((c) => c.toggleCode()) },
 		],
 		[
 			{ id: 'bullets', label: m.editor_bullets(), icon: ListIcon, active: (e: Editor) => e.isActive('bulletList'), run: run((c) => c.toggleBulletList()) },
@@ -197,10 +197,10 @@
 				label: m.editor_numbers(),
 				icon: ListOrderedIcon,
 				active: (e: Editor) => e.isActive('orderedList'),
-				run: run((c) => c.toggleOrderedList())
+				run: run((c) => c.toggleOrderedList()),
 			},
 			{ id: 'quote', label: m.editor_quote(), icon: QuoteIcon, active: (e: Editor) => e.isActive('blockquote'), run: run((c) => c.toggleBlockquote()) },
-			{ id: 'divider', label: m.editor_divider(), icon: MinusIcon, active: () => false, run: run((c) => c.setHorizontalRule()) }
+			{ id: 'divider', label: m.editor_divider(), icon: MinusIcon, active: () => false, run: run((c) => c.setHorizontalRule()) },
 		],
 		[
 			{
@@ -208,30 +208,30 @@
 				label: m.editor_align_left(),
 				icon: AlignLeftIcon,
 				active: (e: Editor) => e.isActive({ textAlign: 'left' }),
-				run: run((c) => c.setTextAlign('left'))
+				run: run((c) => c.setTextAlign('left')),
 			},
 			{
 				id: 'center',
 				label: m.editor_align_center(),
 				icon: AlignCenterIcon,
 				active: (e: Editor) => e.isActive({ textAlign: 'center' }),
-				run: run((c) => c.setTextAlign('center'))
+				run: run((c) => c.setTextAlign('center')),
 			},
 			{
 				id: 'right',
 				label: m.editor_align_right(),
 				icon: AlignRightIcon,
 				active: (e: Editor) => e.isActive({ textAlign: 'right' }),
-				run: run((c) => c.setTextAlign('right'))
+				run: run((c) => c.setTextAlign('right')),
 			},
 			{
 				id: 'justify',
 				label: m.editor_align_justify(),
 				icon: AlignJustifyIcon,
 				active: (e: Editor) => e.isActive({ textAlign: 'justify' }),
-				run: run((c) => c.setTextAlign('justify'))
-			}
-		]
+				run: run((c) => c.setTextAlign('justify')),
+			},
+		],
 	]
 </script>
 

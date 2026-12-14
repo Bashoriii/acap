@@ -19,7 +19,7 @@
 		totalHint,
 		segments,
 		rate,
-		unavailable = false
+		unavailable = false,
 	}: {
 		title: string
 		// One quiet line under the total: what it was counted over.
@@ -44,7 +44,7 @@
 	const summary = $derived(
 		unavailable
 			? m.dash_unavailable({ title })
-			: `${title} ${number.format(total)}: ${segments.map((segment, index) => `${segment.label} ${number.format(segment.value)} ( ${percent[index]}% )`).join(', ')}`
+			: `${title} ${number.format(total)}: ${segments.map((segment, index) => `${segment.label} ${number.format(segment.value)} ( ${percent[index]}% )`).join(', ')}`,
 	)
 </script>
 
@@ -81,7 +81,7 @@
 							<div
 								role="presentation"
 								class="h-full min-w-1 basis-0 rounded-[calc(var(--radius)*0.35)] ring-1 ring-foreground/10 ring-inset motion-safe:transition-[flex-grow,opacity] motion-safe:duration-500 {dim(
-									segment.key
+									segment.key,
 								)}"
 								style="flex-grow: {segment.value}; background: {segment.color}"
 								title="{segment.label}: {number.format(segment.value)} ( {percent[index]}% )"

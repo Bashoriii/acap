@@ -20,7 +20,7 @@
 	const groups = $derived(
 		(Object.keys(HELP_CATEGORIES) as HelpCategory[])
 			.map((category) => ({ category, articles: found.filter((article) => article.category === category) }))
-			.filter((group) => group.articles.length)
+			.filter((group) => group.articles.length),
 	)
 </script>
 

@@ -19,7 +19,7 @@
 		items,
 		view = 'masonry',
 		selected,
-		onselect
+		onselect,
 	}: {
 		items: MediaRow[]
 		view?: MediaView
@@ -88,7 +88,7 @@
 				type="button"
 				class={cn(
 					'flex items-center gap-3 rounded-lg border p-2 text-start transition-colors hover:bg-muted/50 focus-visible:outline-none focus-visible:ring-3 focus-visible:ring-ring/50',
-					item.id === selected && 'border-primary bg-primary/5'
+					item.id === selected && 'border-primary bg-primary/5',
 				)}
 				aria-pressed={selected ? item.id === selected : undefined}
 				onclick={() => onselect(item, index)}

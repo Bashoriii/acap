@@ -59,7 +59,7 @@ export async function createTestDatabase() {
 			await db.prisma.$disconnect()
 			await server.stop()
 			await pglite.close()
-		}
+		},
 	}
 }
 

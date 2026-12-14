@@ -27,7 +27,7 @@ async function people() {
 		db.user.groupBy({ by: ['role'], _count: { _all: true } }),
 		db.user.count({ where: { ...notBanned, accounts: { some: {} } } }),
 		db.user.count({ where: { ...notBanned, accounts: { none: {} } } }),
-		db.user.count({ where: { banned: true } })
+		db.user.count({ where: { banned: true } }),
 	])
 	const byRole = Object.fromEntries(roles.map((row) => [row.role ?? 'member', row._count._all]))
 
@@ -39,8 +39,8 @@ const signups = (month: MonthWindow) =>
 	Promise.all(
 		lastMonths(6, month).map(async (window) => ({
 			month: window.key,
-			count: await db.user.count({ where: { createdAt: { gte: window.start, lt: window.end } } })
-		}))
+			count: await db.user.count({ where: { createdAt: { gte: window.start, lt: window.end } } }),
+		})),
 	)
 
 async function media() {
@@ -50,7 +50,7 @@ async function media() {
 	return {
 		images: of('image')?._count._all ?? 0,
 		documents: of('document')?._count._all ?? 0,
-		bytes: kinds.reduce((sum, row) => sum + (row._sum.size ?? 0), 0)
+		bytes: kinds.reduce((sum, row) => sum + (row._sum.size ?? 0), 0),
 	}
 }
 
@@ -61,7 +61,7 @@ export async function loadDashboard(userId: string, month: MonthWindow, { people
 		withPeople ? read('people', people) : undefined,
 		read('signups', () => signups(month)),
 		mediaOn ? read('media', media) : undefined,
-		notificationsOn ? read('unread', () => db.notificationRecipient.count({ where: { userId, readAt: null } })) : undefined
+		notificationsOn ? read('unread', () => db.notificationRecipient.count({ where: { userId, readAt: null } })) : undefined,
 	])
 
 	return { month: month.key, people: peopleRead, signups: signupsRead, media: mediaRead, unread }

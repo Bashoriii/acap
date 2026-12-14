@@ -12,8 +12,8 @@ export async function loadSiteSetting(): Promise<SiteSettingsInput> {
 		email: row?.email ?? '',
 		phone: row?.phone ?? '',
 		links: Object.fromEntries(
-			SOCIAL_NETWORK_IDS.map((network) => [network, typeof links[network] === 'string' ? links[network] : ''])
-		) as SiteSettingsInput['links']
+			SOCIAL_NETWORK_IDS.map((network) => [network, typeof links[network] === 'string' ? links[network] : '']),
+		) as SiteSettingsInput['links'],
 	}
 }
 
@@ -23,7 +23,7 @@ export async function saveSiteSetting(input: SiteSettingsInput): Promise<void> {
 		tagline: input.tagline || null,
 		email: input.email || null,
 		phone: input.phone || null,
-		links: Object.fromEntries(Object.entries(input.links).filter(([, href]) => href))
+		links: Object.fromEntries(Object.entries(input.links).filter(([, href]) => href)),
 	}
 
 	await db.siteSetting.upsert({ where: { tenantId: (await currentTenant()).id }, create: data, update: data })
@@ -57,9 +57,9 @@ export async function loadPublicSite(): Promise<PublicSite | null> {
 			social: SOCIAL_NETWORK_IDS.filter((network) => setting.links[network]).map((network) => ({
 				network,
 				label: SOCIAL_NETWORKS[network],
-				href: setting.links[network]
+				href: setting.links[network],
 			})),
-			pages
+			pages,
 		}
 	} catch {
 		return null

@@ -18,7 +18,7 @@
 	let saving = $state(false)
 
 	const dirty = $derived(
-		data.preferences.some((preference) => enabled[preference.type] !== preference.enabled || (data.email && email[preference.type] !== preference.email))
+		data.preferences.some((preference) => enabled[preference.type] !== preference.enabled || (data.email && email[preference.type] !== preference.email)),
 	)
 
 	function discard() {

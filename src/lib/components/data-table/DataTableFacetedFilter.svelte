@@ -15,7 +15,7 @@
 	let {
 		column,
 		title,
-		options
+		options,
 	}: {
 		column: Column<DataTableFeatures, TData, TValue>
 		title: string
@@ -68,7 +68,7 @@
 							<div
 								class={cn(
 									'border-primary flex size-4 items-center justify-center rounded-sm border',
-									isSelected ? 'bg-primary text-primary-foreground' : 'opacity-50 [&_svg]:invisible'
+									isSelected ? 'bg-primary text-primary-foreground' : 'opacity-50 [&_svg]:invisible',
 								)}
 							>
 								<CheckIcon class="size-3.5" />

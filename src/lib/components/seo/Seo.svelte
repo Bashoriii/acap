@@ -15,7 +15,7 @@
 		imageAlt = '',
 		type = 'website',
 		canonical,
-		jsonLd
+		jsonLd,
 	}: {
 		title: string
 		description?: string

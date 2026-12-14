@@ -11,7 +11,7 @@ const ALLOWED: Record<string, string> = {
 	'lib/components/editor/RichEditor.svelte': 'renderRichText() output, escaped by construction',
 	'lib/components/editor/RichText.svelte': 'renderRichText() output only',
 	'lib/components/help/HelpSheet.svelte': 'the app’s own Markdown, rendered on the server',
-	'lib/components/seo/Seo.svelte': 'JSON with every "<" escaped'
+	'lib/components/seo/Seo.svelte': 'JSON with every "<" escaped',
 }
 
 const SRC = path.resolve('src')
@@ -27,7 +27,7 @@ describe('raw HTML', () => {
 	it('appears only where the list says why it is safe', () => {
 		// One entry per {@html}, so a second one in a listed file fails too.
 		const sites = components(SRC).flatMap((file) =>
-			[...readFileSync(file, 'utf8').matchAll(/\{@html\b/g)].map(() => path.relative(SRC, file).replaceAll('\\', '/'))
+			[...readFileSync(file, 'utf8').matchAll(/\{@html\b/g)].map(() => path.relative(SRC, file).replaceAll('\\', '/')),
 		)
 
 		expect(sites.sort()).toEqual(Object.keys(ALLOWED).sort())

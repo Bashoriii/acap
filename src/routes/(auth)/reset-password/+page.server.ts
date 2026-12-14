@@ -32,7 +32,7 @@ export const load: PageServerLoad = async ({ url }) => {
 		valid: !!owner,
 		// No way to sign in yet: accepting an invite, not a reset.
 		invite: owner ? !owner._count.accounts : false,
-		name: owner?.name ?? ''
+		name: owner?.name ?? '',
 	}
 }
 
@@ -64,5 +64,5 @@ export const actions: Actions = {
 			}
 
 			redirect(303, '/app')
-		})
+		}),
 }

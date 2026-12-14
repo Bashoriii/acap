@@ -19,7 +19,7 @@ const poolMax = process.env.DATABASE_POOL_MAX ? Number(process.env.DATABASE_POOL
 
 const adapter = new PrismaPg({
 	connectionString: process.env.DATABASE_URL,
-	...(poolMax ? { max: poolMax, idleTimeoutMillis: 0 } : {})
+	...(poolMax ? { max: poolMax, idleTimeoutMillis: 0 } : {}),
 })
 
 // Unscoped: control-plane reads ( tenants ) and the RLS checks. Tenant data goes through `db`.
@@ -76,9 +76,9 @@ export const db = prisma.$extends({
 				const [, result] = await prisma.$transaction([setTenant(prisma, id), query(args)])
 
 				return result
-			}
-		}
-	}
+			},
+		},
+	},
 })
 
 // Several statements in one transaction, scoped to the current tenant.
@@ -99,6 +99,6 @@ export async function assertRlsRole(): Promise<void> {
 
 	if (!role || role.rolsuper || role.rolbypassrls)
 		throw new Error(
-			'Unsafe database role: the app must connect as app_rls ( not a superuser, no BYPASSRLS ), or row-level security is off. Check DATABASE_URL.'
+			'Unsafe database role: the app must connect as app_rls ( not a superuser, no BYPASSRLS ), or row-level security is off. Check DATABASE_URL.',
 		)
 }

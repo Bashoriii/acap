@@ -18,7 +18,7 @@ const VARIABLES = {
 	link: () => m.mail_var_link(),
 	inviter: () => m.mail_var_inviter(),
 	title: () => m.mail_var_title(),
-	body: () => m.mail_var_body()
+	body: () => m.mail_var_body(),
 } as const
 
 export type MailVariable = keyof typeof VARIABLES
@@ -67,7 +67,7 @@ export const MAIL_TEMPLATES = {
 		subject: () => m.mail_reset_subject({ workspace: token('workspace') }),
 		body: () => doc(hello(), m.mail_reset_body({ workspace: token('workspace') }), m.mail_reset_ignore()),
 		action: () => m.mail_reset_action(),
-		editable: true
+		editable: true,
 	},
 	'email.verify': {
 		label: () => m.mail_verify_label(),
@@ -76,7 +76,7 @@ export const MAIL_TEMPLATES = {
 		subject: () => m.mail_verify_subject({ workspace: token('workspace') }),
 		body: () => doc(hello(), m.mail_verify_body({ workspace: token('workspace') }), m.mail_verify_ignore()),
 		action: () => m.mail_verify_action(),
-		editable: true
+		editable: true,
 	},
 	'user.invite': {
 		label: () => m.mail_invite_label(),
@@ -85,7 +85,7 @@ export const MAIL_TEMPLATES = {
 		subject: () => m.mail_invite_subject({ inviter: token('inviter'), workspace: token('workspace') }),
 		body: () => doc(hello(), m.mail_invite_body({ inviter: token('inviter'), workspace: token('workspace') }), m.mail_invite_expiry()),
 		action: () => m.mail_invite_action(),
-		editable: true
+		editable: true,
 	},
 	notification: {
 		label: () => m.mail_notification_label(),
@@ -94,7 +94,7 @@ export const MAIL_TEMPLATES = {
 		subject: () => token('title'),
 		body: () => doc(hello(), token('title'), token('body')),
 		action: () => m.mail_notification_action(),
-		editable: true
+		editable: true,
 	},
 	'mail.test': {
 		label: () => m.mail_test_label(),
@@ -102,8 +102,8 @@ export const MAIL_TEMPLATES = {
 		variables: ['workspace'],
 		subject: () => m.mail_test_subject({ workspace: token('workspace') }),
 		body: () => doc(m.mail_test_body({ workspace: token('workspace') })),
-		editable: false
-	}
+		editable: false,
+	},
 } as const satisfies Record<string, Definition>
 
 export type MailTemplateKey = keyof typeof MAIL_TEMPLATES
@@ -126,7 +126,7 @@ export const sampleMailValues = (): Record<MailVariable, string> => ({
 	link: 'https://example.test/link',
 	inviter: 'Grace Hopper',
 	title: m.mail_sample_title(),
-	body: m.mail_sample_body()
+	body: m.mail_sample_body(),
 })
 
 export type RenderedMail = { subject: string; html: string; text: string }
@@ -141,7 +141,7 @@ const FONT = "font-family:-apple-system,'Segoe UI',Helvetica,Arial,sans-serif;"
         clients read neither CSS variables nor most of CSS. */
 export function renderMail(
 	key: MailTemplateKey,
-	{ content = defaultMailContent(key), values, baseUrl }: { content?: MailContent; values: Record<string, string>; baseUrl: string }
+	{ content = defaultMailContent(key), values, baseUrl }: { content?: MailContent; values: Record<string, string>; baseUrl: string },
 ): RenderedMail {
 	const definition = MAIL_TEMPLATES[key] as Definition
 	// A header can't carry a line break ( header injection ): values come from users.
@@ -173,10 +173,10 @@ export function renderMail(
 		workspace,
 		generateText(content.body, richTextExtensions, {
 			blockSeparator: '\n\n',
-			textSerializers: { variable: ({ node }) => values[node.attrs.name] ?? `{{${node.attrs.name}}}` }
+			textSerializers: { variable: ({ node }) => values[node.attrs.name] ?? `{{${node.attrs.name}}}` },
 		}),
 		action ? `${action.label}: ${action.href}` : '',
-		m.mail_footer({ workspace })
+		m.mail_footer({ workspace }),
 	]
 		.filter(Boolean)
 		.join('\n\n')

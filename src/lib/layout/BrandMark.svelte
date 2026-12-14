@@ -7,7 +7,7 @@
 	let {
 		name,
 		logo,
-		class: className
+		class: className,
 	}: {
 		name: string
 		logo?: string | null
@@ -21,7 +21,7 @@
 	class={cn(
 		'flex aspect-square size-8 shrink-0 items-center justify-center overflow-hidden rounded-lg',
 		!logo && 'bg-sidebar-primary text-sidebar-primary-foreground',
-		className
+		className,
 	)}
 >
 	{#if logo}

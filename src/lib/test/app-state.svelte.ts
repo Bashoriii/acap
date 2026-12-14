@@ -9,7 +9,7 @@ export const page = $state({
 	state: {} as Record<string, unknown>,
 	form: null as unknown,
 	status: 200,
-	error: null as App.Error | null
+	error: null as App.Error | null,
 })
 
 export const navigating = $state<{ to: { url: URL } | null }>({ to: null })

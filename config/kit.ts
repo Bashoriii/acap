@@ -6,7 +6,7 @@ type Sources = NonNullable<NonNullable<NonNullable<Config['csp']>['directives']>
 
 // Runes mode for the project, except for libraries. Can go in Svelte 6. eslint.config.js reads it too.
 export const compilerOptions: Config['compilerOptions'] = {
-	runes: ({ filename }) => (filename.split(/[/\\]/).includes('node_modules') ? undefined : true)
+	runes: ({ filename }) => (filename.split(/[/\\]/).includes('node_modules') ? undefined : true),
 }
 
 // Svelte's server render puts onload / onerror="this.__e=event" on elements that listen for
@@ -31,7 +31,7 @@ export function kitOptions(client: ResolvedClient, { dev = false } = {}): Config
 				'https://recaptcha.google.com',
 				'https://js.hcaptcha.com',
 				'https://*.hcaptcha.com',
-				'https://hcaptcha.com'
+				'https://hcaptcha.com',
 			]
 		: []
 	// Sign-in forms post here and are sent on to the provider, and Apple posts its answer back.
@@ -58,8 +58,8 @@ export function kitOptions(client: ResolvedClient, { dev = false } = {}): Config
 				'frame-ancestors': ['none'],
 				'base-uri': ['self'],
 				'object-src': ['none'],
-				'report-uri': ['/csp']
-			}
-		}
+				'report-uri': ['/csp'],
+			},
+		},
 	}
 }

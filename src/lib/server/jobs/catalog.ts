@@ -28,11 +28,11 @@ export const JOBS: Job[] = [
 				const now = new Date()
 				const [sessions, tokens] = await Promise.all([
 					db.session.deleteMany({ where: { expiresAt: { lt: now } } }),
-					db.verification.deleteMany({ where: { expiresAt: { lt: now } } })
+					db.verification.deleteMany({ where: { expiresAt: { lt: now } } }),
 				])
 
 				return sessions.count + tokens.count
-			})
+			}),
 	},
 	...(MODULES.signins
 		? [
@@ -40,8 +40,8 @@ export const JOBS: Job[] = [
 					name: 'signins.purge',
 					label: m.job_signins_purge,
 					schedule: '17 3 * * *',
-					run: () => eachTenant(() => purgeSignIns())
-				}
+					run: () => eachTenant(() => purgeSignIns()),
+				},
 			]
-		: [])
+		: []),
 ]

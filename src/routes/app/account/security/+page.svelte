@@ -19,7 +19,7 @@
 		validators: valibot(passwordSchema),
 		onUpdated: ({ form: updated }) => {
 			if (updated.message) (updated.valid ? toast.success : toast.error)(updated.message)
-		}
+		},
 	})
 	const { form: values, errors, submitting, enhance } = form
 	const shown = (messages?: string[]) => messages?.map((text) => ({ message: text }))

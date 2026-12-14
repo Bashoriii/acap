@@ -38,5 +38,5 @@ export const actions: Actions = {
 			await audit(event, { action: 'account.password' })
 
 			return message(form, m.app_password_changed())
-		})
+		}),
 }

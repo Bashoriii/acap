@@ -30,7 +30,7 @@ describe('content security policy', () => {
 		expect(
 			`sha256-${createHash('sha256')
 				.update([...handlers][0])
-				.digest('base64')}`
+				.digest('base64')}`,
 		).toBe(SVELTE_EVENT_CAPTURE)
 	})
 })

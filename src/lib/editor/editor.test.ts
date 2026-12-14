@@ -60,7 +60,7 @@ describe('parseRichText', () => {
 describe('renderRichText', () => {
 	it('escapes text and attributes', () => {
 		const html = renderRichText(
-			doc(p(text('<script>alert(1)</script>')), { type: 'image', attrs: { src: '/media/a" onerror="x', alt: '"><b>', align: 'left' } })
+			doc(p(text('<script>alert(1)</script>')), { type: 'image', attrs: { src: '/media/a" onerror="x', alt: '"><b>', align: 'left' } }),
 		)
 
 		expect(html).toContain('&lt;script&gt;')
@@ -71,7 +71,7 @@ describe('renderRichText', () => {
 
 	it('shows variables as {{name}} chips', () => {
 		expect(renderRichText(doc(p({ type: 'variable', attrs: { name: 'customer_name' } })))).toContain(
-			'<span data-variable="customer_name" class="rich-text__variable">{{customer_name}}</span>'
+			'<span data-variable="customer_name" class="rich-text__variable">{{customer_name}}</span>',
 		)
 	})
 })
@@ -83,15 +83,15 @@ describe('renderEmailHTML', () => {
 		const html = email(
 			doc({ type: 'heading', attrs: { level: 1, textAlign: 'center' }, content: [text('Hi')] }, p(text('see', link('/app/invoices'))), {
 				type: 'image',
-				attrs: { src: '/media/abc', alt: 'A', width: 300, align: 'right' }
-			})
+				attrs: { src: '/media/abc', alt: 'A', width: 300, align: 'right' },
+			}),
 		)
 
 		expect(html).toMatch(/^<div style="font-family:/)
 		expect(html).toContain('<h1 style="margin:24px 0 12px;font-size:28px;line-height:1.3;font-weight:700;text-align:center;">Hi</h1>')
 		expect(html).toContain('href="https://app.example.test/app/invoices" style="color:#2563eb;')
 		expect(html).toContain(
-			'<img src="https://app.example.test/media/abc" alt="A" width="300" style="display:block;max-width:100%;height:auto;margin:0 0 16px auto;border:0;">'
+			'<img src="https://app.example.test/media/abc" alt="A" width="300" style="display:block;max-width:100%;height:auto;margin:0 0 16px auto;border:0;">',
 		)
 		expect(html).not.toContain('class=')
 	})
@@ -99,7 +99,7 @@ describe('renderEmailHTML', () => {
 	it('fills in variables, escaped, and leaves unknown ones as {{name}}', () => {
 		const html = email(
 			doc(p(text('Dear '), { type: 'variable', attrs: { name: 'customer_name' } }, text(', '), { type: 'variable', attrs: { name: 'unknown' } })),
-			{ customer_name: '<Ada & co>' }
+			{ customer_name: '<Ada & co>' },
 		)
 
 		expect(html).toContain('Dear &lt;Ada &amp; co&gt;, {{unknown}}')

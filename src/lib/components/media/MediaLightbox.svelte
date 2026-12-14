@@ -40,7 +40,7 @@
 		index = $bindable(0),
 		open = $bindable(false),
 		ondelete,
-		onpublic
+		onpublic,
 	}: {
 		items: MediaRow[]
 		index?: number
@@ -251,7 +251,7 @@
 			'=': () => zoomBy(0.4),
 			'-': () => zoomBy(-0.4),
 			_: () => zoomBy(-0.4),
-			0: resetView
+			0: resetView,
 		}
 
 		actions[event.key]?.()

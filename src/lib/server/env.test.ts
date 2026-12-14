@@ -5,7 +5,7 @@ import { log } from './log'
 const good = {
 	DATABASE_URL: 'postgresql://app_rls:secret@db:5432/app',
 	BETTER_AUTH_SECRET: 'x'.repeat(32),
-	BETTER_AUTH_URL: 'https://example.com'
+	BETTER_AUTH_URL: 'https://example.com',
 }
 
 describe('envProblems', () => {
@@ -22,7 +22,7 @@ describe('envProblems', () => {
 			'DATABASE_URL',
 			'BETTER_AUTH_SECRET',
 			'REDIS_URL',
-			'GOOGLE_CLIENT_ID / GOOGLE_CLIENT_SECRET'
+			'GOOGLE_CLIENT_ID / GOOGLE_CLIENT_SECRET',
 		])
 	})
 

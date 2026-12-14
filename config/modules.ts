@@ -27,55 +27,55 @@ export const MODULES_REGISTRY = {
 	site: {
 		description: 'The public site ( landing page ) in the theme the client config picks',
 		routes: ['/(site)', '/app/settings/site', '/(dev)/hello/site', '/(dev)/hello/seo'],
-		whenOff: '/app'
+		whenOff: '/app',
 	},
 	users: {
 		description: 'User administration: list, add, invite, re-role, ban and delete',
-		routes: ['/app/users', '/api/users']
+		routes: ['/app/users', '/api/users'],
 	},
 	appearance: {
 		description: 'Palette, component style and radius, per workspace and per person; the workspace logo and favicon ( with media )',
-		routes: ['/app/settings/appearance', '/api/appearance', '/(dev)/hello/brand']
+		routes: ['/app/settings/appearance', '/api/appearance', '/(dev)/hello/brand'],
 	},
 	media: {
 		description: "Uploads, the media library, the image field, the editor's image picker and uploaded avatars",
-		routes: ['/app/media', '/api/media', '/media', '/api/account/avatar', '/(dev)/hello/media', '/(dev)/api/hello/media', '/(dev)/hello/avatar']
+		routes: ['/app/media', '/api/media', '/media', '/api/account/avatar', '/(dev)/hello/media', '/(dev)/api/hello/media', '/(dev)/hello/avatar'],
 	},
 	editor: {
 		description: 'Rich text: the TipTap editor, its validation and its HTML / email renders',
-		routes: ['/(site)/[page=site_page]', '/app/settings/site/[page=site_page]', '/(dev)/hello/editor', '/(dev)/api/hello/editor']
+		routes: ['/(site)/[page=site_page]', '/app/settings/site/[page=site_page]', '/(dev)/hello/editor', '/(dev)/api/hello/editor'],
 	},
 	notifications: {
 		description: 'The bell, the inbox and per-type preferences',
-		routes: ['/app/notifications', '/app/account/notifications', '/api/notifications', '/(dev)/hello/notifications', '/(dev)/api/hello/notifications']
+		routes: ['/app/notifications', '/app/account/notifications', '/api/notifications', '/(dev)/hello/notifications', '/(dev)/api/hello/notifications'],
 	},
 	audit: {
 		description: 'The audit trail: who changed what in the workspace, filterable and exportable',
-		routes: ['/app/settings/audit', '/api/audit', '/(dev)/hello/audit']
+		routes: ['/app/settings/audit', '/api/audit', '/(dev)/hello/audit'],
 	},
 	signins: {
 		description: 'The sign-in log: every attempt, its outcome and where it came from, for admins and for each person',
-		routes: ['/app/settings/sign-ins', '/api/sign-ins', '/(dev)/hello/sign-ins']
+		routes: ['/app/settings/sign-ins', '/api/sign-ins', '/(dev)/hello/sign-ins'],
 	},
 	captcha: {
 		description: 'A captcha on sign-in ( after failed attempts, or always ), sign-up and forgot-password, set per workspace',
-		routes: ['/app/settings/security', '/(dev)/hello/captcha']
+		routes: ['/app/settings/security', '/(dev)/hello/captcha'],
 	},
 	social: {
 		description: 'Sign-in with Google and Apple, each when its credentials are in the environment, and connected accounts',
 		routes: ['/(auth)/login/social', '/(dev)/hello/social'],
-		whenOff: '/login'
+		whenOff: '/login',
 	},
 	help: {
 		description: 'The help centre: articles in Markdown, listed at /app/help and opened over any page',
 		routes: ['/app/help', '/api/help', '/(dev)/hello/help'],
-		whenOff: '/app'
+		whenOff: '/app',
 	},
 	mail: {
 		description: "The workspace's SMTP: password reset, email verification, invites, notification emails",
 		routes: ['/app/settings/mail', '/(auth)/forgot-password', '/(auth)/reset-password', '/(dev)/hello/mail', '/(dev)/api/hello/mail'],
-		requires: ['editor']
-	}
+		requires: ['editor'],
+	},
 } as const satisfies Record<string, ModuleDefinition>
 
 export type ModuleId = keyof typeof MODULES_REGISTRY

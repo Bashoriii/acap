@@ -66,8 +66,8 @@ export function modules(client: ResolvedClient): Plugin {
 			define: {
 				__BUILT_MODULES__: JSON.stringify(client.modules),
 				__CLIENT__: JSON.stringify(client.name),
-				...Object.fromEntries(MODULE_IDS.map((id) => [`MODULES.${id}`, JSON.stringify(client.modules[id])]))
-			}
+				...Object.fromEntries(MODULE_IDS.map((id) => [`MODULES.${id}`, JSON.stringify(client.modules[id])])),
+			},
 		}),
 		configResolved(config) {
 			building = config.command === 'build'
@@ -87,6 +87,6 @@ export function modules(client: ResolvedClient): Plugin {
 			const owner = off.find((module: ModuleId) => moduleDefinition(module).routes.some((owned) => routeIsUnder(routeId, owned)))
 
 			if (owner) return routeStub(file, moduleDefinition(owner).whenOff)
-		}
+		},
 	}
 }

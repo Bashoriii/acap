@@ -47,9 +47,9 @@ const tooMany = (retryAfterMs: number) =>
 		'TOO_MANY_REQUESTS',
 		{
 			message: m.auth_locked({ minutes: Math.max(1, Math.ceil(retryAfterMs / 60_000)) }),
-			code: 'SIGN_IN_LOCKED'
+			code: 'SIGN_IN_LOCKED',
 		},
-		{ 'retry-after': String(Math.ceil(retryAfterMs / 1_000)) }
+		{ 'retry-after': String(Math.ceil(retryAfterMs / 1_000)) },
 	)
 
 // Failed sign-ins so far for this email and this address ( zero without Redis ).

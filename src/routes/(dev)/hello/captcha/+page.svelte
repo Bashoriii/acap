@@ -9,7 +9,7 @@
 	// secrets only. reCAPTCHA v3 has none, so it isn't here.
 	const DEMOS: { provider: CaptchaProvider; siteKey: string }[] = [
 		{ provider: 'turnstile', siteKey: '1x00000000000000000000AA' },
-		{ provider: 'hcaptcha', siteKey: '10000000-ffff-ffff-ffff-000000000001' }
+		{ provider: 'hcaptcha', siteKey: '10000000-ffff-ffff-ffff-000000000001' },
 	]
 
 	const widgets: Partial<Record<CaptchaProvider, CaptchaWidget>> = $state({})

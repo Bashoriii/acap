@@ -30,10 +30,10 @@ function offsetMinutes(date: Date, timeZone: string): number {
 			day: '2-digit',
 			hour: '2-digit',
 			minute: '2-digit',
-			second: '2-digit'
+			second: '2-digit',
 		})
 			.formatToParts(date)
-			.map((part) => [part.type, Number(part.value)])
+			.map((part) => [part.type, Number(part.value)]),
 	)
 
 	return (Date.UTC(parts.year, parts.month - 1, parts.day, parts.hour, parts.minute, parts.second) - date.getTime()) / 60_000
@@ -68,8 +68,8 @@ export function listArgs(query: PageQuery, spec: ListSpec) {
 		and.push({
 			[spec.date]: {
 				...(query.startDate ? { gte: startOfDay(query.startDate) } : {}),
-				...(query.endDate ? { lt: startOfDay(nextDay(query.endDate)) } : {})
-			}
+				...(query.endDate ? { lt: startOfDay(nextDay(query.endDate)) } : {}),
+			},
 		})
 	}
 

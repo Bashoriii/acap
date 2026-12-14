@@ -64,7 +64,7 @@ describe('brand', () => {
 		expect(
 			await brand.loadBrand(async () => {
 				throw new Error('no tenant')
-			})
+			}),
 		).toBeNull()
 	})
 })

@@ -6,7 +6,7 @@
 	let {
 		name,
 		logo,
-		href = '/'
+		href = '/',
 	}: {
 		name: string
 		// Image URL. Without one, initials fill the same square so the row keeps its shape.

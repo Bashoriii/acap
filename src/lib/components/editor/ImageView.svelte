@@ -55,12 +55,12 @@
 		{ id: 'top-left', left: true, class: '-top-1.5 -left-1.5 cursor-nwse-resize' },
 		{ id: 'top-right', left: false, class: '-top-1.5 -right-1.5 cursor-nesw-resize' },
 		{ id: 'bottom-left', left: true, class: '-bottom-1.5 -left-1.5 cursor-nesw-resize' },
-		{ id: 'bottom-right', left: false, class: '-bottom-1.5 -right-1.5 cursor-nwse-resize' }
+		{ id: 'bottom-right', left: false, class: '-bottom-1.5 -right-1.5 cursor-nwse-resize' },
 	]
 	const alignments = [
 		{ id: 'left', icon: AlignLeftIcon, label: m.editor_align_left() },
 		{ id: 'center', icon: AlignCenterIcon, label: m.editor_align_center() },
-		{ id: 'right', icon: AlignRightIcon, label: m.editor_align_right() }
+		{ id: 'right', icon: AlignRightIcon, label: m.editor_align_right() },
 	] as const
 	const tool = 'inline-flex size-7 items-center justify-center rounded-sm hover:bg-accent hover:text-accent-foreground'
 </script>
@@ -70,7 +70,7 @@
 		class={cn(
 			'relative inline-block max-w-full leading-none',
 			controls && 'rounded-sm ring-2 ring-primary ring-offset-2 ring-offset-background',
-			resizing && 'select-none'
+			resizing && 'select-none',
 		)}
 	>
 		<img

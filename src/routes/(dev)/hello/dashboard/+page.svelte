@@ -32,7 +32,7 @@
 			active: 600 + roll(200),
 			paused: 20 + roll(40),
 			cancelled: 30 + roll(40),
-			months: lastMonths(6, month).map((window) => ({ label: monthLabel(window, { month: 'short' }), web: 100 + roll(200), mobile: 60 + roll(140) }))
+			months: lastMonths(6, month).map((window) => ({ label: monthLabel(window, { month: 'short' }), web: 100 + roll(200), mobile: 60 + roll(140) })),
 		}
 	})
 </script>
@@ -66,7 +66,7 @@
 		{ label: m.demo_dash_customers(), value: figures.customers, icon: UsersIcon, hint: m.demo_dash_customers_hint() },
 		{ label: m.demo_dash_revenue(), value: figures.revenue, unit: 'money', icon: CreditCardIcon },
 		{ label: m.demo_dash_churn(), value: figures.churn, unit: 'percent' },
-		{ label: m.demo_dash_overdue(), value: figures.overdue, icon: TriangleAlertIcon, tone: 'destructive' }
+		{ label: m.demo_dash_overdue(), value: figures.overdue, icon: TriangleAlertIcon, tone: 'destructive' },
 	]}
 />
 
@@ -74,11 +74,11 @@
 	title={m.demo_dash_customers()}
 	stops={[
 		{ key: 'trial', label: m.demo_dash_trial(), value: figures.trial, color: 'var(--chart-3)' },
-		{ key: 'active', label: m.demo_dash_active(), value: figures.active, color: 'var(--chart-1)' }
+		{ key: 'active', label: m.demo_dash_active(), value: figures.active, color: 'var(--chart-1)' },
 	]}
 	exits={[
 		{ key: 'paused', label: m.demo_dash_paused(), value: figures.paused, color: 'var(--chart-4)' },
-		{ key: 'cancelled', label: m.demo_dash_cancelled(), value: figures.cancelled, color: 'var(--destructive)' }
+		{ key: 'cancelled', label: m.demo_dash_cancelled(), value: figures.cancelled, color: 'var(--destructive)' },
 	]}
 	active={stage}
 	onselect={(key) => (stage = key ? [key] : [])}
@@ -91,7 +91,7 @@
 		description={monthLabel(month)}
 		series={[
 			{ key: 'web', label: m.demo_ui_chart_web(), color: 'var(--chart-1)' },
-			{ key: 'mobile', label: m.demo_ui_chart_mobile(), color: 'var(--chart-2)' }
+			{ key: 'mobile', label: m.demo_ui_chart_mobile(), color: 'var(--chart-2)' },
 		]}
 		data={figures.months}
 	/>
@@ -109,7 +109,7 @@
 		title={m.demo_dash_plans()}
 		parts={[
 			{ key: 'free', label: m.demo_dash_free(), value: figures.trial, color: 'var(--chart-2)' },
-			{ key: 'pro', label: m.demo_dash_pro(), value: figures.active, color: 'var(--chart-1)', hint: m.demo_dash_pro_hint() }
+			{ key: 'pro', label: m.demo_dash_pro(), value: figures.active, color: 'var(--chart-1)', hint: m.demo_dash_pro_hint() },
 		]}
 		active={tier}
 		onselect={(key) => (tier = key ? [key] : [])}
@@ -121,7 +121,7 @@
 		segments={[
 			{ key: 'active', label: m.demo_dash_active(), value: figures.active, color: 'var(--chart-1)' },
 			{ key: 'trial', label: m.demo_dash_trial(), value: figures.trial, color: 'var(--chart-3)' },
-			{ key: 'cancelled', label: m.demo_dash_cancelled(), value: figures.cancelled, color: 'var(--destructive)' }
+			{ key: 'cancelled', label: m.demo_dash_cancelled(), value: figures.cancelled, color: 'var(--destructive)' },
 		]}
 		rate={{ label: m.demo_dash_active(), of: 'active' }}
 		unavailable={failed}

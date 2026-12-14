@@ -25,7 +25,7 @@ export const mailSettingsSchema = v.object({
 	// Write-only: empty keeps the stored one.
 	password: v.pipe(v.string(), v.maxLength(1024)),
 	fromName: v.pipe(text(100), v.nonEmpty()),
-	fromEmail: v.pipe(v.string(), v.trim(), v.nonEmpty(), v.email(), v.maxLength(254))
+	fromEmail: v.pipe(v.string(), v.trim(), v.nonEmpty(), v.email(), v.maxLength(254)),
 })
 
 export type MailSettingsInput = v.InferOutput<typeof mailSettingsSchema>
@@ -36,9 +36,9 @@ export const mailTemplateSchema = v.object({
 		richTextSchema,
 		v.check(
 			(doc) => !isEmptyRichText(doc),
-			() => m.mail_body_required()
-		)
-	)
+			() => m.mail_body_required(),
+		),
+	),
 })
 
 export type MailTemplateInput = v.InferOutput<typeof mailTemplateSchema>

@@ -20,7 +20,7 @@ const PEOPLE: Person[] = Array.from({ length: 25 }, (_, index) => ({
 	id: `p${index + 1}`,
 	name: `Person ${String.fromCharCode(90 - index)}`,
 	email: `user${index + 1}@acme.test`,
-	status: index % 3 === 0 ? 'trial' : 'active'
+	status: index % 3 === 0 ? 'trial' : 'active',
 }))
 
 const COLUMNS: ColumnDef<DataTableFeatures, Person>[] = [
@@ -29,7 +29,7 @@ const COLUMNS: ColumnDef<DataTableFeatures, Person>[] = [
 	{ accessorKey: 'name', header: 'Name' },
 	{ accessorKey: 'email', header: 'Email' },
 	{ accessorKey: 'status', header: 'Status', filterFn: facetedFilter },
-	{ id: 'actions', header: '', cell: () => '…' }
+	{ id: 'actions', header: '', cell: () => '…' },
 ]
 
 const bodyRows = () => page.getByRole('row').elements().slice(1)
@@ -71,9 +71,9 @@ describe('DataTable — in memory', () => {
 			search: {
 				columns: [
 					{ value: 'name', label: 'Name' },
-					{ value: 'email', label: 'Email' }
-				]
-			}
+					{ value: 'email', label: 'Email' },
+				],
+			},
 		})
 
 		await page.getByRole('searchbox', { name: 'Search' }).fill('person z')
@@ -93,10 +93,10 @@ describe('DataTable — in memory', () => {
 					title: 'Status',
 					options: [
 						{ value: 'trial', label: 'Trial' },
-						{ value: 'active', label: 'Active' }
-					]
-				}
-			]
+						{ value: 'active', label: 'Active' },
+					],
+				},
+			],
 		})
 
 		await page.getByRole('button', { name: 'Next page' }).click()
@@ -148,11 +148,11 @@ describe('DataTable — date range', () => {
 		const rows = [1, 2, 3, 10, 11, 20].map((day) => ({
 			id: `r${day}`,
 			name: `Row ${day}`,
-			createdAt: `${month}-${String(day).padStart(2, '0')}T12:00:00Z`
+			createdAt: `${month}-${String(day).padStart(2, '0')}T12:00:00Z`,
 		}))
 		const columns: ColumnDef<DataTableFeatures, (typeof rows)[number]>[] = [
 			{ accessorKey: 'name', header: 'Name' },
-			{ accessorKey: 'createdAt', header: 'Created', filterFn: dateRangeFilter }
+			{ accessorKey: 'createdAt', header: 'Created', filterFn: dateRangeFilter },
 		]
 		const dayCell = (day: string) => document.querySelector<HTMLElement>(`[data-value="${month}-${day}"]:not([data-outside-month])`)!
 
@@ -184,7 +184,7 @@ describe('DataTable — server mode', () => {
 			columns: COLUMNS,
 			visibilityKey: null,
 			onQuery,
-			...props
+			...props,
 		})
 
 		return { onQuery, result, last: () => onQuery.mock.lastCall?.[0] }
@@ -257,9 +257,9 @@ describe('DataTable — URL state', () => {
 			title: 'Status',
 			options: [
 				{ value: 'trial', label: 'Trial' },
-				{ value: 'active', label: 'Active' }
-			]
-		}
+				{ value: 'active', label: 'Active' },
+			],
+		},
 	]
 	const written = () => new URL(String(goto.mock.lastCall?.[0]), 'http://localhost').searchParams
 

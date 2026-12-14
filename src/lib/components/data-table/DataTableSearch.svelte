@@ -14,7 +14,7 @@
 		placeholder = m.table_search(),
 		onvalue,
 		oncolumn,
-		class: className
+		class: className,
 	}: {
 		// Scope picker options. Omit for a plain box over every column.
 		columns?: SearchColumnOption[]

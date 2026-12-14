@@ -59,7 +59,7 @@ export async function notify<T extends NotificationType>({ type, params, to }: {
 		// gets nothing — foreign keys alone would let a row point across tenants.
 		const [visible, stored] = await Promise.all([
 			db.user.findMany({ where: { id: { in: [...ids] } }, select: { id: true, name: true, email: true } }),
-			db.notificationPreference.findMany({ where: { type, userId: { in: [...ids] } }, select: { userId: true, enabled: true, email: true } })
+			db.notificationPreference.findMany({ where: { type, userId: { in: [...ids] } }, select: { userId: true, enabled: true, email: true } }),
 		])
 		const preference = new Map(stored.map((row) => [row.userId, row]))
 		const inApp = visible.filter((user) => preference.get(user.id)?.enabled ?? true)
@@ -92,8 +92,8 @@ async function emailNotification(type: NotificationType, params: unknown, reader
 
 		await Promise.all(
 			readers.map((reader) =>
-				sendMail({ to: reader, template: 'notification', values }).catch((caught) => log.error({ err: caught, scope: 'notify', type }, 'an email failed'))
-			)
+				sendMail({ to: reader, template: 'notification', values }).catch((caught) => log.error({ err: caught, scope: 'notify', type }, 'an email failed')),
+			),
 		)
 	} catch (caught) {
 		log.error({ err: caught, scope: 'notify', type }, 'emails failed')
@@ -110,9 +110,9 @@ export async function listNotifications(userId: string, limit = 20): Promise<Not
 			where: { userId },
 			orderBy: { id: 'desc' },
 			take: Math.min(Math.max(limit, 1), MAX_LIMIT),
-			select: { id: true, readAt: true, event: { select: { type: true, params: true, createdAt: true } } }
+			select: { id: true, readAt: true, event: { select: { type: true, params: true, createdAt: true } } },
 		}),
-		db.notificationRecipient.count({ where: { userId, readAt: null } })
+		db.notificationRecipient.count({ where: { userId, readAt: null } }),
 	])
 
 	const items: NotificationItem[] = rows.map((row) => ({
@@ -120,7 +120,7 @@ export async function listNotifications(userId: string, limit = 20): Promise<Not
 		type: row.event.type,
 		...renderNotification(row.event.type, row.event.params),
 		readAt: row.readAt?.toISOString() ?? null,
-		createdAt: row.event.createdAt.toISOString()
+		createdAt: row.event.createdAt.toISOString(),
 	}))
 
 	return { items, unread }
@@ -130,7 +130,7 @@ export async function listNotifications(userId: string, limit = 20): Promise<Not
 export async function markRead(userId: string, ids?: string[]): Promise<number> {
 	const { count } = await db.notificationRecipient.updateMany({
 		where: { userId, readAt: null, ...(ids?.length ? { id: { in: ids } } : {}) },
-		data: { readAt: new Date() }
+		data: { readAt: new Date() },
 	})
 
 	return count
@@ -148,7 +148,7 @@ export async function listPreferences(userId: string): Promise<NotificationPrefe
 		label: NOTIFICATIONS[type].label(),
 		description: NOTIFICATIONS[type].description(),
 		enabled: stored.get(type)?.enabled ?? true,
-		email: stored.get(type)?.email ?? NOTIFICATIONS[type].email
+		email: stored.get(type)?.email ?? NOTIFICATIONS[type].email,
 	}))
 }
 

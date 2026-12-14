@@ -116,7 +116,7 @@
 	const views = [
 		{ value: 'masonry', label: m.media_view_masonry(), icon: GalleryVerticalEndIcon },
 		{ value: 'grid', label: m.media_view_grid(), icon: LayoutGridIcon },
-		{ value: 'list', label: m.media_view_list(), icon: ListIcon }
+		{ value: 'list', label: m.media_view_list(), icon: ListIcon },
 	]
 </script>
 

@@ -18,7 +18,7 @@ export const POST: RequestHandler = async ({ request, url }) => {
 		html: renderRichText(content),
 		email: renderEmailHTML(content, {
 			baseUrl: url.origin,
-			values: { customer_name: 'Ada Lovelace', invoice_total: '$1,250.00', invoice_link: 'https://example.test/invoice/42' }
-		})
+			values: { customer_name: 'Ada Lovelace', invoice_total: '$1,250.00', invoice_link: 'https://example.test/invoice/42' },
+		}),
 	})
 }

@@ -52,7 +52,7 @@ export function attemptNavigation(to: string, { type = 'link', delta, willUnload
 		complete: Promise.resolve(),
 		cancel: () => {
 			cancelled = true
-		}
+		},
 	} as unknown as BeforeNavigate
 
 	for (const guard of guards) guard(navigation)

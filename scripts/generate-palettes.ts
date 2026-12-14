@@ -50,7 +50,7 @@ const COLOR_KEYS = new Set([
 	'sidebar-accent',
 	'sidebar-accent-foreground',
 	'sidebar-border',
-	'sidebar-ring'
+	'sidebar-ring',
 ])
 const DROPPED_KEYS = ['radius']
 
@@ -102,7 +102,7 @@ for (const palette of PALETTES) {
 	blocks.push(
 		`/* ${palette.id} — ${palette.base} ← ${palette.accent} */`,
 		block(`html.palette-${palette.id}`, light),
-		block(`html.dark.palette-${palette.id}`, dark)
+		block(`html.dark.palette-${palette.id}`, dark),
 	)
 }
 

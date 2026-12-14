@@ -28,9 +28,9 @@
 		social: (['x', 'instagram', 'linkedin', 'github'] as const).map((network) => ({
 			network,
 			label: SOCIAL_NETWORKS[network],
-			href: `https://example.com/${network}`
+			href: `https://example.com/${network}`,
 		})),
-		pages: ['about', 'privacy', 'terms']
+		pages: ['about', 'privacy', 'terms'],
 	}
 
 	const theme = $derived(themes.find((item) => item.id === current) ?? themes[0])

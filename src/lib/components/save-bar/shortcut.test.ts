@@ -8,7 +8,7 @@ function press(overrides: Partial<KeyboardEvent> = {}): KeyboardEvent {
 		metaKey: false,
 		shiftKey: false,
 		altKey: false,
-		...overrides
+		...overrides,
 	} as KeyboardEvent
 }
 

@@ -22,6 +22,6 @@ export const load: PageServerLoad = async (event) => {
 		// The deployment's jobs run for every workspace: shown where the admin is the operator
 		// ( single tenancy ). In shared tenancy a workspace's admin isn't, and the counts would
 		// be everyone's.
-		jobs: tenancy() === 'single' ? await jobStatus().catch(() => null) : null
+		jobs: tenancy() === 'single' ? await jobStatus().catch(() => null) : null,
 	}
 }

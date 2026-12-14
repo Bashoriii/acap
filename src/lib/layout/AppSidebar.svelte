@@ -13,7 +13,7 @@
 		brand,
 		user,
 		userMenu,
-		onlogout
+		onlogout,
 	}: {
 		nav: NavGroup[]
 		brand: { name: string; logo?: string | null; href?: string }

@@ -81,7 +81,7 @@ describe.each(themes.map((theme) => [theme.id, theme] as const))('theme %s', (_,
 			email: 'hi@acme.test',
 			phone: '+62 812 3456',
 			social: [{ network: 'github', label: 'GitHub', href: 'https://github.com/acme' }],
-			pages: ['privacy', 'about']
+			pages: ['privacy', 'about'],
 		}
 
 		await render(theme.Footer, { site: siteChrome({ signUp: false, site }) })
