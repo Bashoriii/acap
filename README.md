@@ -939,3 +939,9 @@ both test projects (with Playwright's Chromium) and the build.
 `AppShell` takes the whole sidebar as one `NavGroup[]` config (`src/lib/layout/nav.ts`);
 breadcrumbs and the command palette are derived from it. Pass `open` from the
 `sidebar_state` cookie in a server load (see `src/routes/(dev)/hello/shell/+layout.server.ts`).
+
+## Upgrading a project made from this template
+
+`docs/upgrades/` holds a guide per template release, written for a coding agent working in the
+project: [`v1.0.0-to-v1.2.0.md`](docs/upgrades/v1.0.0-to-v1.2.0.md) brings a v1.0.0 project onto
+Vite+ and v1.2.0's fixes. It starts with a prompt to paste into the project's agent.
