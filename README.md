@@ -917,8 +917,14 @@ the agent skills are left alone. A rule switched off in the config says why.
 
 Oxlint reads a component's `<script>` only, so no rule sees markup: `svelte-check` judges the
 compiler's warnings, and `src/lib/raw-html-coverage.test.ts` holds every `{@html}` to an
-allowlist that says why each one is safe. In an editor, the `VoidZero.vite-plus-extension-pack`
-extensions format on save and show lint as you type.
+allowlist that says why each one is safe.
+
+In VS Code, `.vscode/` recommends the `VoidZero.vite-plus-extension-pack` extensions and makes Oxc
+the formatter for every file type above, so saving a file formats it, and lint shows as you type.
+Before each commit, `.vite-hooks/pre-commit` runs `vp staged`: `bun run lint`'s checks on the
+staged files, fixing what they can ( `staged` in `vite.config.ts` ). `bun install` sets the hook
+up ( `vp config` in `prepare` ). `VP_GIT_HOOKS=0` skips it for one commit, and `vp hooks disable`
+turns it off in a clone.
 
 Vite, Vitest and vite-plus are one pinned set ( `overrides` in `package.json` ): upgrade them
 together with `bunx vite-plus@latest migrate --no-interactive --no-hooks --no-editor --no-agent`,

@@ -98,14 +98,20 @@ export async function tenantTransaction<T>(fn: (tx: Prisma.TransactionClient) =>
 	}, options)
 }
 
-// A superuser or BYPASSRLS role silently ignores every policy. Refuse to run as one.
+/* ―― » A superuser or BYPASSRLS role silently ignores every policy. A role that may update or
+        delete audit_logs ( its owner, or a member of pg_write_all_data ) keeps to the
+        policies but can rewrite its workspace's audit log, which app_rls may only append to.
+        Refuse to run as either. ( to_regclass: a project that dropped the audit module has
+        no such table, and nothing to protect. ) */
 export async function assertRlsRole(): Promise<void> {
-	const [role] = await prisma.$queryRaw<{ rolsuper: boolean; rolbypassrls: boolean }[]>`
-		SELECT rolsuper, rolbypassrls FROM pg_roles WHERE rolname = current_user`
+	const [role] = await prisma.$queryRaw<{ rolsuper: boolean; rolbypassrls: boolean; rewritesAudit: boolean }[]>`
+		SELECT rolsuper, rolbypassrls,
+			COALESCE( has_table_privilege( to_regclass( 'audit_logs' ), 'UPDATE, DELETE' ), false ) AS "rewritesAudit"
+		FROM pg_roles WHERE rolname = current_user`
 
-	if (!role || role.rolsuper || role.rolbypassrls) {
+	if (!role || role.rolsuper || role.rolbypassrls || role.rewritesAudit) {
 		throw new Error(
-			'Unsafe database role: the app must connect as app_rls ( not a superuser, no BYPASSRLS ), or row-level security is off. Check DATABASE_URL.',
+			'Unsafe database role: the app must connect as app_rls ( not a superuser, no BYPASSRLS, no UPDATE or DELETE on audit_logs ), or row-level security is off or the audit log can be rewritten. Check DATABASE_URL.',
 		)
 	}
 }
