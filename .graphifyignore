@@ -12,10 +12,7 @@ project.inlang/cache
 .env
 .env.*
 
-# Other checkouts and vendored third-party docs
-/.claude/
-/.agents/
-/.skills/
+# Local tooling state
 /.impeccable/
 
 # Test artefacts

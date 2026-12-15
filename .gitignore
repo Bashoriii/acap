@@ -36,9 +36,6 @@ vite.config.ts.timestamp-*
 # Uploads ( UPLOAD_ROOT )
 /uploads
 
-# Impeccable engine: the launcher downloads ( and checksums ) the right one per platform
-/.claude/skills/impeccable/scripts/bin/
-
 # Deploy ( deploy/README.md )
 deploy/app.env
 deploy/backups
@@ -49,8 +46,3 @@ deploy/backups
 # graphify ( /graphify ): the knowledge graph, its cache and this machine's Python path.
 # Rebuilt locally; .graphifyignore sets what it reads
 /graphify-out/
-
-# ruflo memory
-.swarm/
-.claude-flow/
-.claude/memory.db

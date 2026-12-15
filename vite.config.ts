@@ -7,28 +7,15 @@ import { loadEnv, defineConfig, type ViteUserConfig as UserConfig, lazyPlugins }
 import { kitOptions } from './config/kit.ts'
 import { loadClient, modules } from './config/vite.ts'
 
-// Neither formatted nor linted: vendored ( shadcn-svelte's own style, synced by `bun run sync:ui`;
-// the agent skills and the skills CLI's lockfile ) or generated.
-const notOurs = [
-	'skills-lock.json',
-	'src/lib/components/ui/**',
-	'src/lib/hooks/is-mobile.svelte.ts',
-	'src/lib/paraglide/**',
-	'src/lib/server/db/generated/**',
-	'.claude/**',
-	'.agents/**',
-	'.skills/**',
-	'graphify-out/**',
-]
+// Neither formatted nor linted: vendored ( shadcn-svelte's own style, synced by `bun run sync:ui` )
+// or generated.
+const notOurs = ['src/lib/components/ui/**', 'src/lib/hooks/is-mobile.svelte.ts', 'src/lib/paraglide/**', 'src/lib/server/db/generated/**', 'graphify-out/**']
 
 // The plugins come with the client ( see the bottom ); the rest is the same for every build.
 const config: UserConfig = {
-	// Not source: agent skills ( Windows can't rename a folder the watcher holds open, which
-	// breaks `skilld install` ) and uploaded media ( every upload would wake the watcher ).
-	// Anchored to this checkout: a git worktree under .claude/worktrees/ is source to its own
-	// dev server.
+	// Not source: uploaded media ( every upload would wake the watcher ).
 	server: {
-		watch: { ignored: ['.skills', '.claude', '.agents', 'uploads'].map((dir) => `${process.cwd().replaceAll('\\', '/')}/${dir}/**`) },
+		watch: { ignored: ['uploads'].map((dir) => `${process.cwd().replaceAll('\\', '/')}/${dir}/**`) },
 	},
 	optimizeDeps: {
 		// Plain-JS deps declared up front, so the first visit to a page that uses them

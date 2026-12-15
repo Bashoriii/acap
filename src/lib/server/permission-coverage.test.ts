@@ -69,6 +69,16 @@ const GUARDED: Record<string, string> = {
 	'media/[id]/[[variant]]/+server.ts#GET': "{ media: ['list'] }",
 }
 
+// API handlers that intentionally require only a signed-in user (personal preferences/inbox), not a role permission.
+const USER_SCOPED_API: Record<string, string> = {
+	'api/account/avatar/+server.ts#POST': "signed-in user's own avatar",
+	'api/account/avatar/+server.ts#DELETE': "signed-in user's own avatar",
+	'api/appearance/me/+server.ts#PUT': "signed-in user's own display preference",
+	'api/help/[id]/+server.ts#GET': 'help article visible to any signed-in user',
+	'api/notifications/+server.ts#GET': "signed-in user's own inbox",
+	'api/notifications/read/+server.ts#POST': "signed-in user's own inbox",
+}
+
 const GUARD = /require(?:Api)?(User|Permission)\(\s*event\s*(?:,\s*([^)]*?))?\s*\)/g
 
 const handlers = routeHandlers().map((handler) => {
@@ -103,5 +113,12 @@ describe('permission coverage', () => {
 		const open = new Set(handlers.filter((handler) => !handler.signedIn).map((handler) => handler.key))
 
 		expect(Object.keys(PUBLIC).filter((key) => !open.has(key))).toEqual([])
+	})
+
+	it('requires every /api handler to ask for a permission unless listed as user-scoped', () => {
+		const apiUserOnly = handlers.filter((handler) => handler.key.startsWith('api/') && handler.signedIn && !handler.permission).map((handler) => handler.key)
+
+		expect(apiUserOnly.filter((key) => !USER_SCOPED_API[key])).toEqual([])
+		expect(Object.keys(USER_SCOPED_API).filter((key) => !apiUserOnly.includes(key))).toEqual([])
 	})
 })

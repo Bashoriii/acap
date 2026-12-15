@@ -1,9 +1,6 @@
 # What the image build never needs ( and must never see: .env holds secrets ).
 .git
 .github
-.claude
-.agents
-.skills
 node_modules
 .svelte-kit
 build
