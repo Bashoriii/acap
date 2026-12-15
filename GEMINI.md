@@ -1,4 +1,4 @@
-# app-ts-sv
+# acap
 
 SvelteKit 3 + Svelte 5 template for web apps and SaaS: Bun, Tailwind 4, shadcn-svelte, Prisma 7
 on Postgres with row-level security, better-auth, paraglide i18n. `README.md` explains every
@@ -19,7 +19,7 @@ Load these at the start of every task in this project, not only when one seems t
 - **`/svelte-code-writer`**: for every `.svelte`, `.svelte.ts` or `.svelte.js` file. Run its
   autofixer before you finish.
 - **`/impeccable`** ( soft ): use it for any UI work, such as components, themes or styles.
-  It's required for pages: see `src/routes/CLAUDE.md`.
+  It's required for pages: see `src/routes/GEMINI.md`.
 
 ## Rules that override a skill's defaults
 
@@ -78,7 +78,7 @@ bunx vp run verify   # lint, check and test; a step whose inputs haven't changed
 
 ## Skills
 
-Project skills live in `.claude/skills`. Installed from their authors' repos with skilld
+Project skills live in `.claude/skills` and are registered for Antigravity CLI via `.agents/skills.json`. Installed from their authors' repos with skilld
 ( locked in `.skills/skilld-lock.yaml` ): svelte-code-writer, svelte-core-bestpractices,
 shadcn-svelte, best-practices + security ( better-auth ), prisma-cli, prisma-client-api,
 supabase-postgres-best-practices, vitest. Plus `impeccable` ( its own installer ) and
@@ -88,4 +88,4 @@ from the skills CLI ( locked in `skills-lock.json`, refresh with `npx skills upd
 `graphify` is its own installer's Linux copy ( `graphify install --platform claude`, then copy
 `~/.claude/skills/graphify` here ). They're in the repo so cloud sessions have them: a cloud
 session reads nothing from `~/.claude` and installs no plugins. `scripts/cloud-setup.sh` ( a
-SessionStart hook, cloud only ) installs dependencies and builds the graph there.
+Claude Code SessionStart hook, cloud only ) installs dependencies and builds the graph there.

@@ -31,7 +31,7 @@ app and a billing app ) are the lineage, so the defaults come from shipped softw
 
 ## Operating Context
 
-- Developers read README.md ( every module ), DESIGN.md ( visual rules ) and CLAUDE.md ( rules for
+- Developers read README.md ( every module ), DESIGN.md ( visual rules ) and GEMINI.md ( rules for
   agents ), and browse `/hello` in `bun run dev`.
 - End users of apps built on it are workspace admins and members using `/app`: dashboard,
   settings, users, media, notifications. The template's UI must serve them well too, since it is

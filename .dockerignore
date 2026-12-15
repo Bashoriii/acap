@@ -2,6 +2,7 @@
 .git
 .github
 .claude
+.agents
 .skills
 node_modules
 .svelte-kit

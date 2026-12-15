@@ -1,4 +1,4 @@
-# ―― » Every push and pull request: the checks CLAUDE.md lists, in order — svelte-check, lint,
+# ―― » Every push and pull request: the checks GEMINI.md lists, in order — svelte-check, lint,
 #      the server and client tests ( the client ones in Playwright's Chromium ), the build.
 name: CI
 

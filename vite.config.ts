@@ -16,6 +16,7 @@ const notOurs = [
 	'src/lib/paraglide/**',
 	'src/lib/server/db/generated/**',
 	'.claude/**',
+	'.agents/**',
 	'.skills/**',
 	'graphify-out/**',
 ]
@@ -27,7 +28,7 @@ const config: UserConfig = {
 	// Anchored to this checkout: a git worktree under .claude/worktrees/ is source to its own
 	// dev server.
 	server: {
-		watch: { ignored: ['.skills', '.claude', 'uploads'].map((dir) => `${process.cwd().replaceAll('\\', '/')}/${dir}/**`) },
+		watch: { ignored: ['.skills', '.claude', '.agents', 'uploads'].map((dir) => `${process.cwd().replaceAll('\\', '/')}/${dir}/**`) },
 	},
 	optimizeDeps: {
 		// Plain-JS deps declared up front, so the first visit to a page that uses them

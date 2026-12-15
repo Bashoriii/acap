@@ -1,4 +1,4 @@
-# app-ts-sv
+# acap
 
 SvelteKit + Svelte 5 + Tailwind 4 + shadcn-svelte template (Bun, plus Node 24 or 22.18+ for the
 Vite+ toolchain).
@@ -26,11 +26,11 @@ personal details on a public page — mask in the load function, not in the brow
 
 ## Agent skills
 
-`CLAUDE.md` is the agent's brief: the stack, the rules that override a skill's defaults, the
-checks. Skills live in `.claude/skills/` ( vendor skills via [skilld](https://skilld.dev),
-pinned in `.skills/skilld-lock.yaml` ) — design work goes through `/impeccable`. A new project
-runs `/impeccable init` once to write its `PRODUCT.md`. Refresh with `npx skilld update` and
-`npx impeccable update` ( on Windows, stop the dev server first ).
+`GEMINI.md` is the agent's brief: the stack, the rules that override a skill's defaults, the
+checks. Skills live in `.claude/skills/` ( registered for Antigravity CLI via `.agents/skills.json`;
+vendor skills via [skilld](https://skilld.dev), pinned in `.skills/skilld-lock.yaml` ) — design work
+goes through `/impeccable`. A new project runs `/impeccable init` once to write its `PRODUCT.md`.
+Refresh with `npx skilld update` and `npx impeccable update` ( on Windows, stop the dev server first ).
 
 ### Code graph (graphify)
 
