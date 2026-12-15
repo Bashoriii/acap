@@ -268,6 +268,22 @@ const config: UserConfig = {
 	staged: {
 		'*': 'vp check --fix --deny-warnings',
 	},
+	/* ―― » `vp run verify`: lint, check and test in that order, each replayed instead of run when
+	        nothing it read has changed since it last passed ( Vite Task's cache, in
+	        node_modules/.vite/task-cache; `vp cache clean` empties it ). A cached command gets only
+	        common environment variables, so one that changes a result is listed: CLIENT picks the
+	        modules the checks and tests see. Generated files are left out of the inputs ( paraglide's
+	        output and cache, .svelte-kit ): each step writes them again from messages/ and the
+	        routes, which it does track, so they would make every step miss. The build stays out, as
+	        a deploy builds fresh. */
+	run: {
+		tasks: {
+			verify: {
+				command: ['bun run lint', 'bun run check', 'bun run test'],
+				cache: { env: ['CLIENT'], input: [{ auto: true }, '!src/lib/paraglide/**', '!project.inlang/cache/**', '!.svelte-kit/**'] },
+			},
+		},
+	},
 }
 
 export default defineConfig(async ({ mode, command }) => {
