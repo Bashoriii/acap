@@ -42,6 +42,9 @@ jobs:
         uses: docker/metadata-action@v6
         with:
           images: ghcr.io/${{ github.repository }}
+          # :latest comes from the default branch alone. The default, latest=auto, also adds it
+          # for every tag push, so a release tag on an older commit would move :latest back.
+          flavor: latest=false
           tags: |
             type=raw,value=latest,enable={{is_default_branch}}
             type=ref,event=tag
