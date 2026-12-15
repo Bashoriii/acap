@@ -261,6 +261,11 @@ const config: UserConfig = {
 		// tsrs can't read a .svelte file, so it misreads every barrel that exports one.
 		options: { typeAware: true, typeCheck: false },
 	},
+	// Before each commit ( .vite-hooks/pre-commit runs `vp staged` ): `bun run lint`'s checks on
+	// the staged files, fixing what they can.
+	staged: {
+		'*': 'vp check --fix --deny-warnings',
+	},
 }
 
 export default defineConfig(async ({ mode, command }) => {
