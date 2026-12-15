@@ -601,6 +601,13 @@ bun run db:reset       # wipe and set up again
 - **Tests** run on PGlite (Postgres in-process, `src/lib/test/database.ts`): the real
   migrations, no Docker. It serves one connection, and a failed statement closes it: a test
   that expects a refused write gives it a database of its own.
+- **Prisma stays on 7** (`^7.10.1`). npm's `latest` tag for the `prisma` CLI already points
+  at the Prisma 8 release candidate, while `@prisma/client` and `@prisma/adapter-pg` are
+  still on 7. So `bun add prisma` without a version, or `bun update --latest`, puts an 8 CLI
+  beside a 7 client. Prisma 8 also writes each migration as `migration.ts` plus `ops.json`,
+  not the `migration.sql` that `src/lib/test/database.ts` runs in PGlite, and FORCE RLS and
+  the grants become raw SQL steps outside its schema. Upgrade to 8 on purpose, on a branch,
+  once it is stable.
 
 ## Redis
 
