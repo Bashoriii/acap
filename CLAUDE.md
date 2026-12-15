@@ -73,6 +73,7 @@ bun run check        # svelte-check
 bun run lint         # vp check: Oxfmt, then Oxlint; a warning fails ( lint:fix repairs )
 bun run test         # server ( node + PGlite ) and client ( Chromium ) projects
 bun run build
+bunx vp run verify   # lint, check and test; a step whose inputs haven't changed since it passed replays in ~2 s
 ```
 
 ## Skills

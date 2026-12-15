@@ -933,6 +933,13 @@ staged files, fixing what they can ( `staged` in `vite.config.ts` ). `bun instal
 up ( `vp config` in `prepare` ). `VP_GIT_HOOKS=0` skips it for one commit, and `vp hooks disable`
 turns it off in a clone.
 
+`bunx vp run verify` runs lint, `svelte-check` and both test projects in order, through Vite Task's
+cache ( `run.tasks` in `vite.config.ts` ). A step whose inputs haven't changed since it last passed
+is replayed in about 2 s instead of run again, which helps when the same checks run again and
+again, as an agent's do. A cached step sees only common environment variables, plus `CLIENT`, and
+a failed step is never cached. CI runs the scripts themselves, uncached. `vp cache clean` empties
+the cache ( `node_modules/.vite/task-cache` ).
+
 Vite, Vitest and vite-plus are one pinned set ( `overrides` in `package.json` ): upgrade them
 together with `bunx vite-plus@latest migrate --no-interactive --no-hooks --no-editor --no-agent`,
 never one alone. Each move of formatting to Oxfmt is one commit, which `.git-blame-ignore-revs`
