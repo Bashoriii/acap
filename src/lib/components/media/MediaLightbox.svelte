@@ -86,7 +86,9 @@
 
 	// Keep a zoomed image from being dragged out of the stage.
 	function clampPan() {
-		if (!stage || !image) return
+		if (!stage || !image) {
+			return
+		}
 
 		const overflowX = Math.max(0, (image.offsetWidth * scale - stage.clientWidth) / 2)
 		const overflowY = Math.max(0, (image.offsetHeight * scale - stage.clientHeight) / 2)
@@ -97,7 +99,9 @@
 
 	// Zoom keeping the point under ( x, y ) where it is.
 	function zoomAt(next: number, x: number, y: number) {
-		if (!stage || !isImage) return
+		if (!stage || !isImage) {
+			return
+		}
 
 		const rect = stage.getBoundingClientRect()
 		const relX = x - (rect.left + rect.width / 2)
@@ -132,8 +136,11 @@
 	function onDoubleClick(event: MouseEvent) {
 		smooth = true
 
-		if (scale > 1) resetView()
-		else zoomAt(2.5, event.clientX, event.clientY)
+		if (scale > 1) {
+			resetView()
+		} else {
+			zoomAt(2.5, event.clientX, event.clientY)
+		}
 	}
 
 	// ―― » Pointer gestures: pan when zoomed, swipe when not, pinch with two fingers.
@@ -149,7 +156,9 @@
 	let pinchScale = 1
 
 	function onPointerDown(event: PointerEvent) {
-		if (event.button === 2) return
+		if (event.button === 2) {
+			return
+		}
 
 		smooth = false
 		stage?.setPointerCapture(event.pointerId)
@@ -175,14 +184,18 @@
 	}
 
 	function onPointerMove(event: PointerEvent) {
-		if (!pointers.has(event.pointerId)) return
+		if (!pointers.has(event.pointerId)) {
+			return
+		}
 
 		pointers.set(event.pointerId, { x: event.clientX, y: event.clientY })
 
 		if (gesture === 'pinch' && pointers.size >= 2) {
 			const [a, b] = [...pointers.values()]
 
-			if (pinchDistance > 0) zoomAt(pinchScale * (Math.hypot(a.x - b.x, a.y - b.y) / pinchDistance), (a.x + b.x) / 2, (a.y + b.y) / 2)
+			if (pinchDistance > 0) {
+				zoomAt(pinchScale * (Math.hypot(a.x - b.x, a.y - b.y) / pinchDistance), (a.x + b.x) / 2, (a.y + b.y) / 2)
+			}
 		} else if (gesture === 'pan') {
 			tx = startTx + (event.clientX - startX)
 			ty = startTy + (event.clientY - startY)
@@ -201,8 +214,11 @@
 		pointers.delete(event.pointerId)
 
 		if (swiped && pointers.size === 0 && Math.abs(swipeX) > 60 && Math.abs(swipeX) > Math.abs(swipeY)) {
-			if (swipeX < 0) next()
-			else previous()
+			if (swipeX < 0) {
+				next()
+			} else {
+				previous()
+			}
 		}
 
 		if (pointers.size === 0) {
@@ -236,8 +252,11 @@
 
 	async function toggleFullscreen() {
 		try {
-			if (document.fullscreenElement) await document.exitFullscreen()
-			else await dialog?.requestFullscreen()
+			if (document.fullscreenElement) {
+				await document.exitFullscreen()
+			} else {
+				await dialog?.requestFullscreen()
+			}
 		} catch {
 			// The browser may refuse; nothing to do.
 		}
@@ -258,19 +277,25 @@
 	}
 
 	async function remove() {
-		if (!current || !ondelete || deleting) return
+		if (!current || !ondelete || deleting) {
+			return
+		}
 
 		deleting = true
 
 		try {
-			if (await ondelete(current)) confirming = false
+			if (await ondelete(current)) {
+				confirming = false
+			}
 		} finally {
 			deleting = false
 		}
 	}
 
 	async function togglePublic() {
-		if (!current || !onpublic || publishing) return
+		if (!current || !onpublic || publishing) {
+			return
+		}
 
 		publishing = true
 
@@ -283,7 +308,9 @@
 
 	// The absolute address, for an email or another site. Said in place, on the button.
 	async function copyLink() {
-		if (!current) return
+		if (!current) {
+			return
+		}
 
 		try {
 			await navigator.clipboard.writeText(new URL(current.url, location.origin).href)
@@ -296,7 +323,9 @@
 
 	// The open dialog follows `open`; closing it ( Escape, the X ) writes it back.
 	$effect(() => {
-		if (!dialog) return
+		if (!dialog) {
+			return
+		}
 
 		if (open && !dialog.open) {
 			dialog.showModal()
@@ -310,8 +339,11 @@
 
 	// After a delete the caller shrinks `items`: stay in range, close when none are left.
 	$effect(() => {
-		if (open && items.length === 0) open = false
-		else if (index > items.length - 1) index = Math.max(0, items.length - 1)
+		if (open && items.length === 0) {
+			open = false
+		} else if (index > items.length - 1) {
+			index = Math.max(0, items.length - 1)
+		}
 	})
 
 	// A new item ( moved to, or the one after a delete ): fit view, and the spinner until it
@@ -329,7 +361,9 @@
 	$effect(() => {
 		const element = stage
 
-		if (!element) return
+		if (!element) {
+			return
+		}
 
 		const onFullscreen = () => (fullscreen = !!document.fullscreenElement)
 

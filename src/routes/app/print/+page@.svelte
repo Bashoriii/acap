@@ -21,7 +21,9 @@
 			html.classList.remove('dark')
 		}
 		const after = () => {
-			if (dark) html.classList.add('dark')
+			if (dark) {
+				html.classList.add('dark')
+			}
 		}
 
 		addEventListener('beforeprint', before)

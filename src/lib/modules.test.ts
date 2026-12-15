@@ -11,7 +11,9 @@ const THEMES = ['aurora', 'plain']
 
 describe('the registry', () => {
 	it('requires only modules it has', () => {
-		for (const id of MODULE_IDS) expect(MODULE_IDS).toEqual(expect.arrayContaining([...(moduleDefinition(id).requires ?? [])]))
+		for (const id of MODULE_IDS) {
+			expect(MODULE_IDS).toEqual(expect.arrayContaining([...(moduleDefinition(id).requires ?? [])]))
+		}
 	})
 
 	it('lists every route once', () => {

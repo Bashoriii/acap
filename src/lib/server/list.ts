@@ -61,7 +61,9 @@ export function listArgs(query: PageQuery, spec: ListSpec) {
 	for (const [id, values] of Object.entries(query.filters)) {
 		const facet = spec.facets?.[id]
 
-		if (facet && values.length) and.push(facet(values))
+		if (facet && values.length) {
+			and.push(facet(values))
+		}
 	}
 
 	if (spec.date && (query.startDate || query.endDate)) {

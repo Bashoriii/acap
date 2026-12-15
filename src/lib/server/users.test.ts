@@ -10,7 +10,9 @@ vi.mock('nodemailer', () => ({
 	default: {
 		createTransport: () => ({
 			sendMail: async () => {
-				if (smtp.fail) throw smtp.fail
+				if (smtp.fail) {
+					throw smtp.fail
+				}
 			},
 		}),
 	},

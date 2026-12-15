@@ -19,7 +19,9 @@ export async function readJson<S extends Schema>(request: Request, schema: S): P
 	const body = await request.json().catch(() => undefined)
 	const result = await v.safeParseAsync(schema, body)
 
-	if (!result.success) error(400, m.validation_failed(), { errors: fieldErrors(result.issues) })
+	if (!result.success) {
+		error(400, m.validation_failed(), { errors: fieldErrors(result.issues) })
+	}
 
 	return result.output
 }
@@ -36,7 +38,9 @@ export async function validateForm<S extends Schema, R = { form: SuperValidated<
 ) {
 	const form = (await superValidate(source, adapterFor(schema))) as unknown as SuperValidated<Infer<S>>
 
-	if (!form.valid) return fail(400, { form })
+	if (!form.valid) {
+		return fail(400, { form })
+	}
 
 	return onValid ? await onValid(form) : ({ form } as R)
 }

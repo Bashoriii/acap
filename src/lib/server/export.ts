@@ -72,8 +72,9 @@ export async function exportResponse<T>(
 ): Promise<Response> {
 	const headers = columns.map((column) => column.header)
 
-	if (format === 'json')
+	if (format === 'json') {
 		return Response.json({ title, headers, rows: rows.map((row) => columns.map((column) => shown(column.value(row)))), filters } satisfies PrintTable)
+	}
 
 	const disposition = (extension: string) => `attachment; filename="${encodeURIComponent(fileName(title))}.${extension}"`
 
@@ -112,15 +113,21 @@ export function describeQuery(
 ): string[] {
 	const lines: string[] = []
 
-	if (query.search && labels.search) lines.push(`${labels.search}: ${query.search}`)
+	if (query.search && labels.search) {
+		lines.push(`${labels.search}: ${query.search}`)
+	}
 
 	for (const [column, values] of Object.entries(query.filters)) {
 		const facet = labels.facets?.[column]
 
-		if (facet && values.length) lines.push(`${facet.title}: ${values.map((value) => facet.options?.[value] ?? value).join(', ')}`)
+		if (facet && values.length) {
+			lines.push(`${facet.title}: ${values.map((value) => facet.options?.[value] ?? value).join(', ')}`)
+		}
 	}
 
-	if (labels.date && (query.startDate || query.endDate)) lines.push(`${labels.date}: ${query.startDate ?? '…'} – ${query.endDate ?? '…'}`)
+	if (labels.date && (query.startDate || query.endDate)) {
+		lines.push(`${labels.date}: ${query.startDate ?? '…'} – ${query.endDate ?? '…'}`)
+	}
 
 	return lines
 }

@@ -54,8 +54,9 @@ describe('notifications', () => {
 			['alan', a, 'member,admin'],
 			['mia', a, 'member'],
 			['bea', b, 'admin'],
-		] as const)
+		] as const) {
 			users[name] = (await t.prisma.user.create({ data: { tenantId: tenant.id, name, email: `${name}@example.test`, role } })).id
+		}
 
 		await t.asApp()
 		service = await import('./index')

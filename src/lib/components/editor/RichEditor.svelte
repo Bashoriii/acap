@@ -133,7 +133,9 @@
 		const instance = editor && get(editor)
 		const next = value ?? EMPTY_RICH_TEXT
 
-		if (instance && JSON.stringify(next) !== JSON.stringify(instance.getJSON())) instance.commands.setContent(next, { emitUpdate: false })
+		if (instance && JSON.stringify(next) !== JSON.stringify(instance.getJSON())) {
+			instance.commands.setContent(next, { emitUpdate: false })
+		}
 	})
 
 	const run = (command: (chain: ReturnType<Editor['chain']>) => ReturnType<Editor['chain']>) => () => editor && command(get(editor).chain().focus()).run()

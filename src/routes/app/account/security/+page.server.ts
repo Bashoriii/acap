@@ -30,7 +30,9 @@ export const actions: Actions = {
 			try {
 				await auth().api.changePassword({ body: { currentPassword, newPassword, revokeOtherSessions }, headers: event.request.headers })
 			} catch (caught) {
-				if (isAuthError(caught, 'INVALID_PASSWORD')) return setError(form, 'currentPassword', m.auth_wrong_password())
+				if (isAuthError(caught, 'INVALID_PASSWORD')) {
+					return setError(form, 'currentPassword', m.auth_wrong_password())
+				}
 
 				return message(form, authErrorMessage(caught), { status: 400 })
 			}

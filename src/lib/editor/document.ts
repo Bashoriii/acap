@@ -20,9 +20,13 @@ const unsafe = (node: ProseMirrorNode): boolean => {
 	let found = false
 
 	node.descendants((child) => {
-		if (child.type.name === 'image' && !safeImageSrc(child.attrs.src)) found = true
-		else if (child.type.name === 'variable' && !VARIABLE_NAME.test(child.attrs.name)) found = true
-		else if (child.marks.some((mark) => mark.type.name === 'link' && !safeHref(mark.attrs.href))) found = true
+		if (child.type.name === 'image' && !safeImageSrc(child.attrs.src)) {
+			found = true
+		} else if (child.type.name === 'variable' && !VARIABLE_NAME.test(child.attrs.name)) {
+			found = true
+		} else if (child.marks.some((mark) => mark.type.name === 'link' && !safeHref(mark.attrs.href))) {
+			found = true
+		}
 
 		return !found
 	})
@@ -35,7 +39,9 @@ export function parseRichText(value: unknown): RichText | null {
 	try {
 		const json = typeof value === 'string' ? JSON.parse(value) : value
 
-		if (JSON.stringify(json).length > MAX_LENGTH) return null
+		if (JSON.stringify(json).length > MAX_LENGTH) {
+			return null
+		}
 
 		const node = (schema ??= getSchema(richTextExtensions)).nodeFromJSON(json)
 
@@ -59,15 +65,18 @@ export const EMPTY_RICH_TEXT: RichText = { type: 'doc', content: [{ type: 'parag
 // The media library's files a document shows: /media/<id> or /media/<id>/thumb — for the
 // savers that make them public ( site pages, emails ). A uuid's shape, so a query can't choke.
 export function mediaIdsIn(node: unknown, found = new Set<string>()): string[] {
-	if (Array.isArray(node)) node.forEach((child) => mediaIdsIn(child, found))
-	else if (node && typeof node === 'object') {
+	if (Array.isArray(node)) {
+		node.forEach((child) => mediaIdsIn(child, found))
+	} else if (node && typeof node === 'object') {
 		const { type, attrs, content } = node as { type?: string; attrs?: { src?: unknown }; content?: unknown }
 		const id =
 			type === 'image' &&
 			typeof attrs?.src === 'string' &&
 			/^\/media\/([0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12})(?:\/|$)/.exec(attrs.src)?.[1]
 
-		if (id) found.add(id)
+		if (id) {
+			found.add(id)
+		}
 
 		mediaIdsIn(content, found)
 	}

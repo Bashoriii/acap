@@ -10,7 +10,9 @@ export const POST: RequestHandler = async (event) => {
 	const { user } = await requireApiUser(event)
 	const file = (await event.request.formData().catch(() => undefined))?.get('file')
 
-	if (!(file instanceof File) || file.size === 0) error(400, m.media_no_file())
+	if (!(file instanceof File) || file.size === 0) {
+		error(400, m.media_no_file())
+	}
 
 	const url = await setAvatar(user.id, file)
 
@@ -23,7 +25,9 @@ export const POST: RequestHandler = async (event) => {
 export const DELETE: RequestHandler = async (event) => {
 	const { user } = await requireApiUser(event)
 
-	if (await removeAvatar(user.id)) await audit(event, { action: 'account.avatar-remove' })
+	if (await removeAvatar(user.id)) {
+		await audit(event, { action: 'account.avatar-remove' })
+	}
 
 	return new Response(null, { status: 204 })
 }

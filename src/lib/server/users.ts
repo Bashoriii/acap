@@ -74,7 +74,9 @@ type Auth = ReturnType<typeof createAuth>
         ponytail: assumes only admins manage users; if another role gets user permissions,
         also refuse to demote / ban / delete the last admin. */
 function notYourself(actorId: string, userId: string): void {
-	if (actorId === userId) error(400, m.users_not_yourself())
+	if (actorId === userId) {
+		error(400, m.users_not_yourself())
+	}
 }
 
 export async function changeUser(auth: Auth, headers: Headers, actorId: string, userId: string, change: UserChange): Promise<void> {
@@ -82,13 +84,20 @@ export async function changeUser(auth: Auth, headers: Headers, actorId: string, 
 
 	if (change.action === 'remove-avatar') {
 		// Uploaded avatars are the media module's.
-		if (!MODULES.media) error(404, 'Not found')
+		if (!MODULES.media) {
+			error(404, 'Not found')
+		}
 
 		await removeAvatar(userId)
-	} else if (change.action === 'set-role') await auth.api.setRole({ body: { userId, role: change.role }, headers })
-	else if (change.action === 'ban') await auth.api.banUser({ body: { userId, banReason: change.reason || undefined }, headers })
-	else if (change.action === 'unban') await auth.api.unbanUser({ body: { userId }, headers })
-	else await auth.api.revokeUserSessions({ body: { userId }, headers })
+	} else if (change.action === 'set-role') {
+		await auth.api.setRole({ body: { userId, role: change.role }, headers })
+	} else if (change.action === 'ban') {
+		await auth.api.banUser({ body: { userId, banReason: change.reason || undefined }, headers })
+	} else if (change.action === 'unban') {
+		await auth.api.unbanUser({ body: { userId }, headers })
+	} else {
+		await auth.api.revokeUserSessions({ body: { userId }, headers })
+	}
 }
 
 export async function deleteUser(auth: Auth, headers: Headers, actorId: string, userId: string): Promise<void> {
@@ -108,7 +117,9 @@ export async function createUser(auth: Auth, headers: Headers, input: NewUser, i
 	const { user } = await auth.api.createUser({ body: { ...rest, ...(password ? { password, data: { emailVerified: true } } : {}) }, headers })
 
 	// Without the mail module the endpoint never gets here without a password.
-	if (password || !MODULES.mail) return
+	if (password || !MODULES.mail) {
+		return
+	}
 
 	try {
 		const token = randomBytes(24).toString('base64url')

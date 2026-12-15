@@ -81,7 +81,9 @@
 
 			url.searchParams.set('delay', slow ? '1500' : '400')
 
-			if (failing) url.searchParams.set('fail', '1')
+			if (failing) {
+				url.searchParams.set('fail', '1')
+			}
 
 			return fetch(url, init)
 		},

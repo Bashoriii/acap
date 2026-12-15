@@ -49,14 +49,18 @@
 
 		event.currentTarget.value = ''
 
-		if (!file) return
+		if (!file) {
+			return
+		}
 
 		uploading = true
 		const [row] = await uploadMedia([file], endpoint)
 
 		uploading = false
 
-		if (row) set(row)
+		if (row) {
+			set(row)
+		}
 	}
 </script>
 

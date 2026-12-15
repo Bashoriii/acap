@@ -53,8 +53,11 @@ const at =
 	(first, message) => {
 		const logger = current.getStore() ?? baseLog
 
-		if (typeof first === 'string') logger[level](first)
-		else logger[level](first, message)
+		if (typeof first === 'string') {
+			logger[level](first)
+		} else {
+			logger[level](first, message)
+		}
 	}
 
 export const log = {

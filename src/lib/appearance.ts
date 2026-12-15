@@ -62,7 +62,9 @@ export const isRadius = (value: unknown): value is RadiusId => RADIUS_IDS.includ
 // geometry has no `large`. Resolution applies it; the STORED choice is kept, so switching
 // back to another style brings the chosen radius back.
 export function coupledRadius(style: StyleId, radius: RadiusId): RadiusId {
-	if (style === 'lyra' || style === 'sera') return 'none'
+	if (style === 'lyra' || style === 'sera') {
+		return 'none'
+	}
 
 	return style === 'rhea' && radius === 'large' ? 'default' : radius
 }
@@ -100,7 +102,9 @@ export function paintAppearance(resolved: Appearance): void {
 	const wanted = appearanceClasses(resolved).split(' ')
 	const current = [...html.classList].filter((name) => /^(palette|style|radius)-/.test(name))
 
-	if (current.length === wanted.length && wanted.every((name) => current.includes(name))) return
+	if (current.length === wanted.length && wanted.every((name) => current.includes(name))) {
+		return
+	}
 
 	html.classList.remove(...current)
 	html.classList.add(...wanted)

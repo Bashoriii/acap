@@ -22,7 +22,9 @@ import {
 import type { Actions, PageServerLoad } from './$types'
 
 function templateKey(key: string): MailTemplateKey {
-	if (!isMailTemplateKey(key) || !MAIL_TEMPLATES[key].editable) error(404, 'Not found')
+	if (!isMailTemplateKey(key) || !MAIL_TEMPLATES[key].editable) {
+		error(404, 'Not found')
+	}
 
 	return key
 }
@@ -56,7 +58,9 @@ export const actions: Actions = {
 		return validateForm(event, mailTemplateSchema, async (form) => {
 			// The body is a document, an object to superforms' path types; its errors are a
 			// list all the same, where the page reads them.
-			if (!(await saveMailTemplate(key, form.data))) return setError(form, 'body' as never, m.mail_body_image_invalid())
+			if (!(await saveMailTemplate(key, form.data))) {
+				return setError(form, 'body' as never, m.mail_body_image_invalid())
+			}
 
 			await audit(event, { action: 'mail.template', target: { id: key, label: MAIL_TEMPLATES[key].label() } })
 

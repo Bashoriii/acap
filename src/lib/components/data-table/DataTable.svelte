@@ -164,7 +164,9 @@
 		let endDate: string | undefined
 
 		for (const filter of columnFilters) {
-			if (!Array.isArray(filter.value) || filter.value.length === 0) continue
+			if (!Array.isArray(filter.value) || filter.value.length === 0) {
+				continue
+			}
 
 			// The date filter is a [ from, to ] pair on a column; it travels as its own params.
 			if (dateRange && filter.id === dateRange.columnId) {
@@ -191,18 +193,25 @@
 	}
 
 	function emitQuery(immediate: boolean): void {
-		if (!report && !syncUrl) return
+		if (!report && !syncUrl) {
+			return
+		}
 
 		const query = currentQuery(immediate)
 
 		if (syncUrl) {
 			writeUrlSoon.cancel()
 
-			if (immediate) writeUrl(query)
-			else writeUrlSoon(query)
+			if (immediate) {
+				writeUrl(query)
+			} else {
+				writeUrlSoon(query)
+			}
 		}
 
-		if (!report) return
+		if (!report) {
+			return
+		}
 
 		// New query, new rows: a selection made on the old page would act on rows not shown.
 		rowSelection = {}
@@ -211,7 +220,9 @@
 
 	// Narrowing returns to page 1 — page 4 of a one-page result would read as "no results".
 	function firstPage(): void {
-		if (pagination.pageIndex !== 0) pagination = { ...pagination, pageIndex: 0 }
+		if (pagination.pageIndex !== 0) {
+			pagination = { ...pagination, pageIndex: 0 }
+		}
 	}
 
 	const table = createTable({
@@ -255,7 +266,9 @@
 		globalFilterFn: (row, columnId, filter: { value: string; column: string }) => {
 			const query = filter.value.trim().toLowerCase()
 
-			if (!query) return true
+			if (!query) {
+				return true
+			}
 
 			const inScope = filter.column === 'all' ? (search?.columns?.some((option) => option.value === columnId) ?? true) : columnId === filter.column
 
@@ -332,13 +345,19 @@
 	function writeUrl(query: TableQuery): void {
 		const params = new URLSearchParams(location.search)
 
-		for (const key of [...URL_KEYS, ...facetIds]) params.delete(key)
+		for (const key of [...URL_KEYS, ...facetIds]) {
+			params.delete(key)
+		}
 
-		for (const [key, value] of toUrlParams(query, { pageSize })) params.append(key, value)
+		for (const [key, value] of toUrlParams(query, { pageSize })) {
+			params.append(key, value)
+		}
 
 		written = String(params) ? `?${params}` : ''
 
-		if (written !== location.search) void goto(`${location.pathname}${written}${location.hash}`, { shallow: true, replace: true, state: page.state })
+		if (written !== location.search) {
+			void goto(`${location.pathname}${written}${location.hash}`, { shallow: true, replace: true, state: page.state })
+		}
 	}
 
 	// Typing rewrites the address once per pause, like the source's request.
@@ -358,7 +377,9 @@
 	// mounted: take the new address. The table's own writes come through here too, as shallow
 	// navigations, and are told apart by `written`.
 	afterNavigate(({ type, to }) => {
-		if (!syncUrl || type === 'enter' || !to || to.url.search === written) return
+		if (!syncUrl || type === 'enter' || !to || to.url.search === written) {
+			return
+		}
 
 		written = to.url.search
 		adopt(fromUrlParams(to.url.searchParams, { pageSize }))
@@ -395,12 +416,16 @@
 	$effect(() => {
 		const key = storageKey
 
-		if (!browser || key === null || visibilityLoaded) return
+		if (!browser || key === null || visibilityLoaded) {
+			return
+		}
 
 		try {
 			const saved = localStorage.getItem(key)
 
-			if (saved) columnVisibility = JSON.parse(saved) as ColumnVisibilityState
+			if (saved) {
+				columnVisibility = JSON.parse(saved) as ColumnVisibilityState
+			}
 		} catch {
 			// Corrupt or blocked storage: keep the configured default.
 		}
@@ -429,7 +454,9 @@
 		const current = segment
 
 		untrack(() => {
-			if (lastSegment !== null && lastSegment !== current) table.setPageIndex(0)
+			if (lastSegment !== null && lastSegment !== current) {
+				table.setPageIndex(0)
+			}
 
 			lastSegment = current
 		})
@@ -443,10 +470,13 @@
 	$effect(() => {
 		const last = pageCount - 1
 
-		if (!serverMode)
+		if (!serverMode) {
 			untrack(() => {
-				if (pagination.pageIndex > last) pagination = { ...pagination, pageIndex: last }
+				if (pagination.pageIndex > last) {
+					pagination = { ...pagination, pageIndex: last }
+				}
 			})
+		}
 	})
 
 	const isFiltered = $derived(columnFilters.length > 0 || searchValue.length > 0)

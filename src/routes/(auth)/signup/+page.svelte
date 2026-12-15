@@ -21,7 +21,9 @@
 		validators: valibot(signupSchema),
 		// The captcha's answer rides along when it's shown; it counts once, so ask anew after.
 		onSubmit: async ({ formData }) => {
-			if (widget) formData.set('captcha', (await widget.getToken()) ?? '')
+			if (widget) {
+				formData.set('captcha', (await widget.getToken()) ?? '')
+			}
 		},
 		onResult: () => widget?.reset(),
 	})

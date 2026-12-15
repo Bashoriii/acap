@@ -46,7 +46,9 @@ export class NotificationStore {
 		let flipped = 0
 
 		this.items = this.items.map((item) => {
-			if (item.readAt || (!all && !ids.includes(item.id))) return item
+			if (item.readAt || (!all && !ids.includes(item.id))) {
+				return item
+			}
 
 			flipped++
 

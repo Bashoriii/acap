@@ -22,7 +22,9 @@ export const GET: RequestHandler = async (event) => {
 	const query = parsePageQuery(event.url.searchParams)
 	const format = exportFormat(event.url)
 
-	if (!format) return Response.json(await listSignIns(query))
+	if (!format) {
+		return Response.json(await listSignIns(query))
+	}
 
 	const filters = describeQuery(query, {
 		search: m.print_search(),

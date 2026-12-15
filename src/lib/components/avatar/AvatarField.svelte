@@ -36,14 +36,18 @@
 	function choose(event: Event) {
 		const file = (event.currentTarget as HTMLInputElement).files?.[0]
 
-		if (file) chosen = URL.createObjectURL(file)
+		if (file) {
+			chosen = URL.createObjectURL(file)
+		}
 
 		// The same file again must still fire a change.
 		input!.value = ''
 	}
 
 	function close() {
-		if (chosen) URL.revokeObjectURL(chosen)
+		if (chosen) {
+			URL.revokeObjectURL(chosen)
+		}
 
 		chosen = null
 	}

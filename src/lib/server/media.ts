@@ -36,12 +36,24 @@ const ascii = (text: string) => text.split('').map((char) => char.charCodeAt(0))
 
 // The few formats accepted, by their first bytes.
 export function sniff(bytes: Uint8Array): Sniffed | null {
-	if (startsWith(bytes, [0x89, 0x50, 0x4e, 0x47, 0x0d, 0x0a, 0x1a, 0x0a])) return { kind: 'image', mime: 'image/png' }
-	if (startsWith(bytes, [0xff, 0xd8, 0xff])) return { kind: 'image', mime: 'image/jpeg' }
-	if (startsWith(bytes, ascii('GIF87a')) || startsWith(bytes, ascii('GIF89a'))) return { kind: 'image', mime: 'image/gif' }
-	if (startsWith(bytes, ascii('RIFF')) && startsWith(bytes, ascii('WEBP'), 8)) return { kind: 'image', mime: 'image/webp' }
-	if (startsWith(bytes, ascii('ftypavif'), 4) || startsWith(bytes, ascii('ftypavis'), 4)) return { kind: 'image', mime: 'image/avif' }
-	if (startsWith(bytes, ascii('%PDF-'))) return { kind: 'document', mime: 'application/pdf' }
+	if (startsWith(bytes, [0x89, 0x50, 0x4e, 0x47, 0x0d, 0x0a, 0x1a, 0x0a])) {
+		return { kind: 'image', mime: 'image/png' }
+	}
+	if (startsWith(bytes, [0xff, 0xd8, 0xff])) {
+		return { kind: 'image', mime: 'image/jpeg' }
+	}
+	if (startsWith(bytes, ascii('GIF87a')) || startsWith(bytes, ascii('GIF89a'))) {
+		return { kind: 'image', mime: 'image/gif' }
+	}
+	if (startsWith(bytes, ascii('RIFF')) && startsWith(bytes, ascii('WEBP'), 8)) {
+		return { kind: 'image', mime: 'image/webp' }
+	}
+	if (startsWith(bytes, ascii('ftypavif'), 4) || startsWith(bytes, ascii('ftypavis'), 4)) {
+		return { kind: 'image', mime: 'image/avif' }
+	}
+	if (startsWith(bytes, ascii('%PDF-'))) {
+		return { kind: 'document', mime: 'application/pdf' }
+	}
 
 	return null
 }
@@ -71,7 +83,9 @@ export function inTurn(max: number) {
 	const waiting: (() => void)[] = []
 
 	return async <T>(work: () => Promise<T>): Promise<T> => {
-		while (running >= max) await new Promise<void>((resolve) => waiting.push(resolve))
+		while (running >= max) {
+			await new Promise<void>((resolve) => waiting.push(resolve))
+		}
 
 		running++
 
@@ -97,7 +111,9 @@ export const downloadName = (name: string, mime: string): string => `${name.repl
 
 // Where a file lives. `id` is a database uuid, checked again here so nothing else can.
 export function mediaPath(tenantId: string, id: string, createdAt: Date, mime: string, variant?: MediaVariant): string {
-	if (!/^[0-9a-f-]{36}$/.test(id) || !/^[0-9a-f-]{36}$/.test(tenantId)) throw new Error('mediaPath: not a uuid')
+	if (!/^[0-9a-f-]{36}$/.test(id) || !/^[0-9a-f-]{36}$/.test(tenantId)) {
+		throw new Error('mediaPath: not a uuid')
+	}
 
 	const month = createdAt.toISOString().slice(0, 7).replace('-', path.sep)
 
@@ -156,9 +172,13 @@ export async function saveMedia(file: File, uploaderId: string): Promise<MediaRo
 	const bytes = new Uint8Array(await file.arrayBuffer())
 	const sniffed = sniff(bytes)
 
-	if (!sniffed) error(415, m.media_unsupported({ name: file.name }))
+	if (!sniffed) {
+		error(415, m.media_unsupported({ name: file.name }))
+	}
 
-	if (bytes.byteLength > MAX_BYTES[sniffed.kind]) error(413, m.media_too_large({ name: file.name }))
+	if (bytes.byteLength > MAX_BYTES[sniffed.kind]) {
+		error(413, m.media_too_large({ name: file.name }))
+	}
 
 	const image = sniffed.kind === 'image' ? await processImage(bytes).catch(() => error(415, m.media_unreadable({ name: file.name }))) : undefined
 	const stored = image?.full ?? bytes
@@ -178,11 +198,12 @@ export async function saveMedia(file: File, uploaderId: string): Promise<MediaRo
 		await mkdir(path.dirname(full), { recursive: true })
 		await writeFile(full, stored)
 
-		if (image)
+		if (image) {
 			await Promise.all([
 				writeFile(mediaPath(tenantId, row.id, row.createdAt, mime, 'medium'), image.medium),
 				writeFile(mediaPath(tenantId, row.id, row.createdAt, mime, 'thumb'), image.thumb),
 			])
+		}
 
 		return row
 	})
@@ -210,7 +231,9 @@ export async function listMedia(query: PageQuery): Promise<Paged<MediaRow>> {
 export async function readMedia(id: string, variant?: MediaVariant) {
 	const media = await db.media.findUnique({ where: { id }, select: { tenantId: true, kind: true, name: true, mime: true, public: true, createdAt: true } })
 
-	if (!media || (variant && media.kind !== 'image')) return null
+	if (!media || (variant && media.kind !== 'image')) {
+		return null
+	}
 
 	const sizeOf = (file: string) =>
 		stat(file).then(
@@ -227,14 +250,18 @@ export async function readMedia(id: string, variant?: MediaVariant) {
 		size = await sizeOf(file)
 	}
 
-	if (size === null) return null
+	if (size === null) {
+		return null
+	}
 
 	return { ...media, size, body: () => Readable.toWeb(createReadStream(file)) as ReadableStream }
 }
 
 // Public or private again. Null when this tenant has no such media.
 export async function setMediaPublic(id: string, value: boolean): Promise<MediaRow | null> {
-	if (!(await db.media.findUnique({ where: { id }, select: { id: true } }))) return null
+	if (!(await db.media.findUnique({ where: { id }, select: { id: true } }))) {
+		return null
+	}
 
 	return toRow(await db.media.update({ where: { id }, data: { public: value }, select: SELECT }))
 }
@@ -245,7 +272,9 @@ export async function setMediaPublic(id: string, value: boolean): Promise<MediaR
 export async function deleteMedia(id: string): Promise<string | null> {
 	const media = await db.media.findUnique({ where: { id }, select: { tenantId: true, kind: true, name: true, mime: true, createdAt: true } })
 
-	if (!media) return null
+	if (!media) {
+		return null
+	}
 
 	await db.media.delete({ where: { id } })
 

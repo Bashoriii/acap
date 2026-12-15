@@ -18,13 +18,17 @@ import type { Actions, PageServerLoad } from './$types'
 // Off unless AUTH_SIGNUP=true. With the mail module a new account verifies its email, so the
 // workspace's mail must be set up too. Otherwise this page doesn't exist.
 async function ensureOpen(): Promise<void> {
-	if (!signUpEnabled() || (MODULES.mail && !(await mailReady()))) error(404, 'Not found')
+	if (!signUpEnabled() || (MODULES.mail && !(await mailReady()))) {
+		error(404, 'Not found')
+	}
 }
 
 export const load: PageServerLoad = async (event) => {
 	await ensureOpen()
 
-	if (await event.locals.session()) redirect(303, '/app')
+	if (await event.locals.session()) {
+		redirect(303, '/app')
+	}
 
 	// ?sent: signed up, now check your inbox.
 	return {
@@ -38,7 +42,9 @@ export const load: PageServerLoad = async (event) => {
 
 // The terms and privacy policy, once the workspace has written them, under the button.
 async function legalPages(): Promise<{ href: string; label: string }[]> {
-	if (!MODULES.site || !MODULES.editor) return []
+	if (!MODULES.site || !MODULES.editor) {
+		return []
+	}
 
 	const pages = (await publishedSitePages().catch(() => null)) ?? []
 
@@ -62,8 +68,9 @@ export const actions: Actions = {
 				form.data.password = ''
 				form.data.captcha = ''
 
-				if (isAuthError(caught, 'USER_ALREADY_EXISTS') || isAuthError(caught, 'USER_ALREADY_EXISTS_USE_ANOTHER_EMAIL'))
+				if (isAuthError(caught, 'USER_ALREADY_EXISTS') || isAuthError(caught, 'USER_ALREADY_EXISTS_USE_ANOTHER_EMAIL')) {
 					return setError(form, 'email', m.auth_email_taken())
+				}
 
 				return message(form, authErrorMessage(caught), { status: 400 })
 			}

@@ -42,7 +42,9 @@ function emailPerTenant<C extends object>(client: C): C {
 		get: (target, key, receiver) => {
 			const value = Reflect.get(target, key, receiver)
 
-			if (key !== 'user') return value
+			if (key !== 'user') {
+				return value
+			}
 
 			const users = value as { update: (args: UserUpdate) => Promise<unknown> }
 
@@ -78,7 +80,9 @@ export const signUpEnabled = () => process.env.AUTH_SIGNUP === 'true'
 function secret(): string {
 	const value = process.env.BETTER_AUTH_SECRET ?? ''
 
-	if (value.length < 32) throw new Error('BETTER_AUTH_SECRET must be at least 32 characters ( bunx @better-auth/cli secret, or openssl rand -base64 32 ).')
+	if (value.length < 32) {
+		throw new Error('BETTER_AUTH_SECRET must be at least 32 characters ( bunx @better-auth/cli secret, or openssl rand -base64 32 ).')
+	}
 
 	return value
 }
@@ -104,7 +108,9 @@ async function sendResetEmail(user: { id: string; email: string; name: string },
 		where: { value: user.id, identifier: { startsWith: 'reset-password:' }, createdAt: { gt: new Date(Date.now() - 60_000) } },
 	})
 
-	if (recent <= 1) await sendMail({ to: user, template: 'password.reset', values: { link: appUrl(`/reset-password?token=${token}`) } })
+	if (recent <= 1) {
+		await sendMail({ to: user, template: 'password.reset', values: { link: appUrl(`/reset-password?token=${token}`) } })
+	}
 }
 
 // `cookies: false` for code that runs outside a SvelteKit request ( tests, scripts ).
@@ -136,7 +142,9 @@ export function createAuth({ cookies = true }: { cookies?: boolean } = {}) {
 				: undefined,
 			// Opening the link proves the address as well as an email verification would.
 			onPasswordReset: async ({ user }) => {
-				if (!user.emailVerified) await db.user.update({ where: { id: user.id }, data: { emailVerified: true } })
+				if (!user.emailVerified) {
+					await db.user.update({ where: { id: user.id }, data: { emailVerified: true } })
+				}
 			},
 		},
 		// Google / Apple when their credentials are set ( src/lib/server/social.ts ). They may
@@ -150,7 +158,9 @@ export function createAuth({ cookies = true }: { cookies?: boolean } = {}) {
 				create: {
 					// A new person through a provider: the admins hear, as with sign-up.
 					after: async (user, context) => {
-						if (!context?.path?.startsWith('/callback/')) return
+						if (!context?.path?.startsWith('/callback/')) {
+							return
+						}
 
 						await notify({ type: 'user.joined', params: { name: user.name, email: user.email }, to: { roles: ['admin'] } })
 						await auditCallback({
@@ -167,7 +177,9 @@ export function createAuth({ cookies = true }: { cookies?: boolean } = {}) {
 					after: async (session, context) => {
 						const provider = context?.path?.startsWith('/callback/') ? (context.params as { id?: string } | undefined)?.id : undefined
 
-						if (provider !== 'google' && provider !== 'apple') return
+						if (provider !== 'google' && provider !== 'apple') {
+							return
+						}
 
 						const user = await db.user.findUnique({ where: { id: session.userId }, select: { email: true } })
 
@@ -186,16 +198,19 @@ export function createAuth({ cookies = true }: { cookies?: boolean } = {}) {
 				create: {
 					// A provider connected, on sign-in or from the profile page.
 					after: async (account, context) => {
-						if (account.providerId === 'credential' || !context?.path?.startsWith('/callback/')) return
+						if (account.providerId === 'credential' || !context?.path?.startsWith('/callback/')) {
+							return
+						}
 
 						const user = await db.user.findUnique({ where: { id: account.userId }, select: { id: true, name: true } })
 
-						if (user)
+						if (user) {
 							await auditCallback({
 								action: 'account.link',
 								actor: user,
 								target: { label: SOCIAL_LABELS[account.providerId as SocialProvider] ?? account.providerId },
 							})
+						}
 					},
 				},
 			},

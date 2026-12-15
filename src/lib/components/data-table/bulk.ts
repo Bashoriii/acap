@@ -43,13 +43,17 @@ export type RunBulkCopy = {
 // Run a per-row mutation over the selection, settle ALL rows, report one toast. Never
 // rejects — failures are in the toast. A synchronous throw counts as that row's failure.
 export async function runBulk<T>(rows: T[], perItem: (item: T) => unknown, copy: RunBulkCopy): Promise<void> {
-	if (rows.length === 0) return
+	if (rows.length === 0) {
+		return
+	}
 
 	const task = (async () => {
 		const results = await Promise.allSettled(rows.map((item) => Promise.resolve().then(() => perItem(item))))
 		const ok = results.filter((result) => result.status === 'fulfilled').length
 
-		if (ok === 0) throw new Error(copy.error)
+		if (ok === 0) {
+			throw new Error(copy.error)
+		}
 
 		return { ok, fail: results.length - ok }
 	})()

@@ -11,7 +11,9 @@ type Article = { id: string; title: string; summary: string; markdown: string }
 function read(id: string, locale: string): Article | null {
 	const raw = FILES[`/src/lib/help/content/${locale}/${id}.md`] ?? FILES[`/src/lib/help/content/${baseLocale}/${id}.md`]
 
-	if (!raw) return null
+	if (!raw) {
+		return null
+	}
 
 	const [first, ...rest] = raw.replace(/\r\n/g, '\n').trim().split('\n')
 	const markdown = rest.join('\n').trim()
@@ -42,7 +44,9 @@ export async function helpList(): Promise<HelpListItem[]> {
 // One article as HTML, or null when it isn't there for this workspace. The Markdown is ours
 // ( it ships with the app ), not a visitor's, so its HTML is trusted.
 export async function helpArticle(id: string): Promise<{ id: string; title: string; html: string } | null> {
-	if (!helpAvailable(helpEntry(id), await activeModules())) return null
+	if (!helpAvailable(helpEntry(id), await activeModules())) {
+		return null
+	}
 
 	const article = read(id, getLocale())
 

@@ -15,16 +15,22 @@ let client: Redis | null | undefined
 let warned = false
 
 export function redis(): Redis | null {
-	if (client !== undefined) return client
+	if (client !== undefined) {
+		return client
+	}
 
 	const url = process.env.REDIS_URL
 
-	if (!url) return (client = null)
+	if (!url) {
+		return (client = null)
+	}
 
 	client = new Redis(url, { lazyConnect: true, enableOfflineQueue: false, maxRetriesPerRequest: 1, retryStrategy: (times) => Math.min(times * 200, 5_000) })
 	// An 'error' event without a listener would crash the process. Said once, not per retry.
 	client.on('error', (caught) => {
-		if (!warned) log.warn({ scope: 'redis', reason: caught.message }, 'unavailable, carrying on without it')
+		if (!warned) {
+			log.warn({ scope: 'redis', reason: caught.message }, 'unavailable, carrying on without it')
+		}
 
 		warned = true
 	})
@@ -69,7 +75,9 @@ export async function peek(key: string): Promise<Window | null> {
 	try {
 		const instance = online()
 
-		if (!instance) return null
+		if (!instance) {
+			return null
+		}
 
 		const [[, count], [, ttlMs]] = (await instance.multi().get(key).pttl(key).exec()) as [[unknown, string | null], [unknown, number]]
 
@@ -114,7 +122,9 @@ export async function withLock(key: string, ttlMs: number, fn: () => Promise<voi
 	const token = crypto.randomUUID()
 	const taken = await instance.set(key, token, 'PX', ttlMs, 'NX').catch(() => 'OK' as const)
 
-	if (taken !== 'OK') return false
+	if (taken !== 'OK') {
+		return false
+	}
 
 	try {
 		await fn()

@@ -25,8 +25,9 @@ export function envProblems(env: Record<string, string | undefined>, production:
 	for (const [id, secret] of [
 		['GOOGLE_CLIENT_ID', 'GOOGLE_CLIENT_SECRET'],
 		['APPLE_CLIENT_ID', 'APPLE_CLIENT_SECRET'],
-	])
+	]) {
 		need(!env[id] === !env[secret], `${id} / ${secret}: set both, or neither — one alone leaves the provider off`)
+	}
 
 	if (production) {
 		need(shared || url(env.BETTER_AUTH_URL), "BETTER_AUTH_URL: the site's public URL ( https://… ), required in single tenancy")
@@ -40,11 +41,15 @@ export function envProblems(env: Record<string, string | undefined>, production:
 export function checkEnv(env = process.env, production = env.NODE_ENV === 'production'): void {
 	const problems = envProblems(env, production)
 
-	if (!problems.length) return
+	if (!problems.length) {
+		return
+	}
 
 	const report = `Environment:\n${problems.map((line) => `  ${line}`).join('\n')}`
 
-	if (production) throw new Error(report)
+	if (production) {
+		throw new Error(report)
+	}
 
 	log.warn(report)
 }

@@ -19,6 +19,8 @@ describe('masks', () => {
 	})
 
 	it('gives nothing for nothing', () => {
-		for (const mask of [maskPhone, maskEmail, maskName]) expect([mask(null), mask(undefined), mask('  ')]).toEqual(['', '', ''])
+		for (const mask of [maskPhone, maskEmail, maskName]) {
+			expect([mask(null), mask(undefined), mask('  ')]).toEqual(['', '', ''])
+		}
 	})
 })

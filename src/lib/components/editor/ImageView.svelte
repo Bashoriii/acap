@@ -24,7 +24,9 @@
 	const MIN_WIDTH = 64
 
 	function startResize(event: PointerEvent, fromLeft: boolean) {
-		if (!editor.isEditable || !image) return
+		if (!editor.isEditable || !image) {
+			return
+		}
 
 		event.preventDefault()
 		event.stopPropagation()

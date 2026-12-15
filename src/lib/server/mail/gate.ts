@@ -11,7 +11,9 @@ export async function mailReady(): Promise<boolean> {
 
 // Throws like sendMail does, MailNotConfiguredError included, when mail isn't there.
 export async function sendMail(...args: Parameters<typeof Mail.sendMail>): Promise<void> {
-	if (!MODULES.mail) throw new Error('The mail module is not in this build.')
+	if (!MODULES.mail) {
+		throw new Error('The mail module is not in this build.')
+	}
 
 	await (await import('./index')).sendMail(...args)
 }

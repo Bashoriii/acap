@@ -24,14 +24,20 @@ const STEPS: [Intl.RelativeTimeFormatUnit, number][] = [
 export function relativeTime(iso: string, now = Date.now()): string {
 	const then = new Date(iso).getTime()
 
-	if (!Number.isFinite(then)) return ''
+	if (!Number.isFinite(then)) {
+		return ''
+	}
 
 	let value = (then - now) / 1000
 
-	if (Math.abs(value) < 45) return new Intl.RelativeTimeFormat(getLocale(), { numeric: 'auto' }).format(0, 'second')
+	if (Math.abs(value) < 45) {
+		return new Intl.RelativeTimeFormat(getLocale(), { numeric: 'auto' }).format(0, 'second')
+	}
 
 	for (const [unit, size] of STEPS) {
-		if (Math.abs(value) < size) return new Intl.RelativeTimeFormat(getLocale(), { numeric: 'auto' }).format(Math.round(value), unit)
+		if (Math.abs(value) < size) {
+			return new Intl.RelativeTimeFormat(getLocale(), { numeric: 'auto' }).format(Math.round(value), unit)
+		}
 
 		value /= size
 	}

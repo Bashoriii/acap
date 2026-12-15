@@ -53,7 +53,9 @@ export function apiForm<S extends Schema>(schema: S, options: ApiFormOptions<S>)
 		onUpdate: async ({ form: submitted }) => {
 			outcome = 'invalid'
 
-			if (!submitted.valid) return
+			if (!submitted.valid) {
+				return
+			}
 
 			taintedBefore = get(form.tainted)
 
@@ -63,7 +65,9 @@ export function apiForm<S extends Schema>(schema: S, options: ApiFormOptions<S>)
 
 				outcome = 'saved'
 
-				if (success) toast.success(success)
+				if (success) {
+					toast.success(success)
+				}
 
 				options.onSuccess?.(result, submitted.data as v.InferOutput<S>)
 			} catch (caught) {
@@ -72,13 +76,21 @@ export function apiForm<S extends Schema>(schema: S, options: ApiFormOptions<S>)
 				outcome = 'failed'
 
 				// Field errors go next to their fields; anything else is a toast.
-				if (errors) for (const [path, messages] of Object.entries(errors)) setError(submitted, (path === '_errors' ? '' : path) as never, messages)
-				else toast.error(errorMessage(caught))
+				if (errors) {
+					for (const [path, messages] of Object.entries(errors)) {
+						setError(submitted, (path === '_errors' ? '' : path) as never, messages)
+					}
+				} else {
+					toast.error(errorMessage(caught))
+				}
 			}
 		},
 		onUpdated: ({ form: updated }) => {
-			if (outcome === 'saved') form.reset({ newState: updated.data })
-			else if (outcome === 'failed') form.tainted.set(taintedBefore as typeof form.tainted extends { set: (value: infer T) => void } ? T : never)
+			if (outcome === 'saved') {
+				form.reset({ newState: updated.data })
+			} else if (outcome === 'failed') {
+				form.tainted.set(taintedBefore as typeof form.tainted extends { set: (value: infer T) => void } ? T : never)
+			}
 		},
 	})
 

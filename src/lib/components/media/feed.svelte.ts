@@ -48,14 +48,20 @@ export class MediaFeed {
 		try {
 			const page = await http.get<Paged<MediaRow>>(`${this.#endpoint}?${params}`)
 
-			if (request !== this.#request) return
+			if (request !== this.#request) {
+				return
+			}
 
 			this.rows = append ? [...this.rows, ...page.rows] : page.rows
 			this.total = page.total
 		} catch (caught) {
-			if (request === this.#request) this.error = errorMessage(caught)
+			if (request === this.#request) {
+				this.error = errorMessage(caught)
+			}
 		} finally {
-			if (request === this.#request) this.loading = false
+			if (request === this.#request) {
+				this.loading = false
+			}
 		}
 	}
 

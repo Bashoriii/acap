@@ -35,7 +35,9 @@ describe.each(themes.map((theme) => [theme.id, theme] as const))('theme %s', (_,
 		const header = await render(theme.Header, { site })
 		const footer = await render(theme.Footer, { site })
 
-		for (const { container } of [header, footer]) expect(container.querySelector(`a[href="/"] img[src="${logo}"]`)).not.toBeNull()
+		for (const { container } of [header, footer]) {
+			expect(container.querySelector(`a[href="/"] img[src="${logo}"]`)).not.toBeNull()
+		}
 	})
 
 	it('header: sign-up when it is on', async () => {
@@ -49,7 +51,9 @@ describe.each(themes.map((theme) => [theme.id, theme] as const))('theme %s', (_,
 
 		await expect.element(page.getByRole('heading', { level: 1 })).toMatchTextContent(/Ship your app\s*without\s*limits\./)
 
-		for (const id of ['features', 'how', 'pricing', 'faq']) expect(container.querySelector(`#${id}`), `#${id}`).not.toBeNull()
+		for (const id of ['features', 'how', 'pricing', 'faq']) {
+			expect(container.querySelector(`#${id}`), `#${id}`).not.toBeNull()
+		}
 
 		await expect.element(page.getByText('$29')).toBeInTheDocument()
 		await expect.element(page.getByText('Teams & workspaces')).toBeInTheDocument()

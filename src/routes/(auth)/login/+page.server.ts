@@ -12,7 +12,9 @@ import { enabledSocialProviders } from '#lib/server/social.js'
 import type { Actions, PageServerLoad } from './$types'
 
 export const load: PageServerLoad = async (event) => {
-	if (await event.locals.session()) redirect(303, safeRedirect(event.url.searchParams.get('redirectTo')))
+	if (await event.locals.session()) {
+		redirect(303, safeRedirect(event.url.searchParams.get('redirectTo')))
+	}
 
 	const mail = await mailReady()
 

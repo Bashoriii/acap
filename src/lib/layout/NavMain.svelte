@@ -27,7 +27,9 @@
 		const path = page.url.pathname
 		const active = group.items.find((item) => holdsPath(item, path))
 
-		if (active) openState[active.title] = true
+		if (active) {
+			openState[active.title] = true
+		}
 	})
 
 	const collapsed = $derived(sidebar.state === 'collapsed' && !sidebar.isMobile)

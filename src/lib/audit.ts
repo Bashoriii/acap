@@ -104,8 +104,12 @@ export const auditFieldLabel = (field: string): string =>
 	)[field] ?? field
 
 const shown = (value: unknown) => {
-	if (value === null || value === undefined || value === '') return '—'
-	if (typeof value === 'boolean') return value ? m.app_on() : m.app_off()
+	if (value === null || value === undefined || value === '') {
+		return '—'
+	}
+	if (typeof value === 'boolean') {
+		return value ? m.app_on() : m.app_off()
+	}
 
 	// Text and numbers as they are; anything else as JSON, never "[object Object]".
 	return typeof value === 'string' || typeof value === 'number' ? String(value) : JSON.stringify(value)

@@ -34,7 +34,9 @@ export const load: PageServerLoad = async (event) => {
 async function providerOf(request: Request) {
 	const provider = (await request.formData()).get('provider')
 
-	if (!isSocialProvider(provider) || !enabledSocialProviders().includes(provider)) error(404, 'Not found')
+	if (!isSocialProvider(provider) || !enabledSocialProviders().includes(provider)) {
+		error(404, 'Not found')
+	}
 
 	return provider
 }

@@ -18,7 +18,9 @@
 
 				Object.assign(window, { [callback]: () => resolve() })
 
-				if (provider === 'recaptcha') script.addEventListener('load', () => resolve())
+				if (provider === 'recaptcha') {
+					script.addEventListener('load', () => resolve())
+				}
 
 				script.addEventListener('error', () => {
 					loading.delete(provider)
@@ -75,13 +77,17 @@
 	let waiting: ((value: string | null) => void)[] = []
 
 	async function render(): Promise<void> {
-		if (provider === 'recaptcha' || widgetId || !host) return
+		if (provider === 'recaptcha' || widgetId || !host) {
+			return
+		}
 
 		await load(provider, siteKey).catch(() => {})
 
 		const api = box()
 
-		if (!api || !host || widgetId) return
+		if (!api || !host || widgetId) {
+			return
+		}
 
 		widgetId = api.render(host, {
 			sitekey: siteKey,
@@ -90,7 +96,9 @@
 			callback: (value: string) => {
 				token = value
 
-				for (const done of waiting.splice(0)) done(value)
+				for (const done of waiting.splice(0)) {
+					done(value)
+				}
 			},
 			'expired-callback': () => (token = null),
 			'error-callback': () => (token = null),
@@ -101,7 +109,9 @@
 		void render()
 
 		return () => {
-			if (widgetId) box()?.remove(widgetId)
+			if (widgetId) {
+				box()?.remove(widgetId)
+			}
 		}
 	})
 
@@ -121,7 +131,9 @@
 
 		// Turnstile may still be running its managed check: give it a moment. An unticked
 		// hCaptcha box is the person's to tick.
-		if (token || provider !== 'turnstile') return token
+		if (token || provider !== 'turnstile') {
+			return token
+		}
 
 		return new Promise((resolve) => {
 			const timer = setTimeout(() => resolve(token), 8_000)
@@ -136,7 +148,9 @@
 	export function reset(): void {
 		token = null
 
-		if (widgetId) box()?.reset(widgetId)
+		if (widgetId) {
+			box()?.reset(widgetId)
+		}
 	}
 </script>
 

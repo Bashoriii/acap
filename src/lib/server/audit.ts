@@ -25,10 +25,14 @@ export type AuditEntry = {
 }
 
 export async function audit(event: RequestEvent, entry: AuditEntry): Promise<void> {
-	if (!MODULES.audit) return
+	if (!MODULES.audit) {
+		return
+	}
 
 	try {
-		if (!(await moduleActive('audit'))) return
+		if (!(await moduleActive('audit'))) {
+			return
+		}
 
 		const user = entry.actor ?? (await event.locals.session())?.user
 		const changes = entry.changes && Object.keys(entry.changes).length ? entry.changes : undefined
@@ -58,7 +62,9 @@ export function changesBetween(before: object | null | undefined, after: object,
 
 	for (const [field, value] of Object.entries(after)) {
 		if (secret.includes(field)) {
-			if (value) changes[field] = null
+			if (value) {
+				changes[field] = null
+			}
 		} else if (JSON.stringify(old[field] ?? null) !== JSON.stringify(value ?? null)) {
 			changes[field] = [old[field] ?? null, value ?? null]
 		}

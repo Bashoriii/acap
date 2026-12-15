@@ -25,11 +25,15 @@ const csvCell = (value: unknown) => {
 }
 
 export const GET: RequestHandler = async ({ url }) => {
-	if (!dev) error(404)
+	if (!dev) {
+		error(404)
+	}
 
 	await new Promise((resolve) => setTimeout(resolve, Number(url.searchParams.get('delay') ?? 400)))
 
-	if (url.searchParams.get('fail') === '1') return Response.json({ message: 'Mock API failure ( toggled in the playground ).' }, { status: 503 })
+	if (url.searchParams.get('fail') === '1') {
+		return Response.json({ message: 'Mock API failure ( toggled in the playground ).' }, { status: 503 })
+	}
 
 	const query = parsePageQuery(url.searchParams)
 	let rows = CUSTOMERS
@@ -42,7 +46,9 @@ export const GET: RequestHandler = async ({ url }) => {
 	}
 
 	for (const [column, values] of Object.entries(query.filters)) {
-		if (isOneOf(FACETS, column)) rows = rows.filter((row) => values.includes(row[column]))
+		if (isOneOf(FACETS, column)) {
+			rows = rows.filter((row) => values.includes(row[column]))
+		}
 	}
 
 	if (query.startDate && query.endDate) {

@@ -37,8 +37,11 @@ export const helpEntry = (id: string) => HELP_ARTICLES.find((entry) => entry.id 
 export function helpHref(url: ReadonlyURL, id: string | null): string {
 	const next = new URL(url.href)
 
-	if (id) next.searchParams.set('help', id)
-	else next.searchParams.delete('help')
+	if (id) {
+		next.searchParams.set('help', id)
+	} else {
+		next.searchParams.delete('help')
+	}
 
 	return `${next.pathname}${next.search}${next.hash}`
 }

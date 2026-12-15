@@ -14,7 +14,9 @@ const SOURCE = /^\/api\/(?!auth\/)[a-z0-9\-/]+(\?[^#]*)?$/i
 export const load: PageServerLoad = async ({ url, fetch }) => {
 	const src = url.searchParams.get('src') ?? ''
 
-	if (!SOURCE.test(src) || src.includes('..') || src.includes('//')) error(400, m.print_bad_source())
+	if (!SOURCE.test(src) || src.includes('..') || src.includes('//')) {
+		error(400, m.print_bad_source())
+	}
 
 	const target = new URL(src, url)
 
@@ -22,7 +24,9 @@ export const load: PageServerLoad = async ({ url, fetch }) => {
 
 	const response = await fetch(`${target.pathname}${target.search}`)
 
-	if (!response.ok) error(response.status, m.print_failed())
+	if (!response.ok) {
+		error(response.status, m.print_failed())
+	}
 
 	return { table: (await response.json()) as PrintTable, printedAt: new Date().toISOString(), autoPrint: !url.searchParams.has('preview') }
 }

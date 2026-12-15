@@ -27,10 +27,14 @@ type Audience = {
         it. It logs instead. The inbox is read by polling. */
 export async function notify<T extends NotificationType>({ type, params, to }: { type: T; params: NotificationParams<T>; to: Audience }): Promise<void> {
 	// Without the module ( this build, or this workspace ) there is nobody to tell.
-	if (!MODULES.notifications) return
+	if (!MODULES.notifications) {
+		return
+	}
 
 	try {
-		if (!(await moduleActive('notifications'))) return
+		if (!(await moduleActive('notifications'))) {
+			return
+		}
 
 		const parsed = v.safeParse(NOTIFICATIONS[type].schema, params)
 
@@ -47,13 +51,19 @@ export async function notify<T extends NotificationType>({ type, params, to }: {
 			const users = await db.user.findMany({ where: { role: { not: null } }, select: { id: true, role: true } })
 
 			for (const user of users) {
-				if (user.role!.split(',').some((role) => to.roles!.includes(role.trim() as RoleName))) ids.add(user.id)
+				if (user.role!.split(',').some((role) => to.roles!.includes(role.trim() as RoleName))) {
+					ids.add(user.id)
+				}
 			}
 		}
 
-		for (const id of to.except ?? []) ids.delete(id!)
+		for (const id of to.except ?? []) {
+			ids.delete(id!)
+		}
 
-		if (!ids.size) return
+		if (!ids.size) {
+			return
+		}
 
 		// Only users this workspace can see ( RLS ): an id from elsewhere, or a deleted user,
 		// gets nothing — foreign keys alone would let a row point across tenants.
@@ -65,9 +75,13 @@ export async function notify<T extends NotificationType>({ type, params, to }: {
 		const inApp = visible.filter((user) => preference.get(user.id)?.enabled ?? true)
 		const byEmail = visible.filter((user) => preference.get(user.id)?.email ?? NOTIFICATIONS[type].email)
 
-		if (MODULES.mail && byEmail.length) void emailNotification(type, parsed.output, byEmail)
+		if (MODULES.mail && byEmail.length) {
+			void emailNotification(type, parsed.output, byEmail)
+		}
 
-		if (!inApp.length) return
+		if (!inApp.length) {
+			return
+		}
 
 		await tenantTransaction(async (tx) => {
 			const event = await tx.notificationEvent.create({ data: { type, params: parsed.output as Prisma.InputJsonValue }, select: { id: true } })
@@ -85,7 +99,9 @@ export async function notify<T extends NotificationType>({ type, params, to }: {
         language yet ); store one per user when that matters. */
 async function emailNotification(type: NotificationType, params: unknown, readers: { name: string; email: string }[]): Promise<void> {
 	try {
-		if (!(await mailReady())) return
+		if (!(await mailReady())) {
+			return
+		}
 
 		const { title, body, href } = renderNotification(type, params)
 		const values = { title, body: body ?? '', link: appUrl(href ?? '/app/notifications') }
@@ -160,7 +176,8 @@ export async function setPreferences(userId: string, preferences: Record<string,
 	const known = Object.entries(preferences).filter(([type]) => isNotificationType(type))
 
 	await tenantTransaction(async (tx) => {
-		for (const [type, { enabled, email }] of known)
+		for (const [type, { enabled, email }] of known) {
 			await tx.notificationPreference.upsert({ where: { userId_type: { userId, type } }, create: { userId, type, enabled, email }, update: { enabled, email } })
+		}
 	})
 }

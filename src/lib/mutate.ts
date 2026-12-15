@@ -31,16 +31,22 @@ export async function mutate<T = unknown>(path: string, options: MutateOptions =
 	} catch (error) {
 		const message = errorMessage(error, fallback)
 
-		if (toastError) toast.error(message)
+		if (toastError) {
+			toast.error(message)
+		}
 
 		return { ok: false, message, error }
 	}
 
-	if (success) toast.success(success)
+	if (success) {
+		toast.success(success)
+	}
 
 	onSuccess?.()
 
-	if (refresh) await refreshAll()
+	if (refresh) {
+		await refreshAll()
+	}
 
 	return { ok: true, data }
 }

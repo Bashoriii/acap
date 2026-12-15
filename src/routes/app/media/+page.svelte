@@ -52,7 +52,9 @@
 		try {
 			const saved = localStorage.getItem(VIEW_KEY)
 
-			if (saved === 'masonry' || saved === 'grid' || saved === 'list') view = saved
+			if (saved === 'masonry' || saved === 'grid' || saved === 'list') {
+				view = saved
+			}
 		} catch {
 			// Storage blocked: keep the default.
 		}
@@ -61,7 +63,9 @@
 	})
 
 	function chooseView(next: string | undefined) {
-		if (next !== 'masonry' && next !== 'grid' && next !== 'list') return
+		if (next !== 'masonry' && next !== 'grid' && next !== 'list') {
+			return
+		}
 
 		view = next
 
@@ -73,11 +77,15 @@
 	}
 
 	function chooseKind(next: string | undefined) {
-		if (next !== 'image' && next !== 'document') return
+		if (next !== 'image' && next !== 'document') {
+			return
+		}
 
 		kind = next
 
-		if (!loaded[next] || feeds[next].search !== query) refresh(next)
+		if (!loaded[next] || feeds[next].search !== query) {
+			refresh(next)
+		}
 	}
 
 	async function upload(files: File[]) {

@@ -118,22 +118,29 @@
 
 		pending = null
 
-		if (!next) return
+		if (!next) {
+			return
+		}
 
 		leaving = true
 
 		// Replay as the same kind of move: Back/Forward re-walks history ( `goto` would
 		// push a new entry and turn a Back into a forward step ); everything else pushes.
-		if (next.delta) history.go(next.delta)
-		else
-			// A URL SvelteKit already resolved ( base included ), replayed.
+		if (next.delta) {
+			history.go(next.delta)
+		} else
+		// A URL SvelteKit already resolved ( base included ), replayed.
+		{
 			void goto(next.url)
+		}
 	}
 
 	// Registered unconditionally ( must run during init ); decides per navigation.
 	beforeNavigate((navigation) => {
 		// Shallow ( a table writing its query to the address ): the page and its edits stay.
-		if (navigation.shallow) return
+		if (navigation.shallow) {
+			return
+		}
 
 		if (leaving) {
 			leaving = false
@@ -141,13 +148,17 @@
 			return
 		}
 
-		if (!guarded || !isDirty || saving) return
+		if (!guarded || !isDirty || saving) {
+			return
+		}
 
 		navigation.cancel()
 
 		// Leaving the document ( tab close, reload, external link ): cancel() hands over
 		// to the browser's own unload prompt — the only thing that can gate an unload.
-		if (navigation.willUnload || !navigation.to) return
+		if (navigation.willUnload || !navigation.to) {
+			return
+		}
 
 		pending = {
 			url: navigation.to.url,
@@ -158,7 +169,9 @@
 	})
 
 	function onkeydown(event: KeyboardEvent): void {
-		if (!isSaveShortcut(event) || !canSave) return
+		if (!isSaveShortcut(event) || !canSave) {
+			return
+		}
 
 		event.preventDefault()
 

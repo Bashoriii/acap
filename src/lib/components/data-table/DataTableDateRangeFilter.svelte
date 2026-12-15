@@ -38,8 +38,12 @@
 
 		untrack(() => {
 			if (range?.length === 2) {
-				if (draft.start?.toString() !== range[0] || draft.end?.toString() !== range[1]) draft = { start: parseDate(range[0]), end: parseDate(range[1]) }
-			} else if (draft.start && draft.end) draft = { start: undefined, end: undefined }
+				if (draft.start?.toString() !== range[0] || draft.end?.toString() !== range[1]) {
+					draft = { start: parseDate(range[0]), end: parseDate(range[1]) }
+				}
+			} else if (draft.start && draft.end) {
+				draft = { start: undefined, end: undefined }
+			}
 		})
 	})
 

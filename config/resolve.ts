@@ -21,8 +21,11 @@ export function resolveClient(name: string, config: ClientConfig, themes: readon
 
 	for (const layer of layers) {
 		for (const [id, on] of Object.entries(layer.modules ?? {})) {
-			if (MODULE_IDS.includes(id as ModuleId)) modules[id as ModuleId] = on === true
-			else problems.push(`unknown module "${id}"`)
+			if (MODULE_IDS.includes(id as ModuleId)) {
+				modules[id as ModuleId] = on === true
+			} else {
+				problems.push(`unknown module "${id}"`)
+			}
 		}
 
 		theme = layer.theme ?? theme
@@ -30,13 +33,19 @@ export function resolveClient(name: string, config: ClientConfig, themes: readon
 
 	for (const id of MODULE_IDS) {
 		for (const need of moduleDefinition(id).requires ?? []) {
-			if (modules[id] && !modules[need as ModuleId]) problems.push(`${id} needs ${need}`)
+			if (modules[id] && !modules[need as ModuleId]) {
+				problems.push(`${id} needs ${need}`)
+			}
 		}
 	}
 
-	if (modules.site && !themes.includes(theme)) problems.push(`theme "${theme}" is not a folder in src/lib/themes ( have: ${themes.join(', ')} )`)
+	if (modules.site && !themes.includes(theme)) {
+		problems.push(`theme "${theme}" is not a folder in src/lib/themes ( have: ${themes.join(', ')} )`)
+	}
 
-	if (problems.length) throw new Error(`config/clients/${name}.ts: ${problems.join('; ')}. Modules: ${MODULE_IDS.join(', ')}.`)
+	if (problems.length) {
+		throw new Error(`config/clients/${name}.ts: ${problems.join('; ')}. Modules: ${MODULE_IDS.join(', ')}.`)
+	}
 
 	return { name, modules, theme }
 }

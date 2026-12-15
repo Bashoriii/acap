@@ -50,7 +50,9 @@
 	})
 
 	$effect(() => {
-		if (store.queue.length > 0) hadItems = true
+		if (store.queue.length > 0) {
+			hadItems = true
+		}
 	})
 
 	function go(href: string) {
@@ -61,9 +63,13 @@
 	async function openItem(item: NotificationItem) {
 		open = false
 
-		if (!item.readAt) await store.markRead([item.id])
+		if (!item.readAt) {
+			await store.markRead([item.id])
+		}
 
-		if (item.href) void goto(item.href)
+		if (item.href) {
+			void goto(item.href)
+		}
 	}
 </script>
 

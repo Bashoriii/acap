@@ -5,7 +5,9 @@ import type { TransitionConfig } from 'svelte/transition'
         while it lifts and shrinks a hair, so the rows below close the gap in one move. With
         reduced motion, a short fade and nothing else. */
 export function dismiss(node: Element, { duration = 260 }: { duration?: number } = {}): TransitionConfig {
-	if (matchMedia('(prefers-reduced-motion: reduce)').matches) return { duration: 120, css: (t) => `opacity: ${t};` }
+	if (matchMedia('(prefers-reduced-motion: reduce)').matches) {
+		return { duration: 120, css: (t) => `opacity: ${t};` }
+	}
 
 	const element = node as HTMLElement
 	const style = getComputedStyle(element)

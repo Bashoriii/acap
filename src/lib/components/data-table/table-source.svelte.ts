@@ -113,7 +113,9 @@ export class TableSource<T, S = undefined> {
 	#url(query: TableQuery, paged: boolean, extra: Record<string, string> = {}): string {
 		const params = toSearchParams(toPageQuery(query, paged))
 
-		for (const [key, value] of Object.entries({ ...this.#fixed, ...extra })) params.set(key, value)
+		for (const [key, value] of Object.entries({ ...this.#fixed, ...extra })) {
+			params.set(key, value)
+		}
 
 		return `${this.#path}?${params}`
 	}
@@ -127,16 +129,22 @@ export class TableSource<T, S = undefined> {
 		try {
 			const page = await http.get<Paged<T, S>>(this.#url(query, true), { fetch: this.#fetch })
 
-			if (!current()) return
+			if (!current()) {
+				return
+			}
 
 			this.error = ''
 			this.rows = page.rows
 			this.total = page.total
 			this.stats = page.stats
 		} catch (error) {
-			if (current()) this.error = errorMessage(error, this.#errorMessage)
+			if (current()) {
+				this.error = errorMessage(error, this.#errorMessage)
+			}
 		} finally {
-			if (current()) this.loading = false
+			if (current()) {
+				this.loading = false
+			}
 		}
 	}
 }

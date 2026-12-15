@@ -910,8 +910,9 @@ The toolchain is [Vite+](https://viteplus.dev) ( `vp`, the `vite-plus` package )
 warning fails too:
 Oxfmt checks the format ( tabs, single quotes, no semicolons, print width 160 ) of code,
 Markdown, JSON, YAML, CSS and HTML, keeping Markdown's line breaks as written; then Oxlint
-runs ESLint's and typescript-eslint's recommended rules, its own correctness category and the
-type-aware rules. `bun run lint:fix` repairs both. Vendored `ui/` components, generated code and
+runs ESLint's and typescript-eslint's recommended rules, its own correctness category, the
+type-aware rules and braces on every `if`, `else` and loop ( `curly`, which Oxfmt leaves to
+lint ). `bun run lint:fix` repairs both. Vendored `ui/` components, generated code and
 the agent skills are left alone. A rule switched off in the config says why.
 
 Oxlint reads a component's `<script>` only, so no rule sees markup: `svelte-check` judges the

@@ -41,11 +41,15 @@ export type NavSearchGroup = {
 export function navTrail(groups: NavGroup[], path: string): NavItem[] {
 	for (const group of groups) {
 		for (const item of group.items) {
-			if (item.href === path) return [item]
+			if (item.href === path) {
+				return [item]
+			}
 
 			const child = item.items?.find((sub) => sub.href === path)
 
-			if (child) return [item, child]
+			if (child) {
+				return [item, child]
+			}
 		}
 	}
 
@@ -93,7 +97,9 @@ const hasHref = (item: NavItem): item is NavItem & { href: string } => !!item.hr
 export function navSearchGroups(groups: NavGroup[], fallbackHeading: string): NavSearchGroup[] {
 	const byHeading = new Map<string, NavSearchEntry[]>()
 	const add = (heading: string, entries: NavSearchEntry[]) => {
-		if (entries.length) byHeading.set(heading, [...(byHeading.get(heading) ?? []), ...entries])
+		if (entries.length) {
+			byHeading.set(heading, [...(byHeading.get(heading) ?? []), ...entries])
+		}
 	}
 
 	for (const group of groups) {
@@ -102,11 +108,12 @@ export function navSearchGroups(groups: NavGroup[], fallbackHeading: string): Na
 			group.items.filter(hasHref).map((item) => entryOf(item, item.icon, true)),
 		)
 
-		for (const item of group.items)
+		for (const item of group.items) {
 			add(
 				item.title,
 				(item.items ?? []).filter(hasHref).map((sub) => entryOf(sub, item.icon, false)),
 			)
+		}
 	}
 
 	return [...byHeading].map(([heading, entries]) => ({ heading, entries }))

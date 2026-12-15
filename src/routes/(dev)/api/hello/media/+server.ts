@@ -8,7 +8,9 @@ import type { RequestHandler } from './$types'
 const ALL = Array.from({ length: 40 }, (_, n) => mockMedia(n))
 
 export const GET: RequestHandler = ({ url }) => {
-	if (!dev) error(404)
+	if (!dev) {
+		error(404)
+	}
 
 	const search = (url.searchParams.get('search') ?? '').toLowerCase()
 	const skip = Number(url.searchParams.get('skip') ?? 0)
@@ -19,7 +21,9 @@ export const GET: RequestHandler = ({ url }) => {
 }
 
 export const POST: RequestHandler = async ({ request }) => {
-	if (!dev) error(404)
+	if (!dev) {
+		error(404)
+	}
 
 	const file = (await request.formData()).get('file')
 

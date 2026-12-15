@@ -81,14 +81,20 @@
 		const current = ++request
 		const url = new URLSearchParams({ take: String(TAKE), search })
 
-		for (const [key, item] of Object.entries(params)) for (const one of Array.isArray(item) ? item : [item]) url.append(key, one)
+		for (const [key, item] of Object.entries(params)) {
+			for (const one of Array.isArray(item) ? item : [item]) {
+				url.append(key, one)
+			}
+		}
 
 		loading = true
 
 		try {
 			const page = await http.get<Paged<T, unknown>>(`${path}?${url}`)
 
-			if (current !== request) return
+			if (current !== request) {
+				return
+			}
 
 			error = ''
 			total = page.total
@@ -99,15 +105,20 @@
 				options = []
 			}
 		} finally {
-			if (current === request) loading = false
+			if (current === request) {
+				loading = false
+			}
 		}
 	}
 
 	const search = debounce(300, (term: string) => void load(term))
 
 	function onOpenChange(next: boolean): void {
-		if (next) void load(query)
-		else search.cancel()
+		if (next) {
+			void load(query)
+		} else {
+			search.cancel()
+		}
 	}
 
 	const isChosen = (option: PickerOption) => (multiple ? values.includes(option.value) : value === option.value)
