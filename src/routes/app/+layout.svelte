@@ -4,6 +4,7 @@
 	import ImagesIcon from '@lucide/svelte/icons/images'
 	import LifeBuoyIcon from '@lucide/svelte/icons/life-buoy'
 	import MailIcon from '@lucide/svelte/icons/mail'
+	import PackageIcon from '@lucide/svelte/icons/package'
 	import PaletteIcon from '@lucide/svelte/icons/palette'
 	import GlobeIcon from '@lucide/svelte/icons/globe'
 	import SettingsIcon from '@lucide/svelte/icons/settings'
@@ -37,6 +38,18 @@
 							module: 'media',
 							permission: { media: ['list'] },
 							keywords: ['images', 'files', 'upload'],
+						},
+					],
+				},
+				{
+					label: m.app_nav_accounting(),
+					items: [
+						{
+							title: m.app_nav_items(),
+							href: '/app/items',
+							icon: PackageIcon,
+							permission: { item: ['list'] },
+							keywords: ['inventory', 'products', 'sku', 'stock', 'catalog', 'accounting'],
 						},
 					],
 				},

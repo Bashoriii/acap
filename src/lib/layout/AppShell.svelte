@@ -2,7 +2,6 @@
 	import type { ComponentProps, Snippet } from 'svelte'
 	import { page } from '$app/state'
 	import * as Breadcrumb from '#lib/components/ui/breadcrumb/index.js'
-	import { Separator } from '#lib/components/ui/separator/index.js'
 	import * as Sidebar from '#lib/components/ui/sidebar/index.js'
 	import AppSidebar from './AppSidebar.svelte'
 	import { navTrail } from './nav'
@@ -32,7 +31,6 @@
 	<Sidebar.Inset class="min-w-0">
 		<header class="flex h-16 shrink-0 items-center gap-2 px-4 transition-[width,height] ease-linear group-has-data-[collapsible=icon]/sidebar-wrapper:h-12">
 			<Sidebar.Trigger class="-ms-1" />
-			<Separator orientation="vertical" class="mx-0.5 data-vertical:h-4 data-vertical:self-center" />
 			<Breadcrumb.Root>
 				<Breadcrumb.List>
 					{#each trail as crumb, index (index)}

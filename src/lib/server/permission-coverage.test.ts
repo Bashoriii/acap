@@ -36,6 +36,10 @@ const PUBLIC: Record<string, string> = {
 // Every handler that asks for a permission, and the one it asks for.
 const GUARDED: Record<string, string> = {
 	'api/audit/+server.ts#GET': "{ audit: ['list'] }",
+	'api/items/+server.ts#GET': "{ item: ['list'] }",
+	'api/items/+server.ts#POST': "{ item: ['create'] }",
+	'api/items/[id]/+server.ts#PATCH': "{ item: ['update'] }",
+	'api/items/[id]/+server.ts#DELETE': "{ item: ['delete'] }",
 	'api/media/+server.ts#GET': "{ media: ['list'] }",
 	'api/media/+server.ts#POST': "{ media: ['create'] }",
 	'api/media/[id]/+server.ts#PATCH': "{ media: ['publish'] }",
@@ -45,6 +49,7 @@ const GUARDED: Record<string, string> = {
 	'api/users/+server.ts#POST': "{ user: ['create'] }",
 	'api/users/[id]/+server.ts#PATCH': 'NEEDS[change.action]',
 	'api/users/[id]/+server.ts#DELETE': "{ user: ['delete'] }",
+	'app/items/+page.server.ts#load': "{ item: ['list'] }",
 	'app/media/+page.server.ts#load': "{ media: ['list'] }",
 	'app/settings/+page.server.ts#load': "{ settings: ['update'] }",
 	'app/settings/appearance/+page.server.ts#load': "{ settings: ['update'] }",

@@ -1,0 +1,43 @@
+// Accounting catalog items ( src/lib/server/items.ts ): inventory products,
+// non-inventory goods, and billable services. Prices and costs are stored as
+// integer minor units ( cents ) to avoid floating-point rounding drift.
+model Item {
+  id           String     @id @default(dbgenerated("uuidv7()")) @db.Uuid
+  tenantId     String     @default(dbgenerated("app_current_tenant()")) @map("tenant_id") @db.Uuid
+  sku          String
+  name         String
+  description  String     @default("")
+  type         ItemType   @default(inventory)
+  category     String     @default("General")
+  unit         String     @default("pcs")
+  costCents    Int        @default(0) @map("cost_cents")
+  priceCents   Int        @default(0) @map("price_cents")
+  stockOnHand  Int        @default(0) @map("stock_on_hand")
+  reorderPoint Int        @default(0) @map("reorder_point")
+  status       ItemStatus @default(active)
+  imageUrl     String?    @map("image_url")
+  createdAt    DateTime   @default(now()) @map("created_at") @db.Timestamptz
+  updatedAt    DateTime   @updatedAt @map("updated_at") @db.Timestamptz
+
+  tenant Tenant @relation(fields: [tenantId], references: [id], onDelete: Cascade)
+
+  @@unique([tenantId, sku])
+  @@index([tenantId, status, createdAt])
+  @@index([tenantId, type])
+  @@map("items")
+}
+
+enum ItemType {
+  inventory
+  service
+  non_inventory
+
+  @@map("item_type")
+}
+
+enum ItemStatus {
+  active
+  archived
+
+  @@map("item_status")
+}

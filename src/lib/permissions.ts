@@ -17,6 +17,8 @@ export const statements = {
 	signin: ['list'],
 	// The public site's pages, footer details and social links.
 	site: ['manage'],
+	// Accounting catalog: inventory products, non-inventory goods and services.
+	item: ['list', 'create', 'update', 'delete'],
 } as const
 
 export const ac = createAccessControl(statements)
@@ -24,6 +26,7 @@ export const ac = createAccessControl(statements)
 export const member = ac.newRole({
 	settings: ['read'],
 	media: ['list', 'create'],
+	item: ['list', 'create', 'update'],
 })
 
 export const admin = ac.newRole({
@@ -33,6 +36,7 @@ export const admin = ac.newRole({
 	audit: ['list'],
 	signin: ['list'],
 	site: ['manage'],
+	item: ['list', 'create', 'update', 'delete'],
 })
 
 export const roles = { admin, member } as const
