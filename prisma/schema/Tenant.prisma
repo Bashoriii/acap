@@ -34,6 +34,7 @@ model Tenant {
   signIns       SignInEvent[]
   siteSetting   SiteSetting?
   sitePages     SitePage[]
+  items         Item[]
 
   @@map("tenants")
 }

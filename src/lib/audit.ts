@@ -35,6 +35,12 @@ export const AUDIT_ACTIONS = {
 	'account.unlink': m.audit_account_unlink,
 	'account.avatar': m.audit_account_avatar,
 	'account.avatar-remove': m.audit_account_avatar_remove,
+	'item.create': m.audit_item_create,
+	'item.update': m.audit_item_update,
+	'item.adjust-stock': m.audit_item_adjust_stock,
+	'item.archive': m.audit_item_archive,
+	'item.restore': m.audit_item_restore,
+	'item.delete': m.audit_item_delete,
 } as const satisfies Record<string, Words>
 
 export type AuditAction = keyof typeof AUDIT_ACTIONS
@@ -68,6 +74,7 @@ export const auditResourceLabel = (resource: string): string =>
 			captcha: m.audit_resource_captcha(),
 			site: m.audit_resource_site(),
 			account: m.audit_resource_account(),
+			item: m.audit_resource_item(),
 		} as Record<string, string>
 	)[resource] ?? resource
 
@@ -100,6 +107,15 @@ export const auditFieldLabel = (field: string): string =>
 			tagline: m.site_tagline_label(),
 			email: m.auth_email(),
 			phone: m.site_phone(),
+			sku: m.items_sku(),
+			category: m.items_category(),
+			unit: m.items_unit(),
+			costCents: m.items_cost(),
+			priceCents: m.items_price(),
+			stockOnHand: m.items_stock(),
+			reorderPoint: m.items_reorder_point(),
+			status: m.items_status(),
+			reason: m.items_adjust_reason(),
 		} as Record<string, string>
 	)[field] ?? field
 

@@ -207,6 +207,14 @@ const config: UserConfig = {
 			'typescript/prefer-namespace-keyword': 'error',
 			'typescript/triple-slash-reference': 'error',
 			'vite-plus/prefer-vite-plus-imports': 'error',
+			eqeqeq: ['error', 'always', { null: 'ignore' }],
+			'no-eval': 'error',
+			'no-implied-eval': 'error',
+			'no-self-compare': 'error',
+			'no-template-curly-in-string': 'warn',
+			radix: 'error',
+			'unicorn/no-instanceof-array': 'error',
+			'unicorn/prefer-node-protocol': 'error',
 		},
 		overrides: [
 			{
